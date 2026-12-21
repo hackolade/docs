@@ -130,6 +130,6 @@ To trigger a replication of all models without waiting for the first commit, you
 
 To check the status of the webhook, click on the Edit button, then scroll to the Recent events section at the bottom of the screen.
 
-If a failure has occurred, it appears. Click the View details button and send it to [support@hackolade.com](mailto:support@hackolade.com?subject=Model%20Hub%20GitLab%20webhook%20failed%20event) for troubleshooting.
+If a failure has occurred, it appears. Click the View details button and send it to [helpdesk@hackolade.com](mailto:helpdesk@hackolade.com?subject=Model%20Hub%20GitLab%20webhook%20failed%20event) for troubleshooting.
 
 ![Model Hub GitLab webhook recent events](<lib/Model Hub GitLab webhook recent events.png>)

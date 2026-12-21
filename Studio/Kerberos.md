@@ -5,11 +5,11 @@ image: lib/Kerberos connection settings.png
 ---
 # Kerberos
 
-**This feature has been deprecated as of v8.1.5** -- contact support@hackolade.com if needed
+**This feature has been deprecated as of v8.1.5** -- contact helpdesk@hackolade.com if needed
 
 MongoDB Enterprise provides support for Kerberos authentication of MongoDB clients. Kerberos is an industry standard authentication protocol for large client/server systems. Kerberos allows MongoDB and applications to take advantage of existing authentication infrastructure and processes.
 
-For more info on how to setup Kerberos in MongoDB, please consult this [link](<http://docs.mongodb.com/manual/core/kerberos> "target=\"_blank\"").
+For more info on how to setup Kerberos in MongoDB, please consult the [MongoDB documentation on Kerberos authentication](<http://docs.mongodb.com/manual/core/kerberos> "target=\"_blank\"").
 
 The Kerberos parameters are maintained in Hackolade as follows:
 

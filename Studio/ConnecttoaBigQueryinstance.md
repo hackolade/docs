@@ -83,3 +83,18 @@ Give a meaningful name to the connection, optionally provide a specific project 
 
 The key file must be referenced in the connection settings dialog.\
 ![BigQuery connection settings - service accoun](<lib/BigQuery connection settings - service accoun.png>)
+
+## Fetch the tables of a dataset
+
+In a large BigQuery project, listing every table and view of every dataset can take time. After you connect, the **Table selection** dialog lists the datasets of the project, without their tables and views. You can fetch only the tables and views of the datasets you need.
+
+To select the tables and views to reverse-engineer:
+
+1. in the **Table selection** dialog, click **Fetch tables** next to the dataset you need;
+2. select the tables and views to reverse-engineer, and click **Submit**.
+
+When the project has only one dataset, or when you fill the optional **Dataset name** field of the connection settings dialog, the dialog lists the tables and views of that dataset directly, without the need for clicking the **Fetch tables** button.
+
+In the **Table selection** dialog, the name of each view and materialized view ends with the `(v)` suffix. Clear the **Include views** check box to hide the views, including those of the datasets you already fetched.
+
+When no table or view is listed under a dataset after you click **Fetch tables**, the dataset is empty.

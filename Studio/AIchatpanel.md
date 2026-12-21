@@ -51,6 +51,8 @@ The model selector also provides access to **Manage AI connections...**, where y
 
 You can switch between available models as needed during your modeling activities.
 
+The models offered are updated when the providers release new models and retire older ones, without a new version of Hackolade Studio, as described in [Available providers and models](<https://hackolade.com/help/ManageAIconnections.html#Available%20providers%20and%20models>). Your organization may also restrict the providers and the custom base URL that you can use, as described in [If your AI use has been restricted](<https://hackolade.com/help/ManageAIconnections.html#If%20your%20AI%20use%20has%20been%20restricted>).
+
 ## Configure model parameters
 
 Depending on the selected model, additional parameters may be available to control its behavior.
@@ -219,9 +221,9 @@ The integration with Hackolade Studio allows you to inspect the generated struct
 
 **Even the best AI requires a review by a good data modeler.**
 
-## Share your feedback with our Helpdesk
+## Share your feedback with our helpdesk
 
-You have an idea for the AI assistant, for example a new command, or you would like our Helpdesk to analyze a specific chat? [Show the list of conversations](<https://hackolade.com/help/AIchathistory.html#Show%20or%20hide%20the%20list%20of%20conversations>), click **More actions** (**...**) on the line of the conversation, then **Share with our helpdesk**.
+You have an idea for the AI assistant, for example a new command, or you would like our helpdesk to analyze a specific chat? [Show the list of conversations](<https://hackolade.com/help/AIchathistory.html#Show%20or%20hide%20the%20list%20of%20conversations>), click **More actions** (**...**) on the line of the conversation, then **Share with our helpdesk**.
 
 The **Share your feedback with our helpdesk** dialog opens.
 
@@ -230,10 +232,10 @@ The **Share your feedback with our helpdesk** dialog opens.
 > [!NOTE]
 > The results of the AI assistant vary with the provider, the [model and its settings](<https://hackolade.com/help/AIchatpanel.html#Select%20an%20AI%20model>), and how much detail your prompts give. The AI model runs at your provider, with your own configuration.
 
-1. Under **Save this chat**, click **Save chat**, then choose where to save the file on your computer. Save the chat when you want our Helpdesk to analyze a specific chat. Once the file is saved, its name is displayed, and **Show in folder** opens the folder where it is.
-2. Under **Email our helpdesk**, click **Write email**. Your email application opens a message to our Helpdesk, with a template where you describe your feedback and, for a specific chat, what you asked, what you expected and what you got. If you saved the chat, a reminder is displayed: **attach the saved file to the email** before sending it, as it is not attached automatically.
+1. Under **Save this chat**, click **Save chat**, then choose where to save the file on your computer. Save the chat when you want our helpdesk to analyze a specific chat. Once the file is saved, its name is displayed, and **Show in folder** opens the folder where it is.
+2. Under **Email our helpdesk**, click **Write email**. Your email application opens a message to our helpdesk, with a template where you describe your feedback and, for a specific chat, what you asked, what you expected and what you got. If you saved the chat, a reminder is displayed: **attach the saved file to the email** before sending it, as it is not attached automatically.
 
 ![Share your feedback with our helpdesk dialog once the chat is saved, with the file name, Show in folder and the reminder to attach the file](<lib/AI share chat with support dialog saved.png>)
 
 > [!IMPORTANT]
-> Your chat includes your prompts, the responses of the AI assistant, and your model, in whole or in part. Our Helpdesk uses it only to analyze your request, and deletes it when the ticket is closed.
+> Your chat includes your prompts, the responses of the AI assistant, and your model, in whole or in part. Our helpdesk uses it only to analyze your request, and deletes it when the ticket is closed.

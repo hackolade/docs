@@ -43,7 +43,7 @@ Both authoring and viewing license keys are available in either dedicated or con
 
 Hackolade Studio licenses are available for two user roles: **authoring** (for creating and maintaining models) and **viewing** (for read-only access). Both types can be purchased as either **dedicated** or **floating** licenses.
 
-- **Authors**: Typically data modelers, data architects, or data engineers. They use the **Workgroup Edition**, which allows editing and saving data models, provided the user has appropriate write permissions in the storage layer.
+- **Authors**: Typically data modelers, data architects, or data engineers. They use the **Workgroup or Ultimate Edition**, which allows editing and saving data models, provided the user has appropriate write permissions in the storage layer.
 - **Viewers**: Typically subject-matter experts, business users, or any user -- technical or non-technical -- who only needs read-only access. Viewer licenses are priced at one-tenth the cost of Workgroup licenses.
 
 ## Professional vs Workgroup vs Ultimate

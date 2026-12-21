@@ -1,6 +1,7 @@
 ---
 description: The Hackolade Studio menu bar gives access to most functions, including data model obfuscation before sharing a model.
 seoTitle: Hackolade Studio menu bar
+image: lib/Menu bar.png
 ---
 # Menu bar
 
@@ -16,4 +17,4 @@ The menu items are contextually activated, and other options are dimmed if unava
 
 ## Do you need to obfuscate your data model before you share it?
 
-Use the File > Save Obfuscated As... function to overwrite all texts so you can safely share sensitive ER Diagrams and structures with clients or partners without fear of breaching non-disclosure clauses or the GDPR. This can be particularly useful to help Hackolade support troubleshoot issues you might encounter.
+Use the File > Save Obfuscated As... function to overwrite all texts so you can safely share sensitive ER Diagrams and structures with clients or partners without fear of breaching non-disclosure clauses or the GDPR. This can be particularly useful to help our helpdesk troubleshoot issues you might encounter.

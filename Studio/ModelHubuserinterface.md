@@ -119,12 +119,12 @@ The Admin panel is for administrators. It allows to set up and manage the backen
 
 ![Hub Admin screen dashboard](<lib/Hub Admin screen dashboard.png>)
 
-Refer to [this page and sub-pages](Gitrepoconfiguration.md) for more details on the configuration of repo providers and repositories.
+Refer to [Git repo configuration](Gitrepoconfiguration.md) and its sub-pages for more details on the configuration of repo providers and repositories.
 
 Each instance of Model Hub requires its own license key.\
 ![Hub instance license status screen](<lib/Hub instance license status screen.png>)
 
-For more information on how to validate a license key, please read [this page](Softwareregistration.md).
+For more information on how to validate the license key of the instance, see [Model Hub license validation](<https://hackolade.com/help/ModelHublicensevalidation.html#Activate%20your%20Model%20Hub%20instance%20after%20installation>).
 
 ## License status
 
@@ -132,8 +132,8 @@ End users also must have a proper license, either Workgroup or Viewer, configure
 
 ![Hub end user license status screen](<lib/Hub end user license status screen.png>)
 
-For more information on how to validate a license key, please read [this page](Softwareregistration.md). If you already have a license key validated with Hackolade Studio desktop, make sure to read [this section](<https://hackolade.com/help/Softwareregistration.html#Reuse%20in%20the%20Browser%20your%20license%20key%20already%20validated%20in%20the%20Desktop>).
+For more information on how to validate your license key, see [Open the Model Hub for the first time](<https://hackolade.com/help/ModelHublicensevalidation.html#Open%20Model%20Hub%20as%20a%20user%20for%20the%20first%20time>). If you already have a license key validated with Hackolade Studio desktop, make sure to read [Reuse in the Browser your license key already validated in the Desktop](<https://hackolade.com/help/Softwareregistration.html#Reuse%20in%20the%20Browser%20your%20license%20key%20already%20validated%20in%20the%20Desktop>).
 
 ## MCP server
 
-The Model Hub includes an MCP server. The details on how to connect from an AI assistant are described in [this page](MCPserver.md).
+The Model Hub includes an MCP server. The details on how to connect from an AI assistant are described in [MCP server](MCPserver.md).

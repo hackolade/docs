@@ -1,22 +1,22 @@
 ---
 description: Configure CORS headers on GitHub Enterprise Server, GitLab self-managed or Bitbucket Data Center so the Hackolade Studio browser app can open models.
-seoTitle: Configure CORS headers for self-hosted Git hubs
+seoTitle: Configure CORS headers for self-hosted Git providers
 ---
 # Configure CORS headers
 
-This page is only relevant for you for self-hosted repository hub: GitHub Server, GitLab Server or Bitbucket Data Center, and to let users open Hackolade data models from that repository hub using the Hackolade browser application: [https://studio.hackolade.com](<https://studio.hackolade.com> "target=\"_blank\""). You may skip it if it is not the case.
+This page is only relevant for you if you use a self-hosted Git provider: GitHub Server, GitLab Server or Bitbucket Data Center, and to let users open Hackolade data models from that Git provider using the Hackolade browser application: [https://studio.hackolade.com](<https://studio.hackolade.com> "target=\"_blank\""). You may skip it if it is not the case.
 
 ## Problem
 
 By default, a web browser (e.g. Chrome, Edge) does not allow a script loaded from an origin to send HTTP requests to another origin. That security mechanism is known as the [same-origin policy](<https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy> "target=\"_blank\"").
 
-The same-origin policy of the browser will prevent the Hackolade Studio browser application (which is loaded from [https://studio.hackolade.com](<https://studio.hackolade.com> "target=\"_blank\"")) from querying your self-hosted repository hub (which is hosted at a different origin, if self-hosted.) As a consequence, the application will throw an error when a user tries to connect to your repository hub:
+The same-origin policy of the browser will prevent the Hackolade Studio browser application (which is loaded from [https://studio.hackolade.com](<https://studio.hackolade.com> "target=\"_blank\"")) from querying your self-hosted Git provider (which is hosted at a different origin, if self-hosted.) As a consequence, the application will throw an error when a user tries to connect to your Git provider:
 
-*The connection failed because \<your self-hosted repository hub> rejected the cross-origin request from https://studio.hackolade.com.*
+*The connection failed because \<your self-hosted Git provider> rejected the cross-origin request from https://studio.hackolade.com.*
 
 ## Solution
 
-To let the Hackolade Studio browser application contact your self-hosted repository hub, you need to enable [cross-origin resource sharing (CORS)](<https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS> "target=\"_blank\""). This comes down to configuring the following HTTP headers for your repository hub.
+To let the Hackolade Studio browser application contact your self-hosted Git provider, you need to enable [cross-origin resource sharing (CORS)](<https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS> "target=\"_blank\""). This comes down to configuring the following HTTP headers for your Git provider.
 
 [*Access-Control-Allow-Origin*](<https://developer.mozilla.org/fr/docs/Web/HTTP/Headers/Access-Control-Allow-Origin> "target=\"_blank\"")*: `https://studio.hackolade.com`*\
 [*Access-Control-Allow-Methods*](<https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Methods> "target=\"_blank\"")*: \**\

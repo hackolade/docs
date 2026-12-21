@@ -9,6 +9,11 @@ For each object in Hackolade Studio, we've defined a set of standard properties 
 
 Hackolade Studio exposes the different controls of Properties panes to provides a no-code approach: you can create and maintain custom properties, even custom tabs, simply by editing JSON configuration files. If desired, you can version those files in a version control system and share them across your organization. We recommend the use of Git as it is a lever for enabling [team collaboration](Teamcollaboration.md) using the Workgroup edition of Hackolade Studio.
 
+> [!IMPORTANT]
+> In the desktop application, you can also create and edit custom properties in a form, without editing the JSON files, with the [Custom Properties Editor](CustomPropertiesEditor.md).   The editor is the recommended method.
+
+It is also possible to create and edit custom properties through a configuration in JSON files is explained below.
+
 The values you record in custom properties are stored in the model file and are naturally exposed in documentation, JSON Schema (in full and extended compliance), Excel exports.
 
 The location of the JSON configuration files depends on your environment:

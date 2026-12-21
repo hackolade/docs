@@ -17,6 +17,8 @@ While a taxonomy primarily focuses on classification and hierarchical relationsh
 
 Hackolade Studio's technology-independent Polyglot modeling capabilities already provide building blocks for defining taxonomies through [supertype/subtype hierarchies](Inheritancestrategies.md), multiple specialization axes, and completeness and exclusivity rules. Its [business glossary](Glossariesofbusinessterms.md) capabilities complement this by establishing standardized business terminology and definitions.
 
-The addition of RDFS, OWL, and SHACL capabilities extends this foundation toward formal ontology representation and machine-interpretable constraints.
+![Taxonomy polyglot conceptual](<lib/Taxonomy polyglot conceptual.png>)
+
+The addition of RDFS, OWL, and SHACL capabilities, starting with the [Turtle forward-engineering](Turtle.md) of Polyglot data models, extends this foundation toward formal ontology representation and machine-interpretable constraints.
 
 From a strategic positioning perspective, **taxonomies, semantic models, and ontologies are complementary forms of semantic metadata**, all of which can be designed, maintained, governed, and transformed within a unified modeling environment, then operationalized through semantic layers and knowledge graphs.

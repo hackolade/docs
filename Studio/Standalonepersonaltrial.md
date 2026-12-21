@@ -18,7 +18,7 @@ The latest version of the Model Hub standalone personal trial is downloaded here
 - [Windows 64-bit (signed installer)](<https://hackolade.s3.eu-west-1.amazonaws.com/model-hub/standalone/current/Hackolade-Model-Hub-win64-setup-signed.exe> "target=\"_blank\"")
 - [Mac Intel 64-bit (notarized installer)](<https://s3-eu-west-1.amazonaws.com/hackolade/model-hub/standalone/current/Hackolade-Model-Hub-macX64-setup-signed.pkg> "target=\"_blank\"")
 - [Mac Apple arm64 (notarized installer)](<https://s3-eu-west-1.amazonaws.com/hackolade/model-hub/standalone/current/Hackolade-Model-Hub-macARM64-setup-signed.pkg> "target=\"_blank\"")
-- [Linux 64-bit zip](<https://s3-eu-west-1.amazonaws.com/hackolade/model-hub/standalone/current/Hackolade-Model-Hub-linux-x64.zip> "target=\"_blank\"") (SHA-256 checksum can be downloaded [here](<https://s3-eu-west-1.amazonaws.com/hackolade/model-hub/standalone/current/Hackolade-Model-Hub-linux-x64.SHASUM256.txt.asc> "target=\"_blank\""))
+- [Linux 64-bit zip](<https://s3-eu-west-1.amazonaws.com/hackolade/model-hub/standalone/current/Hackolade-Model-Hub-linux-x64.zip> "target=\"_blank\"") (the [SHA-256 checksum](<https://s3-eu-west-1.amazonaws.com/hackolade/model-hub/standalone/current/Hackolade-Model-Hub-linux-x64.SHASUM256.txt.asc> "target=\"_blank\"") can also be downloaded)
 
 Run the downloaded installer which includes all the necessary components to run without requiring additional dependencies:
 
@@ -27,7 +27,7 @@ Run the downloaded installer which includes all the necessary components to run 
 - the Hackolade Model Hub front-end and backend applications
 - an [MCP server](<https://en.wikipedia.org/wiki/Model_Context_Protocol> "target=\"_blank\"") to interact from a GenAI client with the library of models imported from your Git repositories
 
-Once the application has started, you must enter a valid license key. If you don't have one, you can obtain one from [support@hackolade.com](mailto:support@hackolade.com?subject=Request%20for%20Model%20Hub%20Standalone%20trial%20license%20key)
+Once the application has started, you must enter a valid license key. If you don't have one, you can obtain one from [helpdesk@hackolade.com](mailto:helpdesk@hackolade.com?subject=Request%20for%20Model%20Hub%20Standalone%20trial%20license%20key)
 
 ![Hub standalone personal trial key validation](<lib/Hub standalone personal trial key validation.png>)
 
@@ -41,8 +41,8 @@ To populate the standalone personal trial instance database with model requires 
 
 ![Hub standalone personal trial home screen](<lib/Hub standalone personal trial home screen.png>)
 
-Once the models have been ingested in the database, you are ready to use the application. You may want to consult [this page](ModelHubuserinterface.md) for further information.
+Once the models have been ingested in the database, you are ready to use the application. You may want to consult [Model Hub user interface](ModelHubuserinterface.md) for further information.
 
 ## MCP server AI Assistant integration
 
-Besides the Model Hub functionality described in [this page](ModelHubuserinterface.md), this standalone trial version of the Model Hub lifts the veil on many exciting upcoming AI-related capabilities. One has to do with the ability to connect an AI assistant to your library of model files via an embedded MCP (Model Context Protocol) server.
+Besides the Model Hub functionality described in [Model Hub user interface](ModelHubuserinterface.md), this standalone trial version of the Model Hub lifts the veil on many exciting upcoming AI-related capabilities. One has to do with the ability to connect an AI assistant to your library of model files via an embedded MCP (Model Context Protocol) server.

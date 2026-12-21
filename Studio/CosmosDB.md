@@ -7,7 +7,7 @@ image: lib/Cosmos DB workspace.png
 
 Microsoft Azure Cosmos DB (formerly known as Document DB) is a fully managed, massively scalable NoSQL database service, working with schema-free JSON documents. It is used by Real Madrid, Halo Games, X-Box, OneNote, etc...
 
-Cosmos DB provides a choice between 2 document API's: either the [SQL API](<https://docs.microsoft.com/en-us/azure/cosmos-db/documentdb-introduction> "target=\"_blank\"") (previously known as DocumentDB API) or a [MongoDB API](<https://docs.microsoft.com/en-us/azure/cosmos-db/mongodb-introduction> "target=\"_blank\""). Hackolade supports both API's, with a separate plugin each. We also support the [Gremlin API](<https://docs.microsoft.com/en-us/azure/cosmos-db/graph-introduction> "target=\"_blank\"") which is documented in [this page](CosmosDBGremlin.md).
+Cosmos DB provides a choice between 2 document API's: either the [SQL API](<https://docs.microsoft.com/en-us/azure/cosmos-db/documentdb-introduction> "target=\"_blank\"") (previously known as DocumentDB API) or a [MongoDB API](<https://docs.microsoft.com/en-us/azure/cosmos-db/mongodb-introduction> "target=\"_blank\""). Hackolade supports both API's, with a separate plugin each. We also support the [Gremlin API](<https://docs.microsoft.com/en-us/azure/cosmos-db/graph-introduction> "target=\"_blank\"") which is documented in [Cosmos DB Gremlin API](CosmosDBGremlin.md).
 
 To perform data modeling for Cosmos DB with Hackolade, you must first download the appropriate Cosmos DB [plugin](DownloadadditionalDBtargetplugin.md).
 
@@ -48,11 +48,11 @@ Hackolade was specially adapted to support the data types and attributes behavio
 
 ## Indexes
 
-By default, all Azure Cosmos DB data is indexed. And while many customers are happy to let Azure Cosmos DB automatically handle all aspects of indexing, it also supports specifying a custom indexing policy for collections during creation. More information can be found [here](<https://docs.microsoft.com/en-us/azure/cosmos-db/indexing-policies> "target=\"_blank\"").
+By default, all Azure Cosmos DB data is indexed. And while many customers are happy to let Azure Cosmos DB automatically handle all aspects of indexing, it also supports specifying a custom indexing policy for collections during creation. More information can be found in [Azure Cosmos DB indexing policies](<https://docs.microsoft.com/en-us/azure/cosmos-db/indexing-policies> "target=\"_blank\"").
 
 ## Stored Procedures, database triggers, and user-defined function
 
-Azure Cosmos DB's language integrated transactional execution of JavaScript lets developers write stored procedures, triggers, and user-defined function (UDFs) natively. Developers can write application logic that be executed on the database storage partitions. More details can be found [here](<https://docs.microsoft.com/en-us/azure/cosmos-db/programming> "target=\"_blank\"").
+Azure Cosmos DB's language integrated transactional execution of JavaScript lets developers write stored procedures, triggers, and user-defined function (UDFs) natively. Developers can write application logic that be executed on the database storage partitions. More details can be found in [Azure Cosmos DB server-side programming](<https://docs.microsoft.com/en-us/azure/cosmos-db/programming> "target=\"_blank\"").
 
 ## Forward-Engineering
 
@@ -66,8 +66,8 @@ By pressing the button "Apply to instance" the system will automatically create 
 
 ## Reverse-Engineering
 
-For the SQL API (previously known as DocumentDB API), the connection is established using a connection string including URI address and port (typically 443), and authentication using an account key. Details on how to connect Hackolade to a Cosmos DB instance can be found on [this page](ConnecttoaCosmosDBinstance.md).
+For the SQL API (previously known as DocumentDB API), the connection is established using a connection string including URI address and port (typically 443), and authentication using an account key. Details on how to connect Hackolade to a Cosmos DB instance can be found on [Connect to a Cosmos DB instance](ConnecttoaCosmosDBinstance.md).
 
-For the MongoDB API, the connection is established using a host address and port (typically 10255), and authentication using a username and password. Click [here](MongoDBAPI.md) for more info.
+For the MongoDB API, the connection is established using a host address and port (typically 10255), and authentication using a username and password. Hackolade Studio connects to accounts with server version 5.0 or later. More details are in [MongoDB API](MongoDBAPI.md).
 
 For more information on Cosmos DB in general, please consult the [website](<https://gotcosmos.com/> "target=\"_blank\"").and [documentation](<https://docs.microsoft.com/en-us/azure/cosmos-db/introduction> "target=\"_blank\"").

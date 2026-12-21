@@ -69,8 +69,21 @@ Go to the Model Definitions tab change the zip code to a string field, and add a
 We can see that the changes in the model definition are immediately reflected wherever referenced:\
 ![How-to definitions maintain applied](<lib/How-to definitions maintain applied.png>)
 
-> [!NOTE]
-> You may assign to references a different name than in its master definition. You may also enter a reference description to supplement the description in the master definition.
+## Properties of a reference
+
+Most properties of a reference come from the definition, so they are read-only in the Properties Pane of the reference. You change them in the definition, and Hackolade Studio applies the change to every reference.
+
+A few properties belong to the reference itself, and you may set them for each reference:
+
+- the name, which may differ from the name of the definition;
+- the **Reference description**, which describes this use of the definition;
+- depending on the target, some other properties of the attribute or column.
+
+If you need your own value for a property that is read-only on a reference, contact [our helpdesk](mailto:helpdesk@hackolade.com).
+
+The **Description** property of a reference shows the description of the definition, as read-only text. Hackolade Studio uses the **Reference description** when it is filled, and the description of the definition otherwise, for example in the DDL and in the generated documentation.
+
+Let's now extend our previous example. The `address` model definition may have the description "Postal address", while you enter "Home address of the person" in the **Reference description** of the `address` attribute in the person entity. The `address` attribute is then documented as "Home address of the person".
 
 ## JSON Schema preview
 
@@ -89,7 +102,7 @@ Whereas, if you choose Internal, the model definition is converted into an inter
 
 ## Deviate from a definition
 
-There is sometimes a need for the reference to have different attributes and properties than its "master" definition. But a reference to a definition is just a pointer to its definition. As a result, it inherits ALL the content of the master definition, including all its attributes and their properties, with no possible deviation. This is NOT a restriction of the software. It is simple logic and is also dictated by the way references to definitions are implemented in general, and in JSON Schema in particular.
+There is sometimes a need for the reference to have different attributes and properties than its "master" definition. But a reference to a definition is just a pointer to its definition. As a result, it inherits all the content of the master definition, including its attributes and their properties, except the few properties described in [Properties of a reference](<https://hackolade.com/help/Addreusabledefinitions.html#Properties%20of%20a%20reference>). This is NOT a restriction of the software. It is simple logic and is also dictated by the way references to definitions are implemented in general, and in JSON Schema in particular.
 
 There are 2 possible workarounds:\
 1\) create another definition with a different schema and/or properties to match the new needs;\

@@ -7,8 +7,12 @@ image: lib/Security-first browser deployment.png
 
 ## The best of both worlds: keep your confidential data models private, and avoid software deployment
 
-With **Hackolade Studio running as a single-page static app in the browser**, organizations gain the key benefits of Software-as-a-Service: immediate access to the **latest version** of the platform **without the need to deploy** or maintain software on user machines.\
+With **Hackolade Studio running as a single-page static app in the browser**, organizations gain the key benefits of Software-as-a-Service: immediate access to the **latest version** of the platform **without the need to deploy** or maintain software on user machines.
+
+\
 At the same time, Hackolade eliminates the most common concern associated with SaaS: the loss of control over data. Through our innovative **serverless** architecture, users retain **complete ownership, confidentiality, residency, and sovereignty over their data models and metadata**.
+
+[Data Modeling in the Browser - No SaaS, Private models, Git Collaboration](<https://youtu.be/SM0v0UWa-Zc> "video")
 
 [Share and socialize data models](<https://youtu.be/aGyugS2hJkw> "video")
 
@@ -16,7 +20,7 @@ Hackolade does **not lock in your models**, nor do we collect, process, or store
 
 ![Security-first browser deployment](<lib/Security-first browser deployment.png>)
 
-This feature is also very handy when combined with the ability to share a model link, as described in [this page](SharemodellinkURL.md), and demonstrated in [this video](<https://community.hackolade.com/slides/slide/share-and-socialize-data-models-67?fullscreen=1> "target=\"_blank\""). It also allows for authors to create and maintain models in the browser.
+This feature is also very handy when combined with the ability to share a model link, as described in [Share model link URL](SharemodellinkURL.md), and demonstrated in [this video](<https://community.hackolade.com/slides/slide/share-and-socialize-data-models-67?fullscreen=1> "target=\"_blank\""). It also allows for authors to create and maintain models in the browser.
 
 > [!IMPORTANT]
 > 1\) the browser deployment is fully available for the Community Edition, and the Read-Only Viewer Edition. The Community edition does not require a license key. Other editions do require a license key. Since v7.9.3, it is also possible to use a Personal, Professional, or Workgroup edition license key in the browser. However, users should be conscious that not all features of these editions are enabled in the browser for a variety of security and technical reasons. While we are progressively enabling many of those features, some might be only available in the desktop deployment.\
@@ -94,7 +98,7 @@ If you want to perform data modeling in a totally secure and offline environment
 
 ### Do you need to obfuscate your data models before you share them?
 
-Use the File > Save Obfuscated As... function to overwrite all texts so you can safely share sensitive ER Diagrams and structures with clients or partners without fear of breaching non-disclosure clauses or the GDPR. This can be particularly useful to help Hackolade support troubleshoot issues you might encounter.
+Use the File > Save Obfuscated As... function to overwrite all texts so you can safely share sensitive ER Diagrams and structures with clients or partners without fear of breaching non-disclosure clauses or the GDPR. This can be particularly useful to help our helpdesk troubleshoot issues you might encounter.
 
 ## Always run the latest and greatest version of Hackolade Studio
 

@@ -142,7 +142,7 @@ Hackolade Studio’s effectiveness and its alignment with organizational needs s
 ## Process for Introducing Improvements
 
 - **Feedback Gathering**: The continuous feedback loop from users will provide insights into potential improvements. Regular engagement (via surveys, support tickets, etc.) helps keep the tool aligned with user needs.
-- **Collaboration with Hackolade**: Establish a formal **communication channel** with our support to discuss possible improvements and to stay updated on new releases, bug fixes, or new features.
+- **Collaboration with Hackolade**: Establish a formal **communication channel** with our helpdesk to discuss possible improvements and to stay updated on new releases, bug fixes, or new features.
 
 ## Metrics for Improvement Success
 

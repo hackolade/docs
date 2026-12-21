@@ -92,11 +92,22 @@ The script can also be exported to the file system via the menu Tools > Forward-
 
 If you store documents in JSON or JSONB columns, Hackolade allows for the schema design of those documents. However, the corresponding JSON structure is **not** forward-engineered in the DDL script, but is useful for developers, analysts and designers.
 
-To apply to instance, you need USAGE privileges, and if that's not possible, then at least `INSERT`, `UPDATE`, `DELETE`, `TRUNCATE`, `REFERENCES`, `TRIGGER`, `CREATE`, `CONNECT`
+### Default values of columns
+
+For a column of a text, date and time, `uuid` or `inet` type, Hackolade Studio writes the Default property in the DDL script as you typed it when it looks like SQL: a SQL value keyword such as `CURRENT_TIMESTAMP`, or a value that starts with a function call, an opening parenthesis or a single quote. Any other value is written between single quotes:
+
+| Default property | DDL script |
+| --- | --- |
+| `active` | `DEFAULT 'active'` |
+| `now() + interval '1 day'` | `DEFAULT now() + interval '1 day'` |
+| `(CURRENT_DATE + 30)` | `DEFAULT (CURRENT_DATE + 30)` |
+| `'version()'` | `DEFAULT 'version()'` |
+
+To force an expression, wrap it in parentheses: without them, `CURRENT_DATE + 30` is written as a text. To force a text, type it with its single quotes: without them, `version()` is written as a call to the function.
 
 ## Reverse-Engineering
 
-The YugabyteDB instance can be hosted on-premises, or on virtualized machines in a private or public cloud. Details on how to connect Hackolade to YugabyteDB can be found on [this page](ConnecttoYugabyteDB.md).
+The YugabyteDB instance can be hosted on-premises, or on virtualized machines in a private or public cloud. Details on how to connect Hackolade to YugabyteDB are in [Connect to YugabyteDB](ConnecttoYugabyteDB.md).
 
 The Hackolade process for reverse-engineering of YugabyteDB databases includes the execution of statements to discover databases, tables, columns and their types, indexes and constraints. For JSON and JSONB columns, Hackolade performs statistical sampling of records followed by probabilistic inference of the JSON document schema.
 
@@ -111,6 +122,6 @@ The Hackolade process for reverse-engineering of YugabyteDB databases includes t
 6\) Function: EXECUTE privilege.\
 7\) Domains: USAGE privilege.
 
-More information is available [here](<https://docs.yugabyte.com/preview/secure/authorization/rbac-model> "target=\"_blank\"").
+More information is in the [YugabyteDB role-based access control documentation](<https://docs.yugabyte.com/preview/secure/authorization/rbac-model> "target=\"_blank\"").
 
 For more information on YugabyteDB in general, please consult the [website](<https://www.yugabyte.com/> "target=\"_blank\"") and [documentation](<https://docs.yugabyte.com/> "target=\"_blank\"").

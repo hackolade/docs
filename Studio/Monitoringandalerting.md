@@ -32,7 +32,7 @@ Alert when the Model Hub container restarts repeatedly, when memory grows withou
 
 ## Logs
 
-The Model Hub writes **JSON logs** to the container’s standard output (stdout). Ship them to your central logging platform. To send them to Hackolade support, follow [Collect the logs](<https://hackolade.com/help/ModelHubinstallationtroubleshooting.html#Collect%20the%20logs>).
+The Model Hub writes **JSON logs** to the container’s standard output (stdout). Ship them to your central logging platform. To send them to our helpdesk, follow [Collect the logs](<https://hackolade.com/help/ModelHubinstallationtroubleshooting.html#Collect%20the%20logs>).
 
 You will see:
 

@@ -5,6 +5,11 @@ image: lib/Polymorphism.png
 ---
 # What is polymorphism?
 
+Polymorphism in data modeling refers to the ability of data instances within the same collection or dataset to conform to different schemas or structural variations. In MongoDB, for example, documents within a single collection may have different fields, data types, or nested structures. These variations may represent different business subtypes, alternative representations of the same concept, or successive [versions of a schema](Schemaversioning.md) coexisting as applications evolve. Data polymorphism provides flexibility while introducing the need to explicitly model, document, validate, and govern the different structural variations.
+
+> [!NOTE]
+> In relational modeling, polymorphism is achieved through supertype-subtypes and [inheritance strategies](Inheritancestrategies.md).
+
 ## Choices
 
 One of the great features of JSON as applicable to NoSQL and Big Data, is the ability to deal with evolving and flexible schemas, both at the level of the general document structure, and at the level of the type of a single field.\

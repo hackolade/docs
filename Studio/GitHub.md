@@ -5,7 +5,7 @@ image: lib/Workgroup - manage hub connections - GitHub.png
 ---
 # GitHub
 
-The information below applies to repositories on github.com in the cloud as well as GitHub Enterprise Server. It explains how to grant Hackolade Studio access to your GitHub account, which is a pre-requisite for using the features "[submit for review](Submitforreview.md)" and "[review change requests](Reviewchangerequests.md)".
+The information below applies to repositories on github.com in the cloud as well as GitHub Enterprise Server. It explains how to grant Hackolade Studio access to your GitHub account. You need this access to [submit for review](Submitforreview.md) and [review change requests](Reviewchangerequests.md), to [work directly with a remote repository](Workingdirectlywitharemoterepo.md) without a local clone, and to [clone a repository from the list of your GitHub repositories](<https://hackolade.com/help/Clonearemoterepository.html#Clone%20from%20your%20Git%20provider>).
 
 ## Personal access tokens
 
@@ -110,9 +110,9 @@ If you see the Authentication Successful tab, you should engage your administrat
 
 ## OAuth with GitHub Server
 
-This section describes how to connect Hackolade Studio to **GitHub Server** using **OAuth device authorization** with a **GitHub App** registered on your instance.
+This section describes how to connect Hackolade Studio to **GitHub Server** using **OAuth device authorization** with an **OAuth App** registered on your instance.
 
-Hackolade Studio desktop can connect to an organization's **GitHub Enterprise Server** using **device authorization** with a **GitHub App** registered on that instance. A user can sign in on that instance instead of having each user provide a Personal Access Token (PAT)
+Hackolade Studio desktop can connect to an organization's **GitHub Enterprise Server** using **device authorization** with an **OAuth App** registered on that instance. A user can sign in on that instance instead of having each user provide a Personal Access Token (PAT)
 
 > [!NOTE]
 > This flow is available in **Hackolade Studio desktop** only. Hackolade Studio in the browser does not provide it for GitHub Server.

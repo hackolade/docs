@@ -21,7 +21,7 @@ The integration of data modeling with governance tools and processes enables sol
 [Collibra Data Dictionary Integration](<https://youtu.be/6UA1Ys_OlMY> "video")
 
 > [!IMPORTANT]
-> The Collibra integration is an add-on feature which requires a specific license key which can be purchased from us [here](mailto:support@hackolade.com?subject=Collibra%20integration%20license).
+> The Collibra integration is an add-on feature which requires a specific license key which can be purchased from us at [helpdesk@hackolade.com](mailto:helpdesk@hackolade.com?subject=Collibra%20integration%20license).
 
 [Collibra](<https://www.collibra.com/> "target=\"_blank\"") is one of the leaders in the space of data governance and metadata management solutions. Metadata management is a core aspect of an organization’s ability to manage its data and information assets. The term “metadata” describes the various facets of an information asset that can improve its usability throughout its life cycle. Metadata is used as a reference for business-oriented and technical projects, and lays the foundations for describing, inventorying and understanding data for multiple use cases.
 
@@ -48,7 +48,7 @@ The diagram below describes the integration flow:\
 
 ### Connect to your Collibra instance
 
-See mode details in [this page](Connectionandauthentication.md).
+See more details in [Connection and authentication](Connectionandauthentication.md).
 
 ### Check for the proper configuration
 
@@ -206,7 +206,7 @@ Changing the scope assignment strategy does not clean, replace, or remove existi
 
 ## Publish business terms bindings
 
-When you publish a Hackolade Studio data model to Collibra, it is possible also for to publish the bindings between model objects and business terms originating from the Collibra glossaries. You must follow instructions in [this page](Glossariesofbusinessterms.md) first, making sure to enable the option **Publish term bindings** to Collibra.
+When you publish a Hackolade Studio data model to Collibra, it is possible also to publish the bindings between model objects and business terms originating from the Collibra glossaries. You must follow instructions in [Glossaries of business terms](Glossariesofbusinessterms.md) first, making sure to enable the option **Publish term bindings** to Collibra.
 
 Each published container, entity, attribute, view, or relationship that is bound to such a term receives the standard Collibra relation **Business Asset represents Data Asset**. The Business Term must already exist in that Collibra instance. Hackolade Studio does not create or update glossary term assets.
 

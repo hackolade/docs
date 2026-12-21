@@ -224,7 +224,7 @@ When you click on the Open button, the Mermaid ER diagram code is parsed and is 
 
 ### From remote repository
 
-Similarly, it is possible, if you have a [repository connection](Connecttoarepositoryhub.md) to a repo provider, to select one or more files with Mermaid ER diagram code.
+Similarly, it is possible, if you have a [repository connection](ConnecttoaGitprovider.md) to a repo provider, to select one or more files with Mermaid ER diagram code.
 
 ### With the Command-Line Interface
 

@@ -6,6 +6,30 @@ seoTitle: Hackolade Studio vulnerabilities and advisories
 
 We commit to acknowledging vulnerability reports within 5 business days, and addressing them as soon as we are able to. We publish the results in the form of security advisories in this vulnerability page.
 
+**\[18-Dec-26\]** [Node.js remote code execution (CVE-2026-143945)](<https://www.cve.org/CVERecord?id=CVE-2026-143945> "target=\"_blank\"")
+
+A use-after-free in the JSON parser of V8, the JavaScript engine bundled with Node.js, lets malformed input corrupt process memory. A critical flaw in the JSON.parse() function built into Node.js 26 lets a remote attacker who can send JSON to an application crash it, no login needed. Every 26.x release before 26.15.1 is affected.
+
+While Hackolade uses Node.js, versions are pinned down, and we never used the compromised versions.
+
+**\[10-Dec-2026\]** [NemesIIS (CVE-2026-142748)](<https://www.cert.europa.eu/publications/security-advisories/2026-024/> "target=\"_blank\"")
+
+NemesIIS is a critical unauthenticated remote code execution flaw in [ASP.NET](http://ASP.NET) on .NET Framework, reachable through IIS.
+
+We are aware of this vulnerability report. But Hackolade does not use .Net. The application is written in JavaScript, Typescript, and ReactJS. This vulnerability does not affect us.
+
+**\[9-Dec-2026\]** [MongoDB Node.js driver SRV validation (CVE-2026-126837)](<https://github.com/advisories/GHSA-qmhq-mh7j-xr7c> "target=\"_blank\"")
+
+A validation flaw in the DNS SRV host discovery of the MongoDB-provided Node.js driver may cause the driver to connect to a host outside the expected domain, if an attacker can control the DNS of an exposed network, when the user connects to an instance using a mongodb+srv:// connection string. An unauthenticated party who can forge or change the DNS SRV response may redirect the connection to a host of their choice. TLS does not prevent this, because the driver verifies the server certificate against the redirected host name.  Connections that use mongodb:// connection strings are not affected.
+
+Hackolade Studio uses the MongoDB-provided Node.js driver.  We allow both mongodb:// connection strings (not affected) and mongodb+srv:// connection strings.  A user connecting to a MongoDB instance for reverse-engineering with a mongodb+srv:// connection string from a network where an attacker controls the DNS may be exposed.  We promptly updated in v9.0.4 and above, the MongoDB Node.js driver to version 7.8.0 patched by MongoDB.
+
+**\[9-Dec-2026\]** [MongoDB Node.js driver timeout](<https://github.com/advisories/GHSA-77w5-j825-v4qm> "target=\"_blank\"")
+
+Applications that set `timeoutMS` (the experimental Client-Side Operation Timeout feature) are affected. If a write uses almost all of its `timeoutMS` budget on a slow link to the database, the driver throws `MongoOperationTimeoutError` after the command was already sent, but in versions >= 6.11.0 through < 6.22.0 and >= 7.0.0 through < 7.8.0 it did not close the connection.
+
+While Hackolade Studio uses the MongoDB-provided Node.js driver, we do not use the experimental Client-Side Operation Timeout feature.
+
 **\[19-Nov-26\]** [Java4Shell (CVE-2026-114938)](<https://access.redhat.com/security/cve/cve-2026-114938> "target=\"_blank\"")
 
 CVE-2026-114938, dubbed "Java4Shell," is a memory corruption vulnerability in the HotSpot Java Virtual Machine (JVM), the runtime shared by Oracle Java SE, OpenJDK, and many downstream Java distributions.

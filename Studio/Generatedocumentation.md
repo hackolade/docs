@@ -55,6 +55,8 @@ a. relationship diagram
 b. properties
 ```
 
+When lineage capture is enabled for the data model, the documentation also includes the lineage of the data model, entities, and attributes. The documentation options have no setting for lineage. To leave it out, follow the steps in [Lineage in generated documentation](<https://hackolade.com/help/Lineagecapture.html#Lineage%20in%20generated%20documentation>).
+
 ## Object selection in File > Generate Documentation
 
 Before generation of the documentation, you're given the opportunity to filter objects and select only the desired ones:
@@ -71,7 +73,7 @@ If you get a "write EPIPE" error:
 "stack": "Error: write EPIPE\n    at WriteWrap.onWriteComplete [as oncomplete] (internal/stream_base_commons.js:83:16)",
 ```
 
-It may be due to an open issue documented [here](<https://github.com/wch/webshot/issues/90> "target=\"_blank\"") and [here](<https://github.com/marcbachmann/node-html-pdf/issues/531> "target=\"_blank\"").
+It may be due to a known issue in the `webshot` and `node-html-pdf` libraries, described in the GitHub issues [`webshot` #90](<https://github.com/wch/webshot/issues/90> "target=\"_blank\"") and [`node-html-pdf` #531](<https://github.com/marcbachmann/node-html-pdf/issues/531> "target=\"_blank\"").
 
 As a workaround, you should execute the following command:
 

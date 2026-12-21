@@ -22,7 +22,7 @@ We understand that each organization is unique, requiring specific licensing fea
 
 Subscriptions taken self-service with our e-Commerce platform reseller FastSpring are automatically renewed until canceled. To cancel your subscription at the next renewal date.
 
-If you’ve paid for a yearly subscription in the last 30-days, and need to cancel your account, you are entitled to a full refund. Simply release your license key and reach out to us at [support@hackolade.com](mailto:support@hackolade.com)
+If you’ve paid for a yearly subscription in the last 30-days, and need to cancel your account, you are entitled to a full refund. Simply release your license key and reach out to us at [helpdesk@hackolade.com](mailto:helpdesk@hackolade.com)
 
 ## License metric "per seat": what does it mean?
 
@@ -42,11 +42,11 @@ FastSpring collects applicable VAT (value-added tax) or GST (goods and services 
 
 Most sales in the EU and some specific other geographic locations require FastSpring to collect and remit VAT or GST to the appropriate authorities. Tax rates differ by country, and customers in some locations can enter their VAT IDs as part of the checkout process if they are exempt from payment of the tax.
 
-For individual country information, please consult [this page](<https://fastspring.com/docs/about-vat-and-sales-tax/> "target=\"_blank\"")..
+For individual country information, please consult [FastSpring's documentation on VAT and sales tax](<https://fastspring.com/docs/about-vat-and-sales-tax/> "target=\"_blank\"").
 
 **Hackolade’s access to your personal and payment information:** Hackolade does **not** have access to your payment information or your credit card numbers.
 
-For personal information entered during checkout, FastSpring is the controller of that information. You may consult FastSpring's Privacy Policy during the checkout process, or [here](<https://fastspring.com/privacy/> "target=\"_blank\"").
+For personal information entered during checkout, FastSpring is the controller of that information. You may consult FastSpring's Privacy Policy during the checkout process, or on the [privacy page of FastSpring's website](<https://fastspring.com/privacy/> "target=\"_blank\"").
 
 ## Are payments secure? Is FastSpring PCI compliant?
 
@@ -78,7 +78,7 @@ A canceled subscription cannot be reactivated.
 
 ## Do you offer any discounted plans?
 
-Yes, for subscriptions, we offer 2 months free (an 18.75% discount) on annual plans as reflected on this page. There is also the possibility of a volume discount. Please contact us at [sales@hackolade.com](mailto:support@hackolade.com) for more information.
+Yes, for subscriptions, we offer 2 months free (an 18.75% discount) on annual plans as reflected on this page. There is also the possibility of a volume discount. Please contact us at [sales@hackolade.com](mailto:sales@hackolade.com) for more information.
 
 ## Does Hackolade offer plans for students?
 
@@ -90,4 +90,4 @@ Academic institutions can apply for enrollment in Hackolade's Academic Program t
 
 Please take a look at our Resources section of the website, with online documentation, [videos](<https://community.hackolade.com/slides> "target=\"_blank\""), [blog posts](<https://hackolade.com/blog.html> "target=\"_blank\""), [sample models](<https://hackolade.com/samplemodels.html> "target=\"_blank\""), and more.
 
-If you can't find the relevant information there, don't be shy and send us an email at [support@hackolade.com](mailto:support@hackolade.com) so we can help you out.
+If you can't find the relevant information there, don't be shy and send us an email at [helpdesk@hackolade.com](mailto:helpdesk@hackolade.com) so we can help you out.

@@ -9,11 +9,16 @@ Hackolade Studio is shipped with out-of-the-box properties displayed in the Prop
 
 Many users want to define their own properties, for example to track PII or GDPR characteristics, or to tie with metadata management and governance. Some power users create hooks to be leveraged in DevOps CI/CD pipelines or in code generation routines.
 
-The user-defined custom properties leverage the [property controls](Propertycontrols.md). This how-to guide takes you through a hands-on exercise to create custom properties.
+The user-defined custom properties leverage the [property controls](Propertycontrols.md).
+
+> [!IMPORTANT]
+> In the desktop application, you can also create and edit custom properties in a form, without editing the JSON files, with the [Custom Properties Editor](CustomPropertiesEditor.md).  The editor is the recommended method.
+
+It is also possible to create and edit custom properties through a configuration in JSON files is explained below.
+
+This how-to guide takes you through a hands-on exercise to create custom properties.
 
 [How-To: User-defined custom properties](<https://youtu.be/eHGhwp03rXo> "video")
-
-There is no UI for the creation and maintenance of custom properties. It is all done through a configuration in JSON files. This may sound a bit scary, but once you see how it works, it is really simple.
 
 Each target, whether native (shipped with Hackolade Studio: Polyglot, JSON, Couchbase, DynamoDB, MongoDB) or installed via plugin, gets a structure in the folder:
 

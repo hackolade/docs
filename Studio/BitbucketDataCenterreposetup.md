@@ -6,7 +6,7 @@ image: lib/Bitbucket Data Center repo settings.png
 # Bitbucket Data Center repo setup
 
 > [!IMPORTANT]
-> The APIs used by Bitbucket Data Center and Bitbucket Cloud differ, resulting in a different setup as well. Consult [this page](BitbucketCloudreposetup.md) if your repo is in Bitbucket Cloud.
+> The APIs used by Bitbucket Data Center and Bitbucket Cloud differ, resulting in a different setup as well. Consult [Bitbucket Cloud repo setup](BitbucketCloudreposetup.md) if your repo is in Bitbucket Cloud.
 
 Several steps must take place first on the Bitbucket Data Center side.
 
@@ -85,4 +85,4 @@ To check the status of the webhook, click on the Edit button, then scroll to the
 
 ![Hub Bitbucket Cloud webhook event logs](<lib/Hub Bitbucket Cloud webhook event logs.png>)
 
-If a failure has occurred, it appears. Click the Event View details button and send it to [support@hackolade.com](mailto:support@hackolade.com?subject=Model%20Hub%20Bitbucket%20webhook%20failed%20event) for troubleshooting.
+If a failure has occurred, it appears. Click the Event View details button and send it to [helpdesk@hackolade.com](mailto:helpdesk@hackolade.com?subject=Model%20Hub%20Bitbucket%20webhook%20failed%20event) for troubleshooting.

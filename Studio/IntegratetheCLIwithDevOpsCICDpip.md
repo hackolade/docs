@@ -30,7 +30,7 @@ The CLI can also be used in the context of compliance with privacy laws to make 
 
 Another common use case we've seen is to use the CLI to compare the models reverse-engineered from different environments (e.g; dev, test, integration, prod) to ensure their synchronization.
 
-The Hackolade command line can of course be used on a stand alone machine. It can also be easily combined with a [git repository](Teamcollaboration.md) for the storage of versioned models and schema artifacts, as well as with [Docker containers](<https://github.com/hackolade/docker/tree/main/Studio> "target=\"_blank\""). Customers have been using this combination either in a push mode, triggered by saving or committing model changes, or in a pull mode, when invoked by a DevOps CI/CD pipeline or a scheduled job. An example of GitHub Actions workflow running the Hackolade Studio CLI is provided [here](<https://github.com/hackolade/studio-cli-github-actions-examples> "target=\"_blank\"").\
+The Hackolade command line can of course be used on a stand alone machine. It can also be easily combined with a [git repository](Teamcollaboration.md) for the storage of versioned models and schema artifacts, as well as with [Docker containers](<https://github.com/hackolade/docker/tree/main/Studio> "target=\"_blank\""). Customers have been using this combination either in a push mode, triggered by saving or committing model changes, or in a pull mode, when invoked by a DevOps CI/CD pipeline or a scheduled job. See our [GitHub Actions workflow examples that run the Hackolade Studio CLI](<https://github.com/hackolade/studio-cli-github-actions-examples> "target=\"_blank\"").\
 ![Metadata-as-Code CLI workflow automation](<lib/Metadata-as-Code CLI workflow automation.png>)
 
 The CLI can also be used for end-to-end synchronization of data structures with business-facing data dictionaries:\
@@ -74,6 +74,17 @@ In a code-first approach, the structure in the production instance evolves. Ever
 4. Commit the merged model which becomes the new baseline model
 
 ![CLI development-first use case](<lib/CLI development-first use case.png>)
+
+### Verify the data model on pull requests
+
+Governance teams often want every change to a data model checked against the modeling rules before a reviewer opens the pull request, the same way code quality tools check application code. They no longer depend on each modeler to run the verification by hand. With the [`verifyModel`](<https://hackolade.com/help/CommandLineInterface.html#verifyModel>) command, your Git platform can run Verify Data Model automatically each time someone opens or updates a pull request, for example with GitHub Actions, GitLab CI/CD, Azure Pipelines or Bitbucket Pipelines:
+
+1. A modeler commits changes to a data model on a branch, and opens a pull request.
+2. The pull request triggers a workflow that runs the `verifyModel` command on the data model.
+3. The result shows on the pull request as a check: passed when the data model complies with the rules, failed when it does not. The platform reads the [exit code](<https://hackolade.com/help/CommandLineInterface.html#Exit%20codes>) of the command to decide, and with `--failOn` you choose whether warnings fail the check too, or only errors. With `--report`, the workflow can keep the CSV report of the failures with the results of the run, so the modeler knows what to fix.
+4. In the settings of your Git platform, make this check required: the pull request cannot be merged until the data model complies with the rules, and reviewers only look at data models that already pass them.
+
+The workflow runs the CLI on a machine where Hackolade Studio is installed, or in a [Docker container](<https://github.com/hackolade/docker/tree/main/Studio> "target=\"_blank\""), with a license that includes the CLI. Save the rules in Tools > Verify Data Model for the user account or the container that runs the CLI.
 
 ## Developing and fine-tuning the CLI commands
 

@@ -26,7 +26,7 @@ Click **New connection** in the left panel to configure a connection.
 - OpenAI (GPT)
 - SpaceXAI (Grok)
 
-Additional providers will be introduced progressively, with priorities determined by customer requests. The dropdown list already shows some of them, greyed out with the **Soon** label: they cannot be selected yet. If your preferred provider is not listed, click **Contact us!** below the **Provider** field to prepare an email, or contact our Helpdesk at [support@hackolade.com](mailto:support@hackolade.com?subject=Support%20for%20additional%20AI%20provider) to submit a request.
+Additional providers will be introduced progressively, with priorities determined by customer requests. The dropdown list already shows some of them, greyed out with the **Soon** label: they cannot be selected yet. If your preferred provider is not listed, click **Contact us!** below the **Provider** field to prepare an email, or contact our Helpdesk at [helpdesk@hackolade.com](mailto:helpdesk@hackolade.com?subject=Support%20for%20additional%20AI%20provider) to submit a request.
 
 **API Key:** Enter the API key associated with your account at the selected provider. Click **Generate** to access the provider's website and obtain an API key if you do not already have one. API keys are typically obtained separately from consumer AI subscriptions and may require an account with API billing enabled. You may also have to get this API key from your administrator.
 
@@ -67,6 +67,36 @@ To remove a connection that is no longer needed, select it from the left panel a
 <img src="lib/AI connection disconnect confirmation.png" alt="AI connection disconnect confirmation dialog" width="368">
 
 Removing a connection deletes its configuration from Hackolade Studio but does not revoke the API key at the provider. If the key should no longer be used, revoke it separately through the provider's administration interface.
+
+## Available providers and models
+
+Each version of Hackolade Studio supports a set of AI providers, visible in the **Provider** list, and contains a list of AI models, with the families of models and the models that each provider was offering when the version was built. New providers and models can be added with new versions of Hackolade Studio.
+
+But AI providers release new models every few weeks, and retire older ones. Hackolade therefore publishes an [updated list of AI models](<https://hackolade.com/versionInfo/model-catalog-v1.json> "target=\"_blank\"") at hackolade.com, so that you can get the new models without needing to install a new version of Hackolade Studio.
+
+The first time you work with the [AI-assisted data modeling features](AI-assisteddatamodeling.md) after a restart of the application, Hackolade Studio accesses the updated list, and refreshes its internal storage when it is more recent. That local copy is used when hackolade.com can't be reached. No user intervention is needed to fetch these updates.
+
+For each connection, the model selector of the [AI chat panel](<https://hackolade.com/help/AIchatpanel.html#Select%20an%20AI%20model>) displays the models of the families in that list that the provider offers for your API key, with the two most recent versions of each family. When a provider releases a new version of a family that is already in the list, you may use it when the provider makes it available, and Hackolade publishes it in the updated list.
+
+With an offline license, or when your organization turns off these updates in the [deployment policy](<https://hackolade.com/help/RestrictAIinthedeploymentpolicy.html#Disable%20check%20for%20AI%20model%20catalog%20updates>), Hackolade Studio uses only the list of your version. Your organization can also restrict the providers and the custom base URL that you can use, as described in the next section.
+
+## If your AI use has been restricted
+
+Your organization may have [restricted your use of AI](ControlAIuseinyourorganization.md) in Hackolade Studio. The impact is as follows:
+
+- the **Provider** list shows only the providers your organization allows;
+- the **Use a custom base URL** link may be hidden.
+
+Connections you created before your organization set these restrictions remain in the list, but you may no longer be able to use some of them. You may encounter the following messages:
+
+- **"Your organization doesn't allow the AI provider or the base URL of ..."**, with the name of your connection: select the connection in **Manage AI Connections** and look at its **Base URL**:
+  - If it has one, click **Edit**, empty the **Base URL** field, and click **Connect**. If the API key came with that address, you may also need a key from the provider.
+  - If there was no base URL, or if the message stays, the provider is not allowed. Create a connection to a provider of the **Provider** list.
+- **"Your organization doesn't offer the AI provider of this connection."** or **"Your organization doesn't allow a custom base URL. Please remove it from this connection."**: do the same as for the previous message.
+- **"Your organization doesn't offer any of the AI providers available yet."**: you can't solve this yourself. Send the message to your administrator.
+- **"Hackolade Studio couldn't read your organization's AI settings, so no AI provider can be used. Please contact your administrator."**: you can't solve this yourself. Send the message to your administrator.
+
+If you are the administrator, read [Control AI use in your organization](ControlAIuseinyourorganization.md) to set these restrictions or to help a user.
 
 ## Self-hosted models and enterprise gateways
 

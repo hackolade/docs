@@ -9,7 +9,9 @@ DocumentDB clusters are deployed within an Amazon Virtual Private Cloud (Amazon 
 
 Often the situation requires Hackolade to access the DocumentDB resources from outside the cluster's VPC. In that case, you can use SSH tunneling (also known as *port forwarding*) to access your DocumentDB resources through an EC2 instance.
 
-You must first follow carefully and precisely all the steps described in [this page](<https://docs.aws.amazon.com/documentdb/latest/developerguide/connect-ec2.html> "target=\"_blank\"").
+Hackolade Studio connects to DocumentDB 5.0 or later. It cannot connect to a DocumentDB 3.6 or 4.0 cluster.
+
+You must first follow carefully and precisely all the steps described in [Connect using Amazon EC2](<https://docs.aws.amazon.com/documentdb/latest/developerguide/connect-ec2.html> "target=\"_blank\"").
 
 Finally, you need to populate the corresponding values in the Hackolade connection settings dialog tabs:
 
@@ -34,4 +36,4 @@ The private key for your EC2 instance is created in the left menu of your EC2 in
 Finally, in order to retrieve the cluster metadata, go to the Authentication tab, and paste the Access Key ID received from your administrator, and Secret Access Key for your IAM.
 
 ![DocumentDB AWS access tab](<lib/DocumentDB AWS access tab.png>)\
-If you wish to handle AWS authentication through the [credentials file](<https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html> "target=\"_blank\""), you may leave blank the Access Key ID and Secret Access Key fields, knowing that Hackolade Studio supplies credentials following the recommendations described [here](<https://docs.aws.amazon.com/sdk-for-javascript/v2/developer-guide/setting-credentials-node.html> "target=\"_blank\""). Or use a temporary [session token](<https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_use-resources.html> "target=\"_blank\"").
+If you wish to handle AWS authentication through the [credentials file](<https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html> "target=\"_blank\""), you may leave blank the Access Key ID and Secret Access Key fields, knowing that Hackolade Studio supplies credentials following the recommendations described in [Setting credentials in Node.js](<https://docs.aws.amazon.com/sdk-for-javascript/v2/developer-guide/setting-credentials-node.html> "target=\"_blank\""). Or use a temporary [session token](<https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_use-resources.html> "target=\"_blank\"").

@@ -7,6 +7,9 @@ image: lib/Workgroup merge branch screen.png
 
 Other ad-hoc actions allow you to adjust your repository.
 
+> [!NOTE]
+> These actions need a local clone. With a [remote repository](Workingdirectlywitharemoterepo.md), **Other actions** shows a message instead. In the desktop app, the message invites you to clone the repository and shows a **Clone with HTTPS** button. In the browser app, it invites you to use the desktop app.
+
 ## Merge branches
 
 Merging is Git's way of putting a forked history back together again. Merging allows you to combine multiple sequences of commits into one unified history. In the most frequent use cases, merging is used to combine two branches. It creates a new "merge commit" that combines the changes of each queued merge commit sequence.

@@ -9,6 +9,8 @@ This feature of Hackolade Studio is often called "subject area" or "sub-model" i
 
 With v4.3.2, Hackolade Studio has the possibility to add separate ER Diagram Views (ERDV): a subset of entities selected from the main ER diagram, to help manage large models by focusing on a smaller set of entities, by domain or subject.
 
+[How-To: ER Diagram Views](<https://youtu.be/G2PtXDXxchs> "video")
+
 Entities may appear in multiple Diagram Views. Modifications made inside Diagram Views are immediately reflected in the main diagram and other views where present. And vice-versa.
 
 To find all the Diagram Views that contain a given entity, type the entity name in the search bar at the top of the Object Browser. The filtered tree shows the entity and every Diagram View where it appears. See [Object browser pane](Objectbrowserpane.md).

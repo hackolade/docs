@@ -1,15 +1,15 @@
 ---
-description: "Ways to get help with Hackolade Studio: eLearning, online manual, videos and support tickets, with response times and SLA."
+description: "Ways to get help with Hackolade Studio: eLearning, online manual, videos and tickets to our helpdesk, with response times and SLA."
 seoTitle: How to get help and support
 ---
-# How to get help and support?
+# How to get help?
 
 The different options currently available are:
 
 - [eLearning platform](https://community.hackolade.com/slides/all) with self-paced tutorials
 - Read the online [manual](<http://hackolade.com/help> "target=\"_blank\"")
 - Watch these short [videos](<http://hackolade.com/videos.html> "target=\"_blank\"")
-- Send an [email](mailto:support@hackolade.com) to open a ticket to [support@hackolade.com](mailto:support@hackolade.com?subject=Hackolade%20Studio%20question)
+- Send an [email](mailto:helpdesk@hackolade.com) to open a ticket to [helpdesk@hackolade.com](mailto:helpdesk@hackolade.com?subject=Hackolade%20Studio%20question)
 
 ## When opening a ticket
 
@@ -27,11 +27,11 @@ It is useful to share precise and detailed information in order to speed up trou
 
 ## The XY problem
 
-When creating a ticket for support, it may also be helpful to take into consideration the following...
+When you open a ticket with our helpdesk, it may also be helpful to take into consideration the following...
 
 The [XY problem](<https://en.wikipedia.org/wiki/XY_problem> "target=\"_blank\"") arises when someone attempts to solve problem X, and uses solution Y in an attempt to solve problem X, then also faces challenges with solution Y. Instead of seeking help for problem X, they request support for solution Y, obscuring the root cause and leading to miscommunication, wasted time, and suboptimal solutions.
 
-The XY problem is further described [here](<https://xyproblem.info/> "target=\"_blank\""): In particular, it describes what to do about it:
+The XY problem is further described at [xyproblem.info](<https://xyproblem.info/> "target=\"_blank\""): In particular, it describes what to do about it:
 
 - Always include information about a broader picture along with any attempted solution.
 - If someone asks for more information, do provide details.

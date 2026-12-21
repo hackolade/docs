@@ -11,7 +11,7 @@ You may also [view this tutorial](<https://community.hackolade.com/slides/slide/
 
 [Hackolade Tutorial - Part 13: Leverage a Polyglot data model](<https://youtu.be/Bv0bzJP6CZ0> "video")
 
-Summary slides can be found [here](<https://www.slideshare.net/PascalDesmarets1/hackolade-tutorial-part-13-leverage-a-polyglot-data-model> "target=\"_blank\"").
+You may also read the [summary slides of this tutorial](<https://www.slideshare.net/PascalDesmarets1/hackolade-tutorial-part-13-leverage-a-polyglot-data-model> "target=\"_blank\"").
 
 A polyglot data model can be viewed as a logical model in the sense that it is technology-independent. And if your physical models will be strictly relational, a polyglot model can be logical, just like you've been used to with traditional legacy data modeling tools.
 
@@ -40,7 +40,7 @@ Again, while our Polyglot model is technology-agnostic like logical models, it i
 
 Typically in logical models, you will have normalized entities, and you may denormalize in the physical model for performance. With a Polyglot model, it is advised to do things the other way around. You should use query-driven access patterns to define Polyglot structures with complex data types, including denormalization and polymorphism. When you derive to an RDBMS target, you will want to let our process normalize the structure, while you will want to keep the hierarchical structure for technology targets that allow it.
 
-An example is provided [here](<https://hackolade.com/help/PolyglotDataModeling.html#Logical%20modeling>).
+See the [logical modeling example](<https://hackolade.com/help/PolyglotDataModeling.html#Logical%20modeling>).
 
 ## Create a polyglot data model
 
@@ -86,6 +86,12 @@ Once a target model has been created and derived from a polyglot model, it conta
 
 You may also join entities from multiple polyglot models by repeating the operation to derive from polyglot.\
 ![Polyglot reference property](<lib/Polyglot reference property.png>)
+
+### Duplicate a derived entity
+
+In the diagram, the (p) after the name of an entity or a container shows that it is derived from a polyglot data model. When you duplicate a derived entity in the target data model, the copy keeps the reference to the same polyglot entity. Both entities show the (p), and when you [update the target data model](<https://hackolade.com/help/LeverageaPolyglotdatamodel.html#Update%20target%20model%20with%20changes%20in%20polyglot%20model>), the changes apply to both of them. You can derive the same polyglot entity more than once in a target data model this way.
+
+To make the copy independent, select it and, in the Properties Pane, click the **x** at the end of the `$ref` property, then click **Yes** in the warning. The copy keeps its structure, but it no longer reflects the changes made to the polyglot entity, and the (p) disappears from its name. When you update the target data model, the changes apply to the original entity only.
 
 ## Update target model with changes in polyglot model
 

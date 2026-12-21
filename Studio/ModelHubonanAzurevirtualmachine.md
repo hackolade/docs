@@ -6,7 +6,7 @@ seoTitle: Deploy Hackolade Model Hub on an Azure virtual machine
 
 This guide shows one way to deploy the Model Hub on Azure: a virtual machine, an Azure Database for PostgreSQL flexible server, and an Application Gateway that serves it over HTTPS. Other setups work too, as long as your users reach the Model Hub over HTTPS on its hostname: see [Adapt this example](<https://hackolade.com/help/ModelHubonanAzurevirtualmachine.html#Adapt%20this%20example>).
 
-Before you start, complete the [Model Hub prerequisites](ModelHubprerequisites.md): the Hackolade Helpdesk must have registered your hostname. This guide is for your infrastructure team, and needs no license key: the license key is entered in the browser after the installation. The guide uses `hck.example.com` as the hostname; replace it with yours everywhere. If a step fails, [Model Hub installation troubleshooting](ModelHubinstallationtroubleshooting.md) lists the checks to run and what to send to Hackolade support. For the meaning of each setting of the Model Hub itself, see [Model Hub on your own server](ModelHubonyourownserver.md).
+Before you start, complete the [Model Hub prerequisites](ModelHubprerequisites.md): our helpdesk must have registered your hostname. This guide is for your infrastructure team, and needs no license key: the license key is entered in the browser after the installation. The guide uses `hck.example.com` as the hostname; replace it with yours everywhere. If a step fails, [Model Hub installation troubleshooting](ModelHubinstallationtroubleshooting.md) lists the checks to run and what to send to Hackolade support. For the meaning of each setting of the Model Hub itself, see [Model Hub on your own server](ModelHubonyourownserver.md).
 
 > [!TIP]
 > To build this deployment with code instead of the Azure console, start from our [Bicep example](<https://github.com/hackolade/model-hub-deployment/tree/main/azure> "target=\"_blank\""). It builds the same deployment, and its comments name the step of this guide that each part follows. Read this guide first: it explains what the code builds and what to adapt.
@@ -141,6 +141,8 @@ Create the file `/opt/model-hub/.env` with the Model Hub version you deploy, fro
 MODEL_HUB_VERSION=<model-hub-version>
 ```
 
+For the hardened image, add `-hardened` to the version, for example `1.0.3-hardened`, as described in [Standard or hardened image](<https://hackolade.com/help/Installandstarttheserver.html#Standard%20or%20hardened%20image>).
+
 Create the file `/opt/model-hub/docker-compose.yml`, with your server name in `DB_CONNECTION`:
 
 ```yaml
@@ -238,7 +240,7 @@ nslookup hck.example.com
 curl.exe -I https://hck.example.com/health
 ```
 
-Then open `https://hck.example.com` in your browser: the Model Hub loads. The installation is done. Whoever holds the license key, usually the person who registered the hostname, then continues with the [Model Hub configuration](ModelHubconfiguration.md): the license key, sign-in and Git repositories. Your users can work in the Model Hub once it is done.
+Then open `https://hck.example.com` in your browser: the Model Hub loads. The installation is done. The person who leads the Model Hub project then continues with the [Model Hub configuration](ModelHubconfiguration.md): the license key, sign-in and Git repositories. Your users can work in the Model Hub once it is done.
 
 ## When something does not work
 

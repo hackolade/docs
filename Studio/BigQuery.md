@@ -79,4 +79,6 @@ The connection uses a Google Cloud IAM credentials key file, as explained in [Co
 
 The Hackolade process for reverse-engineering of Google BigQuery datasets includes the execution of SQL statements to discover datasets, tables and views, columns and their data types, as well as the tags of datasets, tables and views, and the data governance tags of columns. If JSON is detected in text columns, Hackolade performs statistical sampling of records followed by probabilistic inference of the JSON document schema.
 
+After you connect, you can selectively fetch the tables and views of the datasets you need, so that connecting relmains fast in a large project, as explained in [Fetch the tables of a dataset](<https://hackolade.com/help/ConnecttoaBigQueryinstance.html#Fetch%20the%20tables%20of%20a%20dataset>).
+
 For more information on Google BigQuery in general, please consult the [website](<https://cloud.google.com/bigquery/docs> "target=\"_blank\"").

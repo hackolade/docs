@@ -71,7 +71,7 @@ MongoDB views are handled through a pipeline projection of the fields of a colle
 
 MongoDB provides a in-use encryption (previously known as the field level encryption ("FLE") framework), both server-side and client-side. Applications can encrypt fields in documents *prior* to transmitting data over the wire to the server.
 
-Hackolade Studio supports MongoDB FLE functionality. See [MongoDB Field-Level Encryption](MongoDBField-LevelEncryption.md) for details.
+Hackolade Studio lets you model MongoDB FLE. Connecting to an instance with FLE parameters, for reverse-engineering or to apply a script, has been deprecated as of v8.1.5; contact [helpdesk@hackolade.com](mailto:helpdesk@hackolade.com?subject=MongoDB%20Field-Level%20Encryption) if needed. See [MongoDB Field-Level Encryption](MongoDBField-LevelEncryption.md) for details.
 
 ## Sharding
 
@@ -112,12 +112,15 @@ A button lets the user apply to a selected instance the script to create databas
 
 ## Reverse-Engineering
 
-The connection is established using a connection string including (IP) address and port (typically 27017), and authentication using username/password if applicable. X.409 SSL encryption can be specified, and SSH tunneling to a Cloud instance is supported as well. Hackolade also supports MongoDB Enterprise security features, with LDAP and Kerberos authentication.
+The connection is established using a connection string including (IP) address and port (typically 27017), and authentication using username/password if applicable. X.409 SSL encryption can be specified, and SSH tunneling to a Cloud instance is supported as well. Hackolade also supports MongoDB Enterprise security features, with LDAP authentication, and Kerberos authentication (deprecated as of v8.1.5).
 
-The Hackolade process for reverse-engineering of MongoDB databases is different depending on the MongoDB version. For versions prior to 3.2, collections are queried with a random function. Starting with version 3.2, Hackolade uses [$sample](<https://docs.mongodb.com/manual/reference/operator/aggregation/sample/> "target=\"_blank\"") syntax to perform the statistical sampling followed by the schema inference. You may define a custom sampling with a specific aggregation pipeline query and sort. You may also enable inference of implicit relationship in the data.
+> [!IMPORTANT]
+> To connect to an instance, for reverse-engineering or to apply a script, Hackolade Studio requires MongoDB server version 4.4 or later. The **DB version** property of the data model still lists earlier versions, so you can keep modeling for them and generate their scripts.
+
+Hackolade uses [$sample](<https://docs.mongodb.com/manual/reference/operator/aggregation/sample/> "target=\"_blank\"") syntax to perform the statistical sampling followed by the schema inference. You may define a custom sampling with a specific aggregation pipeline query and sort. You may also enable inference of implicit relationship in the data.
 
 For more information on MongoDB in general, please consult the [website](<http://www.mongodb.com/> "target=\"_blank\"").
 
 ## Field-Level Encryption
 
-Hackolade supports MongoDB's Field-Level Encryption framework. See [MongoDB Field-Level Encryption](MongoDBField-LevelEncryption.md) for details.
+Hackolade supports the modeling of MongoDB's Field-Level Encryption framework. Connecting with Field-Level Encryption parameters has been deprecated as of v8.1.5. See [MongoDB Field-Level Encryption](MongoDBField-LevelEncryption.md) for details.

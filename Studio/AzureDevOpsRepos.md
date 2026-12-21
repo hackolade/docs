@@ -5,12 +5,13 @@ image: lib/Worgroup - manage connection Azure DevOps.png
 ---
 # Azure DevOps Repos
 
-The information below applies to repositories hosted on [Azure Repos](<https://learn.microsoft.com/en-us/azure/devops/repos/get-started/what-is-repos?view=azure-devops> "target=\"_blank\""), part of Azure DevOps Services. It explains how to grant Hackolade Studio access to your Azure DevOps account, which is a pre-requisite for using the features [submit for review](Submitforreview.md) and [review change requests](Reviewchangerequests.md).
+The information below applies to repositories hosted on [Azure Repos](<https://learn.microsoft.com/en-us/azure/devops/repos/get-started/what-is-repos?view=azure-devops> "target=\"_blank\""), part of Azure DevOps Services. It explains how to grant Hackolade Studio access to your Azure DevOps account. You need this access to [submit for review](Submitforreview.md) and [review change requests](Reviewchangerequests.md), to [work directly with a remote repository](Workingdirectlywitharemoterepo.md) without a local clone, and to [clone a repository from the list of your Azure DevOps repositories](<https://hackolade.com/help/Clonearemoterepository.html#Clone%20from%20your%20Git%20provider>).
 
 > [!IMPORTANT]
 > While Azure Repos supports two types of version control: [Git](<https://learn.microsoft.com/en-us/azure/devops/repos/git/gitquickstart?view=azure-devops> "target=\"_blank\"") and [Team Foundation Version Control](<https://learn.microsoft.com/en-us/azure/devops/repos/tfvc/what-is-tfvc?view=azure-devops> "target=\"_blank\"") (TFVC), Hackolade Studio will only function with the Git type in Azure Repos.
 
-**Warning** on Windows machines: if you get an error message "OpenSSL SSL_connect: Connection was reset in connection to dev.azure.com:443". This issue is not specifically related to Hackolade Studio. It can be solved by turning off IPv6 in Network Connections. See [this page](<https://stackoverflow.com/a/69712045> "target=\"_blank\"") for instructions.
+> [!WARNING]
+> On Windows, if you get the error message "OpenSSL SSL_connect: Connection was reset in connection to dev.azure.com:443", turn off IPv6 in Network Connections. This issue is not specific to Hackolade Studio. See [this Stack Overflow answer on turning off IPv6](<https://stackoverflow.com/a/69712045> "target=\"_blank\"") for instructions.
 
 ## Personal Access Tokens
 
@@ -27,7 +28,7 @@ On Azure DevOps, click on the "New token" button, give it a meaningful name - e.
 Click on the "Create" button, then copy-paste the generated token in Hackolade Studio. As a last step, click on the "Connect" button and you are all set! In case you need more information about personal access tokens, you can have a look at the [Azure DevOps documentation](<https://learn.microsoft.com/en-us/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate> "target=\"_blank\"").
 
 > [!NOTE]
-> The use of regular username and password has been deprecated by Azure DevOps for security reasons on March 2, 2020 (read [this page](<https://devblogs.microsoft.com/devops/azure-devops-will-no-longer-support-alternate-credentials-authentication/> "target=\"_blank\"") for more details). That's why it is not supported by Hackolade.
+> The use of regular username and password has been deprecated by Azure DevOps for security reasons on March 2, 2020 (read [the Azure DevOps announcement](<https://devblogs.microsoft.com/devops/azure-devops-will-no-longer-support-alternate-credentials-authentication/> "target=\"_blank\"") for more details). That's why it is not supported by Hackolade.
 
 If you haven't set a valid personal access token, you may get the error message below, indicating that your token has been revoked, or that it does not grant enough permissions to Hackolade Studio.
 

@@ -27,7 +27,7 @@ In this example, the Orders data model is open. Its four conversations are liste
 
 Click **About other data models** or **Archived conversations** at the bottom of the sidebar to open that list, and click the arrow at the top of the list to go back.
 
-The most recent conversations come first, grouped by date. Each conversation takes its title from your first message. Each time you run [Assist me](<https://hackolade.com/help/AIchatpanel.html#Use%20Assist%20me%20on%20a%20model%20object>), a new conversation starts, even on the same object.
+The most recent conversations come first, grouped by date. After the first answer, the AI assistant gives each conversation a short title. Each time you run [Assist me](<https://hackolade.com/help/AIchatpanel.html#Use%20Assist%20me%20on%20a%20model%20object>), a new conversation starts, even on the same object.
 
 ## Open a conversation
 
@@ -35,7 +35,7 @@ Click a conversation in the list to open it. You can do so while the AI is still
 
 ## Rename a conversation
 
-Click the pencil next to the title of the conversation at the top of the panel. In the list, click **More actions** (**...**) on the line of the conversation, then **Rename**.
+Click the pencil next to the title of the conversation at the top of the panel. In the list, click **More actions** (**...**) on the line of the conversation, then **Rename**. The AI assistant never replaces a title that you typed.
 
 ## Archive a conversation
 
@@ -78,7 +78,7 @@ With **Continue in this data model**, the conversation moves to **About this dat
 
 ## Where your conversations are stored
 
-Your conversations are personal. Hackolade Studio keeps them on your computer, encrypted, and never in the data model. If you work with a shared Git repository in Workgroup Edition, your conversations are not pushed with your data models, and the people with whom you share a data model do not see them. Hackolade does not receive them either, unless you deliberately [share a saved chat with our helpdesk](<https://hackolade.com/help/AIchatpanel.html#Share%20your%20feedback%20with%20our%20Helpdesk>).
+Your conversations are personal. Hackolade Studio keeps them on your computer, encrypted, and never in the data model. If you work with a shared Git repository in Workgroup Edition, your conversations are not pushed with your data models, and the people with whom you share a data model do not see them. Hackolade does not receive them either, unless you deliberately [share a saved chat with our helpdesk](<https://hackolade.com/help/AIchatpanel.html#Share%20your%20feedback%20with%20our%20helpdesk>).
 
 All your conversations are kept in one place in your user profile, whatever their data model. When you open several instances of Hackolade Studio at the same time, they all show the same conversations.
 
@@ -101,7 +101,7 @@ The [backup of your options and connection settings](<https://hackolade.com/help
 
 ## When your organization turns the chat history off
 
-An administrator can prevent Hackolade Studio from saving AI conversations on the computers of your organization, with the [deployment policy](<https://hackolade.com/help/Deploymentpolicy.html#Check%20whether%20AI%20conversations%20are%20disallowed>). The list of conversations is then hidden, and each conversation lasts until you close Hackolade Studio. You can still start a new conversation with **New chat** (**+**). The conversations saved before the chat history was turned off remain on your computer, but you can no longer open them.
+An administrator can prevent Hackolade Studio from saving AI conversations on the computers of your organization, with the [deployment policy](<https://hackolade.com/help/Deploymentpolicy.html#Disallow%20AI%20conversations>). The list of conversations is then hidden, and each conversation lasts until you close Hackolade Studio. You can still start a new conversation with **New chat** (**+**). The conversations saved before the chat history was turned off remain on your computer, but you can no longer open them.
 
 ## When the chat history is not available
 

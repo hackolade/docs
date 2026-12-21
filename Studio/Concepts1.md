@@ -63,7 +63,7 @@ You can clone as many repositories as you want. You can open each of them indivi
 Cloning a remote repository should normally happen only once, whereas the other actions below typically happen on a regular basis.
 
 > [!NOTE]
-> We skipped on purpose the concept of *creating* a repository. In most cases, you will work with existing repositories, created by the administrator in your organization. If you need to create a new repo, you should create it first on your provider's platform ([GitHub](<https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository> "target=\"_blank\""), [GitLab](<https://docs.gitlab.com/ee/user/project/working_with_projects.html#create-a-project> "target=\"_blank\""), [Bitbucket](<https://support.atlassian.com/bitbucket-cloud/docs/create-a-git-repository/> "target=\"_blank\""), [Azure Repos](<https://azure.microsoft.com/en-us/services/devops/repos/> "target=\"_blank\"")), then clone it in Hackolade Studio as described [here](Clonearemoterepository.md).
+> We skipped on purpose the concept of *creating* a repository. In most cases, you will work with existing repositories, created by the administrator in your organization. If you need to create a new repo, you should create it first on your provider's platform ([GitHub](<https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository> "target=\"_blank\""), [GitLab](<https://docs.gitlab.com/ee/user/project/working_with_projects.html#create-a-project> "target=\"_blank\""), [Bitbucket](<https://support.atlassian.com/bitbucket-cloud/docs/create-a-git-repository/> "target=\"_blank\""), [Azure Repos](<https://azure.microsoft.com/en-us/services/devops/repos/> "target=\"_blank\"")), then [clone it in Hackolade Studio](Clonearemoterepository.md).
 
 ## Commit
 
@@ -132,12 +132,12 @@ Another very [popular article](<https://nvie.com/posts/a-successful-git-branchin
 
 ## Create a change/merge/pull requests
 
-The peer review feature is a very popular collaboration extension to Git, supported by most of the repository hubs. It allows changes made by a user to be submitted for review and approval by another user before being merged into a target branch.
+The peer review feature is a very popular collaboration extension to Git, supported by most Git providers. It allows changes made by a user to be submitted for review and approval by another user before being merged into a target branch.
 
 Changes to data models are proposed in a branch, to ensure that the target branch only contains finished and approved work. Anyone with read access to a repository is allowed to submit changes for review.
 
 > [!NOTE]
-> The naming conventions differ slightly between repository hub providers. GitHub, for example, uses the terminology *pull requests*, whereas GitLab uses *merge requests*. Both refer to the same concept. Hackolade Studio takes into account the specific terminology of the hub provider. However, in this documentation, we abstract them and refer to the more generic "change requests".
+> The naming conventions differ slightly between Git providers. GitHub, for example, uses the terminology *pull requests*, whereas GitLab uses *merge requests*. Both refer to the same concept. Hackolade Studio takes into account the specific terminology of the Git provider. However, in this documentation, we abstract them and refer to the more generic "change requests".
 
 ## Review of change/merge/pull requests
 

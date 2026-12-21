@@ -15,7 +15,7 @@ For authentication methods other than User/Password authentication (like Kerbero
 
 ## Example
 
-Assuming a procedure as described [here](<https://docs.mongodb.com/manual/tutorial/enable-authentication/> "target=\"_blank\"") but with 'readWrite' rights:
+Assuming a procedure as described in [Enable access control](<https://docs.mongodb.com/manual/tutorial/enable-authentication/> "target=\"_blank\"") but with 'readWrite' rights:
 
 ```json
 use admin

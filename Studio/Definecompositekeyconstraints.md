@@ -1,6 +1,7 @@
 ---
 description: Create composite primary keys and composite foreign key relationships in Hackolade Studio data models.
 seoTitle: Define composite primary and foreign keys
+image: lib/Relationships - composite foreign keys.png
 ---
 # Define composite key constraints
 
@@ -36,11 +37,11 @@ Composite PK constraints appear out-of-line in DDL output.
 
 ## Foreign key relationships
 
-As described in [this page](RelationshiplinesinERdiagram.md), simple foreign key relationships can be defined in a number of different ways, via drag-and-drop in the ERD, using the Actions menu or the contextual menu, or via the Properties Pane.
+As described in [Relationship lines in ER diagram](RelationshiplinesinERdiagram.md), simple foreign key relationships can be defined in a number of different ways, via drag-and-drop in the ERD, using the Actions menu or the contextual menu, or via the Properties Pane.
 
 If you have multiple columns in a primary key, it is likely that you have foreign key relationships that include multiple columns to form a composite FK.
 
-When it comes to composite foreign key constraints (a.k.a compound foreign key constraints), it is not possible to define via drag-and-drop. Actually, you may start from a simple FK relationship defined with any of the of the methods above (including drag-and-drop), then enrich it with using the Properties Pane for the relationship by adding the parent and child attributes, using the + sign:\
+When it comes to composite foreign key constraints (a.k.a compound foreign key constraints), it is not possible to define them via drag-and-drop, which maps one pair of attributes, as described in [Create a relationship with drag-and-drop](<https://hackolade.com/help/RelationshiplinesinERdiagram.html#Create%20a%20relationship%20with%20drag-and-drop>). Actually, you may start from a simple FK relationship defined with any of the of the methods above (including drag-and-drop), then enrich it with using the Properties Pane for the relationship by adding the parent and child attributes, using the + sign:\
 ![Relationships - composite foreign keys](<lib/Relationships - composite foreign keys.png>)
 
 Composite FK constraints appear out-of-line in DDL output.

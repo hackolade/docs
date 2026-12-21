@@ -104,7 +104,7 @@ db.runCommand({
 MongoDB also supports two methods of client-side field level encryption:
 
 - Automatic encryption of fields: applications must create a database connection object using the [`Mongo()`](<https://docs.mongodb.com/manual/reference/method/Mongo/#connect-to-a-mongodb-cluster-with-automatic-client-side-encryption-enabled> "target=\"_blank\"") constructor with the automatic encryption configuration settings. The configuration settings must include automatic encryption rules using a strict subset of the $jsonschema validator (same as the server-side encryption described above.) Applications do not have to modify code associated with the read/write operation. See [Automatic Encryption Rules](<https://docs.mongodb.com/manual/reference/security-client-side-automatic-json-schema/#std-label-field-level-encryption-json-schema> "target=\"_blank\"") for complete documentation on automatic encryption rules.
-- Explicit (manual) encryption of fields: applications are responsible for selecting the appropriate data encryption key for encryption/decryption on a per-operation basis. The connection is also established using the [`Mongo()`](<https://docs.mongodb.com/manual/reference/method/Mongo/#connect-to-a-mongodb-cluster-with-client-side-encryption-enabled> "target=\"_blank\"") constructor, but without declaring a $jsonschema validator. For more information, see [this page](<https://docs.mongodb.com/manual/core/security-explicit-client-side-encryption/> "target=\"_blank\"").\
+- Explicit (manual) encryption of fields: applications are responsible for selecting the appropriate data encryption key for encryption/decryption on a per-operation basis. The connection is also established using the [`Mongo()`](<https://docs.mongodb.com/manual/reference/method/Mongo/#connect-to-a-mongodb-cluster-with-client-side-encryption-enabled> "target=\"_blank\"") constructor, but without declaring a $jsonschema validator. For more information, see [MongoDB explicit encryption](<https://docs.mongodb.com/manual/core/security-explicit-client-side-encryption/> "target=\"_blank\"").\
   In theory this method should not affect Hackolade Studio from a data modeling perspective. But when performing reverse-engineering, we'll be encountering encrypted fields not declared in the $jsonschema validator.
 
 > [!WARNING]
@@ -190,7 +190,7 @@ The `encrypt` object can contain **only** the following fields:
 >     - `null`
 >     - `undefined`
 
-- `encrypt` cannot have any sibling fields in the `<fieldName>` object. `encrypt` must be the **only** child of the `<fieldName>` object. -- all other constraints should ideally be disabled, or at least filtered from the validator
+- `encrypt` cannot have any sibling fields in the `<fieldName>` object. `encrypt` must be the **only** child of the `<fieldName>` object.
 - `encrypt` cannot be specified within any subschema of the `items` or `additionalItems` keywords. Specifically, automatic client-side field level encryption does not support encrypting individual elements of an array.
 
 ```json
@@ -259,7 +259,7 @@ db.runCommand({
 > [!NOTE]
 > The structure is slightly different than for `encrypt`, with `"bsonType": "object",` being **outside** the `encryptMetadata` structure.
 
-See detailed examples [here](<https://docs.mongodb.com/manual/reference/security-client-side-automatic-json-schema/#examples> "target=\"_blank\"") on how to encrypt multiple fields with [individual](<https://docs.mongodb.com/manual/reference/security-client-side-automatic-json-schema/#std-label-field-level-encryption-auto-encrypt-multiple-fields> "target=\"_blank\"") `encrypt`, or with `encryptMetadata` [inheritance](<https://docs.mongodb.com/manual/reference/security-client-side-automatic-json-schema/#std-label-field-level-encryption-auto-encrypt-multiple-fields-inheritance> "target=\"_blank\"").
+See the [MongoDB automatic encryption schema examples](<https://docs.mongodb.com/manual/reference/security-client-side-automatic-json-schema/#examples> "target=\"_blank\"") on how to encrypt multiple fields with [individual](<https://docs.mongodb.com/manual/reference/security-client-side-automatic-json-schema/#std-label-field-level-encryption-auto-encrypt-multiple-fields> "target=\"_blank\"") `encrypt`, or with `encryptMetadata` [inheritance](<https://docs.mongodb.com/manual/reference/security-client-side-automatic-json-schema/#std-label-field-level-encryption-auto-encrypt-multiple-fields-inheritance> "target=\"_blank\"").
 
 > [!NOTE]
 > In an object that had `encryptMetadata`for inheritance, it is possible for a nested field to have its own encryption that overrides the parent object `encryptMetadata`. This is to allow a stricter random algorithm in a nested field than the parent, or a different `keyId`.
@@ -280,16 +280,19 @@ The $jsonschema validator is enriched:
   - if `encryptMetadata`, then create structure with `keyId`and `algorithm`
 
 > [!NOTE]
-> That the `keyId` and/or `algorithm` properties can be empty for a given field that has been flagged for encryption, but only if there's an `encryptMetadata` higher in the object hierarchy. We should probably add this rule to the MongoDB script linter, rather than creating PP rules?
+> The `keyId` and/or `algorithm` properties can be empty for a given field that has been flagged for encryption, but only if there's an `encryptMetadata` higher in the object hierarchy.
 
 ## Reverse-Engineering
+
+> [!WARNING]
+> Connecting with Field-Level Encryption parameters has been deprecated as of v8.1.5; contact [helpdesk@hackolade.com](mailto:helpdesk@hackolade.com?subject=MongoDB%20Field-Level%20Encryption) if needed. Without these parameters, every encrypted field shows a binary data type, as described below.
 
 When performing reverse-engineering, the usual process is to fetch the $jsonschema validator script, then to go through the sampling and schema inference process.\
 If the $jsonschema validator includes the `encrypt` and/or `encryptMetadata` keywords, the process populates the collection and field properties accordingly.
 
 If during schema inference, we encounter a field with [`binary data`](<https://docs.mongodb.com/manual/reference/mongodb-extended-json/#mongodb-bsontype-Binary> "target=\"_blank\"") with [subtype 6](<https://github.com/mongodb/specifications/blob/master/source/client-side-encryption/subtype6.rst> "target=\"_blank\"") that was not identified as encrypted in the $jsonschema validator (or there was not $jsonschema validator), we can assume that there was explicit (manual) encryption.
 
-But for this process to work as described above, it is necessary to provide the proper parameters in Connections Settings. In [this page](ConnecttoaMongoDBinstance.md), you will find the parameters required for the application to infer the data type of encrypted fields as well as all the necessary metadata.\
+But for this process to work as described above, it is necessary to provide the proper parameters in Connections Settings. On the [Connect to a MongoDB instance](<https://hackolade.com/help/ConnecttoaMongoDBinstance.html#Field-Level%20Encryption%20(deprecated%20as%20of%20v8.1.5)>) page, you will find the parameters required for the application to infer the data type of encrypted fields as well as all the necessary metadata.\
 Failing to do so will show every encrypted field with a binary data type:\
 ![MongoDB FLE reverse-engineering without param](<lib/MongoDB FLE reverse-engineering without param.png>)
 

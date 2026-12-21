@@ -385,7 +385,7 @@ When you click on the Open button, the DBML diagram code is parsed and is added 
 
 ### From remote repository
 
-Similarly, it is possible, if you have a [repository connection](Connecttoarepositoryhub.md) to a repo provider, to select one or more files with DBML diagram code.
+Similarly, it is possible, if you have a [repository connection](ConnecttoaGitprovider.md) to a repo provider, to select one or more files with DBML diagram code.
 
 ### With the Command-Line Interface
 

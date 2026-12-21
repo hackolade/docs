@@ -6,7 +6,7 @@ seoTitle: Hackolade Studio open source components
 
 All Product Editions. For more info, consult this [helpful resource](<https://choosealicense.com/licenses/> "target=\"_blank\"").
 
-**Open Source Components:**
+## Hackolade Studio Open Source Components
 
 <table style="width:100%">
 <colgroup><col style="width:24%"><col style="width:63%"><col style="width:13%"></colgroup>
@@ -749,6 +749,11 @@ All Product Editions. For more info, consult this [helpful resource](<https://ch
 <td><a href="https://github.com/JedWatson/react-select/blob/master/LICENSE" target="_blank">MIT</a></td>
 </tr>
 <tr>
+<td><a href="https://github.com/nathancahill/split/tree/master/packages/react-split" target="_blank">React-split</a></td>
+<td>(c) 2020 Nathan Cahill</td>
+<td><a href="https://github.com/nathancahill/split/blob/master/packages/react-split/LICENSE.txt" target="_blank">MIT</a></td>
+</tr>
+<tr>
 <td><a href="https://github.com/casesandberg/reactcss" target="_blank">ReactCSS</a></td>
 <td>(c) 2015 Case Sandberg</td>
 <td><a href="https://github.com/casesandberg/reactcss/blob/master/LICENSE" target="_blank">MIT</a></td>
@@ -852,6 +857,11 @@ All Product Editions. For more info, consult this [helpful resource](<https://ch
 <td><a href="https://github.com/zeroturnaround/sql-formatter" target="_blank">SQL-formatter</a></td>
 <td><p>(c) 2016-2020 ZeroTurnaround LLC</p><p>(c) 2020-present George Leslie-Waksman and other contributors</p></td>
 <td><a href="https://github.com/zeroturnaround/sql-formatter/blob/master/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/mtxr/vscode-sqltools/tree/dev/packages/formatter" target="_blank">SQLTools formatter</a></td>
+<td>(c) 2019-present Matheus Teixeira</td>
+<td><a href="https://github.com/mtxr/vscode-sqltools/blob/dev/packages/formatter/LICENSE" target="_blank">MIT</a></td>
 </tr>
 <tr>
 <td><a href="https://github.com/mscdex/ssh2" target="_blank">SSH2</a></td>
@@ -986,10 +996,10 @@ All Product Editions. For more info, consult this [helpful resource](<https://ch
 </tbody>
 </table>
 
-**Open Source Media Libraries:**
+## Open Source Media Libraries
 
 <table style="width:100%">
-<colgroup><col style="width:17%"><col style="width:74%"><col style="width:9%"></colgroup>
+<colgroup><col style="width:17%"><col style="width:70%"><col style="width:13%"></colgroup>
 <thead>
 <tr>
 <th>Library</th>
@@ -1002,6 +1012,311 @@ All Product Editions. For more info, consult this [helpful resource](<https://ch
 <td><a href="https://icons8.com" target="_blank">Icons8</a></td>
 <td>(c) 2016 VisualPharm LLC</td>
 <td><a href="https://icons8.com/license/" target="_blank">CC</a></td>
+</tr>
+</tbody>
+</table>
+
+## Hackolade Model Hub Open Source Components
+
+<table style="width:100%">
+<colgroup><col style="width:24%"><col style="width:63%"><col style="width:13%"></colgroup>
+<thead>
+<tr>
+<th>Library</th>
+<th>Copyright</th>
+<th>License</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/DirtyHairy/async-mutex" target="_blank">Async-mutex</a></td>
+<td>(c) 2016 Christian Speckner</td>
+<td><a href="https://github.com/DirtyHairy/async-mutex/blob/master/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/joe-bell/cva" target="_blank">Class-variance-authority</a></td>
+<td>(c) 2022 Joe Bell</td>
+<td><a href="https://github.com/joe-bell/cva/blob/main/LICENSE" target="_blank">Apache</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/lukeed/clsx" target="_blank">Clsx</a></td>
+<td>(c) Luke Edwards</td>
+<td><a href="https://github.com/lukeed/clsx/blob/master/license" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/dip/cmdk" target="_blank">Cmdk</a></td>
+<td>(c) 2022 Paco Coursey</td>
+<td><a href="https://github.com/dip/cmdk/blob/main/LICENSE.md" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/harrisiirak/cron-parser" target="_blank">Cron-parser</a></td>
+<td>(c) 2014-2023 Harri Siirak</td>
+<td><a href="https://github.com/harrisiirak/cron-parser/blob/master/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/date-fns/date-fns" target="_blank">Date-fns</a></td>
+<td>(c) 2021 Sasha Koss and Lesha Koss</td>
+<td><a href="https://github.com/date-fns/date-fns/blob/main/pkgs/core/LICENSE.md" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/date-fns/utc" target="_blank">Date-fns UTC</a></td>
+<td>(c) 2022 Sasha Koss</td>
+<td><a href="https://github.com/date-fns/utc/blob/main/LICENSE.md" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/clauderic/dnd-kit" target="_blank">DnD Kit</a></td>
+<td>(c) 2021, Claudéric Demers</td>
+<td><a href="https://github.com/clauderic/dnd-kit/blob/main/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/kieler/elkjs" target="_blank">Elkjs</a></td>
+<td>(c) 2017 Kiel University and others</td>
+<td><a href="https://github.com/kieler/elkjs/blob/master/LICENSE.md" target="_blank">EPL-2.0</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/fastify/fastify" target="_blank">Fastify</a></td>
+<td>(c) 2016-present The Fastify team</td>
+<td><a href="https://github.com/fastify/fastify/blob/main/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/fastify/fastify-cors" target="_blank">Fastify-cors</a></td>
+<td>(c) 2018-present The Fastify team</td>
+<td><a href="https://github.com/fastify/fastify-cors/blob/main/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/fastify/fastify-helmet" target="_blank">Fastify-helmet</a></td>
+<td>(c) 2017-present The Fastify team, (c) 2012-2017 Evan Hahn, Adam Baldwin</td>
+<td><a href="https://github.com/fastify/fastify-helmet/blob/main/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/fastify/fastify-http-proxy" target="_blank">Fastify-http-proxy</a></td>
+<td>(c) 2018-present Matteo Collina, (c) 2018-present The Fastify team</td>
+<td><a href="https://github.com/fastify/fastify-http-proxy/blob/main/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/fastify/fastify-reply-from" target="_blank">Fastify-reply-from</a></td>
+<td>(c) 2017-present Matteo Collina, (c) 2017-present The Fastify team</td>
+<td><a href="https://github.com/fastify/fastify-reply-from/blob/main/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/fastify/fastify-static" target="_blank">Fastify-static</a></td>
+<td>(c) 2017-present The Fastify team</td>
+<td><a href="https://github.com/fastify/fastify-static/blob/main/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/fastify/fastify-swagger" target="_blank">Fastify-swagger</a></td>
+<td>(c) 2017-present The Fastify team</td>
+<td><a href="https://github.com/fastify/fastify-swagger/blob/main/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/fastify/fastify-swagger-ui" target="_blank">Fastify-swagger-ui</a></td>
+<td>(c) 2022-present The Fastify team</td>
+<td><a href="https://github.com/fastify/fastify-swagger-ui/blob/main/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/turkerdev/fastify-type-provider-zod" target="_blank">Fastify-type-provider-zod</a></td>
+<td>(c) 2022-2024 turkerdev</td>
+<td><a href="https://github.com/turkerdev/fastify-type-provider-zod/blob/main/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://fontawesome.com/" target="_blank">Font-awesome</a></td>
+<td>(c) 2026 Fonticons, Inc.</td>
+<td><a href="https://fontawesome.com/license/free" target="_blank">CC BY 4.0 and MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/i18next/i18next" target="_blank">I18next</a></td>
+<td>(c) 2011-present i18next</td>
+<td><a href="https://github.com/i18next/i18next/blob/master/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/panva/jose" target="_blank">Jose</a></td>
+<td>(c) 2018 Filip Skokan</td>
+<td><a href="https://github.com/panva/jose/blob/main/LICENSE.md" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/knex/knex" target="_blank">Knex</a></td>
+<td>(c) 2013-present Tim Griesser</td>
+<td><a href="https://github.com/knex/knex/blob/master/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/czeidler/knex-pglite" target="_blank">Knex-pglite</a></td>
+<td>(c) 2024 Clemens Zeidler</td>
+<td><a href="https://github.com/czeidler/knex-pglite/blob/main/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://lodash.com/" target="_blank">Lodash</a></td>
+<td>(c) OpenJS Foundation and other contributors</td>
+<td><a href="https://github.com/lodash/lodash/blob/main/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/kentcdodds/match-sorter" target="_blank">Match-sorter</a></td>
+<td>(c) 2020 Kent C. Dodds</td>
+<td><a href="https://github.com/kentcdodds/match-sorter/blob/main/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/streamich/memfs" target="_blank">Memfs</a></td>
+<td>(c) 2026 Vadims Daleckis</td>
+<td><a href="https://github.com/streamich/memfs/blob/master/LICENSE" target="_blank">Apache</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/modelcontextprotocol/typescript-sdk" target="_blank">Model Context Protocol TypeScript SDK</a></td>
+<td>(c) 2024 Anthropic, PBC</td>
+<td><a href="https://github.com/modelcontextprotocol/typescript-sdk/blob/1.32.2/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/oracle/node-oracledb" target="_blank">Node-oracledb</a></td>
+<td>(c) 2015, 2026, Oracle and/or its affiliates</td>
+<td><a href="https://github.com/oracle/node-oracledb/blob/main/LICENSE.txt" target="_blank">UPL-1.0</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/brianc/node-postgres" target="_blank">Node-postgres</a></td>
+<td>(c) 2010-2021 Brian Carlson, (c) 2014 Iced Development</td>
+<td><a href="https://github.com/brianc/node-postgres/blob/master/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/npm/node-semver" target="_blank">Node-semver</a></td>
+<td>(c) Isaac Z. Schlueter and Contributors</td>
+<td><a href="https://github.com/npm/node-semver/blob/main/LICENSE" target="_blank">ISC</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/isaacs/node-tar" target="_blank">Node-tar</a></td>
+<td>(c) Isaac Z. Schlueter and Contributors</td>
+<td><a href="https://github.com/isaacs/node-tar/blob/main/LICENSE.md" target="_blank">BlueOak-1.0.0</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/open-telemetry/opentelemetry-js" target="_blank">OpenTelemetry JavaScript</a></td>
+<td>(c) The OpenTelemetry Authors</td>
+<td><a href="https://github.com/open-telemetry/opentelemetry-js/blob/main/LICENSE" target="_blank">Apache</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/electric-sql/pglite" target="_blank">PGlite</a></td>
+<td>(c) ElectricSQL, portions (c) 1996-2021 PostgreSQL Global Development Group, (c) 1994 The Regents of the University of California</td>
+<td><a href="https://github.com/electric-sql/pglite/blob/main/POSTGRES-LICENSE" target="_blank">PostgreSQL</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/pinojs/pino" target="_blank">Pino</a></td>
+<td>(c) 2016-present Matteo Collina, David Mark Clements and the Pino contributors</td>
+<td><a href="https://github.com/pinojs/pino/blob/main/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/pinojs/pino-pretty" target="_blank">Pino-pretty</a></td>
+<td>(c) 2019 the Pino team</td>
+<td><a href="https://github.com/pinojs/pino-pretty/blob/master/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/pinojs/quick-format-unescaped" target="_blank">Quick-format-unescaped</a></td>
+<td>(c) 2016-2019 David Mark Clements</td>
+<td><a href="https://github.com/pinojs/quick-format-unescaped/blob/master/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/radix-ui/primitives" target="_blank">Radix UI Primitives</a></td>
+<td>(c) 2022 WorkOS</td>
+<td><a href="https://github.com/radix-ui/primitives/blob/main/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://react.dev/" target="_blank">React</a></td>
+<td>(c) Meta Platforms, Inc. and affiliates</td>
+<td><a href="https://github.com/react/react/blob/main/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/xyflow/xyflow" target="_blank">React Flow</a></td>
+<td>(c) 2019-2025 webkid GmbH</td>
+<td><a href="https://github.com/xyflow/xyflow/blob/main/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/remix-run/react-router" target="_blank">React Router</a></td>
+<td>(c) React Training LLC 2015-2019, (c) Remix Software Inc. 2020-2021, (c) Shopify Inc. 2022-2023</td>
+<td><a href="https://github.com/remix-run/react-router/blob/main/LICENSE.md" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/jameskerr/react-arborist" target="_blank">React-arborist</a></td>
+<td>(c) 2022 Brim Data</td>
+<td><a href="https://github.com/jameskerr/react-arborist/blob/main/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/bvaughn/react-error-boundary" target="_blank">React-error-boundary</a></td>
+<td>(c) 2020 Brian Vaughn</td>
+<td><a href="https://github.com/bvaughn/react-error-boundary/blob/main/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/FortAwesome/react-fontawesome" target="_blank">React-fontawesome</a></td>
+<td>(c) 2018 Fonticons, Inc.</td>
+<td><a href="https://github.com/FortAwesome/react-fontawesome/blob/main/LICENSE.txt" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/i18next/react-i18next" target="_blank">React-i18next</a></td>
+<td>(c) 2015-present i18next</td>
+<td><a href="https://github.com/i18next/react-i18next/blob/master/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/gilbarbara/react-joyride" target="_blank">React-joyride</a></td>
+<td>(c) 2015, Gil Barbara</td>
+<td><a href="https://github.com/gilbarbara/react-joyride/blob/main/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/xrutayisire/react-js-cron" target="_blank">React-js-cron</a></td>
+<td>(c) Xavier Rutayisire</td>
+<td><a href="https://github.com/xrutayisire/react-js-cron/blob/master/LICENSE.md" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/remarkjs/react-markdown" target="_blank">React-markdown</a></td>
+<td>(c) Espen Hovlandsdal</td>
+<td><a href="https://github.com/remarkjs/react-markdown/blob/main/license" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/soofstad/react-oauth2-pkce" target="_blank">React-oauth2-code-pkce</a></td>
+<td>(c) 2021 Stig Oskar Ofstad</td>
+<td><a href="https://github.com/soofstad/react-oauth2-pkce/blob/main/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/bvaughn/react-resizable-panels" target="_blank">React-resizable-panels</a></td>
+<td>(c) 2018 Brian Vaughn</td>
+<td><a href="https://github.com/bvaughn/react-resizable-panels/blob/main/LICENSE.md" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/iccicci/rotating-file-stream" target="_blank">Rotating-file-stream</a></td>
+<td>(c) 2015 Daniele Ricci</td>
+<td><a href="https://github.com/iccicci/rotating-file-stream/blob/master/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/dcastil/tailwind-merge" target="_blank">Tailwind-merge</a></td>
+<td>(c) 2021 Dany Castillo</td>
+<td><a href="https://github.com/dcastil/tailwind-merge/blob/main/LICENSE.md" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/jamiebuilds/tailwindcss-animate" target="_blank">Tailwindcss-animate</a></td>
+<td>(c) 2020 Jamie Kyle</td>
+<td><a href="https://github.com/jamiebuilds/tailwindcss-animate/blob/main/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/TanStack/query" target="_blank">TanStack Query</a></td>
+<td>(c) 2021-present Tanner Linsley</td>
+<td><a href="https://github.com/TanStack/query/blob/main/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/TanStack/table" target="_blank">TanStack Table</a></td>
+<td>(c) 2016 Tanner Linsley</td>
+<td><a href="https://github.com/TanStack/table/blob/main/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/TanStack/virtual" target="_blank">TanStack Virtual</a></td>
+<td>(c) 2021-present Tanner Linsley</td>
+<td><a href="https://github.com/TanStack/virtual/blob/main/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/uuidjs/uuid" target="_blank">UUID</a></td>
+<td>(c) 2010-2020 Robert Kieffer and other contributors</td>
+<td><a href="https://github.com/uuidjs/uuid/blob/main/LICENSE.md" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://zod.dev" target="_blank">Zod</a></td>
+<td>(c) 2025 Colin McDonnell</td>
+<td><a href="https://github.com/colinhacks/zod/blob/main/LICENSE" target="_blank">MIT</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/pmndrs/zustand" target="_blank">Zustand</a></td>
+<td>(c) 2019 Paul Henschel</td>
+<td><a href="https://github.com/pmndrs/zustand/blob/main/LICENSE" target="_blank">MIT</a></td>
 </tr>
 </tbody>
 </table>

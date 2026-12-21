@@ -50,7 +50,7 @@ Beyond training, successful user adoption requires addressing the **human aspect
 
 **3. Continuous Support and Community Building:**
 
-- **Ongoing Support**: Offer **post-launch support** that extends beyond training. In addition to leveraging Hackolade support, set up a private **helpdesk** or **community forum** where users can ask questions, report issues, and share solutions. This continuous support is essential for **sustaining long-term adoption**.
+- **Ongoing Support**: Offer **post-launch support** that extends beyond training. In addition to leveraging our helpdesk, set up a private **helpdesk** or **community forum** where users can ask questions, report issues, and share solutions. This continuous support is essential for **sustaining long-term adoption**.
 - **Mentoring Programs**: Implement **mentoring programs** where experienced users or change champions help newer users, fostering a **sense of community** and support.
 - **User Groups & Forums**: Build a **Hackolade user group** within the organization and leverage Hackolade’s own forums. Encouraging users to share tips, tricks, and best practices can improve their overall experience and boost adoption.
 

@@ -225,4 +225,4 @@ A: Generate artifacts into protected folders/branches or separate repos with app
 - Automate exports in CI for each target platform.
 - Socialize the best practices within your teams and iterate.
 
-If you need help tailoring this approach to your environment, contact Hackolade support.
+If you need help tailoring this approach to your environment, contact our helpdesk at [helpdesk@hackolade.com](mailto:helpdesk@hackolade.com).

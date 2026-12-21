@@ -107,7 +107,7 @@ The examples below show what you can do with the AI chat panel and Assist me. Ex
 
 **Impact of a change.** Ask which entities and relationships depend on an attribute before you change it, for example *`What is affected if I change the data type of the attribute pipeline_id?`* For impact across data models, use the impact analysis of [Polyglot derivation](Derivefrompolyglotvsexternalrefe.md), the Where-Used dialog of [reusable definitions](Reusableobjectsdefinitions.md), and the [Where-Used tab](<https://hackolade.com/help/ModelHubuserinterface.html#Where-Used%20tab>) of Model Hub.
 
-**Semantic artifacts.** Ask the AI chat panel to generate RDFS, OWL and SHACL in Turtle syntax from the model. The output is limited to what the ER diagram expresses.
+**Semantic artifacts.** Ask the AI chat panel to generate RDFS, OWL and SHACL in Turtle syntax from the model. The output is limited to what the ER diagram expresses. For a complete file built from a Polyglot data model, use [Turtle forward-engineering](Turtle.md).
 
 **Chat history.** Hackolade Studio saves your conversations on your computer, encrypted and never in the data model, so you can [go back to a previous conversation](AIchathistory.md) and continue it.
 

@@ -21,7 +21,9 @@ Inside MEGA files, the different objects are mapped to equivalent objects in a H
 - packages, mapped to containers;
 - classes, mapped to entities, with their technical names and descriptions;
 - attributes and their data types (with length, precision and scale where applicable), technical names, descriptions and default values;
-- constraints: required, unique keys, (composite) primary keys, and relationships with their cardinality and verbs.
+- constraints: required, unique keys, (composite) primary keys, relationships with their cardinality and verbs, and [check constraints](<https://hackolade.com/help/MEGAHopex.html#Check%20constraints>).
+
+Hackolade Studio imports only the classes drawn on the class diagrams of the export, and the associations drawn between them.
 
 Some transformations occur, and extraneous information is ignored. When the export contains names in several languages, Hackolade Studio imports the English name. For descriptions and comments, Hackolade Studio uses the default language declared in the .xmg file. When this language is Neutral, or when the file declares none, it uses the text without a language.
 
@@ -48,12 +50,24 @@ Inside MEGA files, the different objects are mapped to equivalent objects in a H
 - **tables:** mapped to entities, with their business and technical names and comments;
 - **columns and their data types** (with length, precision and scale where applicable);
 - **business and technical names and comments**;
-- **constraints:** primary keys, unique keys, and foreign keys mapped to relationships with their ON DELETE rule;
+- **constraints:** primary keys, unique keys, foreign keys mapped to relationships with their ON DELETE rule, and [check constraints](<https://hackolade.com/help/MEGAHopex.html#Check%20constraints>);
 - **indexes**.
 
 Hackolade Studio converts MEGA data types, or their pivot types, to the equivalent Db2 for z/OS types. When a column has no data type in the export, or a type that cannot be mapped, it gets the default data type, and a warning in the log names the column. A foreign key between tables of different databases is not imported.
 
 To import a MEGA physical model from the GUI application, first create a Db2 for z/OS model. Then go to Tools > Reverse-Engineer > MEGA Files... and select the files to import, as for logical models.
+
+## Check constraints
+
+> [!NOTE]
+> Starting with Hackolade Studio v9.1.0, and with v0.2.9 of the Db2 for z/OS plugin
+
+In MEGA HOPEX, you write check constraints as SQL in the `Column add-ons` and `Table add-ons` properties, for example `CONSTRAINT CK_ORDER_STATUS CHECK (ORDER_STATUS IN ('OPEN', 'SHIPPED', 'CLOSED'))`. Hackolade Studio imports them:
+
+- in a Db2 for z/OS model, in the **Check Constraints** tab of the table, with their name, their condition and, when the SQL sets it, the **Enforced** property;
+- in a Polyglot model, in the **Check** and **Check name** properties of the attribute. An attribute holds only one check, and an entity none, so Hackolade Studio keeps the first check of each column and leaves out the checks of the tables.
+
+The log shows a warning for each check that is left out or that Hackolade Studio cannot read.
 
 ## User-defined data types
 
@@ -68,7 +82,7 @@ Currently, the following MEGA concepts are not imported:
 - generalizations (supertypes and subtypes);
 - abstract classes and classes used as stereotypes, together with the associations that point to them.
 
-The reverse-engineering works in Polyglot and Db2 for z/OS models. We enable reverse-engineering target by target: if you need one not yet supported, please contact [support@hackolade.com](mailto:support@hackolade.com?subject=Request%20for%20MEGA%20Hopex%20import%20feature).
+The reverse-engineering works in Polyglot and Db2 for z/OS models. We enable reverse-engineering target by target: if you need one not yet supported, please contact [helpdesk@hackolade.com](mailto:helpdesk@hackolade.com?subject=Request%20for%20MEGA%20Hopex%20import%20feature).
 
 ## Bulk import
 

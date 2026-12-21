@@ -1,5 +1,7 @@
 ---
 description: How the generated foreign key attributes are added to the primary key with identifying conceptual relationships when deriving from Polyglot in Hackolade Studio.
+seoTitle: Derive identifying conceptual relationships
+image: lib/Conceptual FK PostgreSQL Order contains Order line.png
 ---
 # Derive identifying conceptual relationships
 
@@ -37,6 +39,23 @@ The primary key of the child entity changes as follows:
 
 > [!NOTE]
 > A composite primary key or a unique key is only created when the target supports it.
+
+## Position of the generated columns in the table
+
+The attributes that come from the Polyglot entity keep their position in the derived table, primary key attributes included: Hackolade Studio does not move a column because it is a key. The generated columns are placed as follows:
+
+- a generated column that is part of the primary key is placed right after the last primary key column from Polyglot, or at the top of the table when the entity has no primary key in Polyglot. This applies to the foreign key columns of an identifying relationship, and to a generated column such as `order_line_id`,
+- a generated foreign key column that is not part of the primary key is added at the end of the table.
+
+For example, let's say the Order entity has the attributes `order date`, `id` and `amount`, in this order, with `id` as primary key:
+
+- with an identifying relationship from Customer, the columns of the Order table are `order date`, `id`, `Customer_id`, `amount`,
+- with a non-identifying relationship, they are `order date`, `id`, `amount`, `Customer_id`.
+
+In a composite primary key, the primary key attributes from Polyglot come first, in their Polyglot order, followed by the generated ones. In the Order line example, the primary key is `line number` + `Order_id`.
+
+> [!NOTE]
+> When the **Primary keys at top** option is selected in the Display tab of the [Options dialog](<https://hackolade.com/help/Optionsdialog.html#ERD(V)%20section>), the ER diagram lists the primary key columns at the top of each table box. This option changes the display only, not the order of the columns in the table.
 
 ## Chains of identifying relationships
 

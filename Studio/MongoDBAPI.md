@@ -4,8 +4,10 @@ seoTitle: Connect to Cosmos DB with the MongoDB API
 ---
 # MongoDB API
 
+Hackolade Studio connects to Azure Cosmos DB for MongoDB accounts with server version 5.0 or later. It cannot connect to an account on an older server version.
+
 In addition to the Azure Cosmos DB web service, Microsoft provides a downloadable version of Cosmos DB that can be run locally.
 
-Click [here](Localinstance2.md) for details on how to connect to a local instance of Cosmos DB with MongoDB API.
+To connect to a local instance of Cosmos DB with MongoDB API, see [Local instance](Localinstance2.md).
 
-Click [here](Azureinstance1.md) for details on how to connect to an Azure instance.
+To connect to an Azure instance, see [Azure instance](Azureinstance1.md).

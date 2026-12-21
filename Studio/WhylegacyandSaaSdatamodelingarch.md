@@ -21,6 +21,8 @@ Most legacy data modeling tools were designed in a different era, when client-se
 
 For collaboration, legacy data modeling tools still rely on a **checkout-and-lock paradigm**, where a model must be locked by one user before changes can be made and then checked back in. This serialized workflow not only creates bottlenecks but it does not scale well, and it discourages parallel work, since teams must wait their turn to contribute. It mirrors the limitations of older application code version control systems like SVN, where collaboration was rigid and linear, often leading to inefficiency, conflicts, and frustration.
 
+![Legacy tools serialized collaboration](<lib/Legacy tools serialized collaboration.png>)
+
 Limitations include:
 
 - **Lack of flexibility**: proprietary file formats lock users into a vendor-specific ecosystem, making it difficult to integrate with other tools or adapt to evolving technology stacks
@@ -51,6 +53,8 @@ While SaaS removes the infrastructure burden of on-prem repositories, it does so
 Hackolade Studio takes a very different path, one that combines the usability and collaboration benefits of modern platforms with the openness and control that enterprises require. Instead of relying on proprietary repositories or vendor-controlled databases, the architecture of Hackolade Studio is serverless, and models are stored in human-readable JSON format, managed directly in the organization’s own Git repositories. This design eliminates the need for complex, dedicated infrastructure, reduces operational burden, and ensures that models are always portable and under the customer’s control. Because [metadata is treated "as code"](<https://hackolade.com/metadata-as-code.html> "target=\"_blank\""), Hackolade Studio integrates seamlessly into CI/CD pipelines, allowing data models to evolve at the same pace as application development and deployment. This approach also aligns naturally with the workflows of modern data engineering teams, who are already accustomed to Git-based collaboration.
 
 For collaboration, Hackolade Studio replaces the outdated **checkout-and-lock paradigm paradigm of legacy tools** with a **Git-native approach** that enables distributed, parallel collaboration. Multiple team members can work on different parts of a model simultaneously, merging changes as needed with the same flexibility developers enjoy in modern software engineering. This approach removes bottlenecks, accelerates iteration, and fosters true teamwork, delivering for data modeling the same kind of revolution Git brought to code development.
+
+![Git-based collaboration with Hackolade Studio](<lib/Hackolade Git-based collaboration.png>)
 
 Hackolade Studio makes it exceptionally easy to socialize and share data models across teams and stakeholders through its [browser-based deployment option](Security-firstbrowserdeployment.md). This approach enables users to access the full modeling environment directly from a web browser, with **no local installation required** and **no dependency on locally stored model files**. Stakeholders across business and technical teams can participate in data modeling activities with minimal friction, accelerating alignment and decision-making.
 

@@ -10,16 +10,13 @@ Note that in NoSQL databases FK relationships are not declared to the database i
 
 Note also that in analytics databases, primary key and foreign key constraints may be absent for performance purposes. If you have reverse-engineered in OLAP store and your model does not show any PK and FK relationship lines, it may still be possible to discover them using our [Infer PKs & FKs](InferPrimaryKeysandForeignKeyRel.md) feature.
 
-For conceptual and Logical modeling with Polyglot relationships, make sure to read [this article](RelationshiplinesinERdiagram.md).
+For conceptual and Logical modeling with Polyglot relationships, make sure to read [Conceptual to Logical with Polyglot relationships](ConceptualtoLogicalwithPolyglotr.md).
 
 ## Create a Foreign Key relationship line
 
 There are several ways to create a new relationship line between the attributes of two entity boxes in the ER diagram of a model:
 
-- with a **drag-and-drop** action in the ERD by selecting a child attribute and dragging while holding the mouse button towards a parent attribute with a compatible attribute type in another entity. If the parent attribute is not yet a PK for its table, the application automatically makes the parent attribute a PK, if there is no conflict (i.e. if another attribute in the same entity is not already the PK.)
-- since v7.0.4, the drag-and-drop behavior can be swapped from its default via Tools > Options > General to become "from parent to child". This is particularly useful in dimensional modeling when you want to take the PK of a parent dimension table and automatically create:
-  - the same attribute in the child fact table with the same data type, if you drop (release the mouse key) when the cursor is in between 2 attributes. Note that you may modify the name of the attribute in the fact table. If you wish to create the relationships without adding an attribute in the child table, then you must drop (release the mouse key) exactly on an existing attribute.
-  - the FK relationship from the child attribute in the fact table to the parent PK attribute in the dimension table.
+- with a **drag-and-drop** action in the ERD, from the child attribute to the parent attribute or the other way around, as described in [Create a relationship with drag-and-drop](<https://hackolade.com/help/RelationshiplinesinERdiagram.html#Create%20a%20relationship%20with%20drag-and-drop>)
 - via the **Actions menu**:
 
 ![Menu - Add relationship](<lib/Menu - Add relationship.png>)
@@ -35,6 +32,44 @@ and choose 'Add Relationship'.
 - from the Properties Pane of a child attribute
 
 ![Properties - Foreign Key relationship](<lib/Properties - Foreign Key relationship.png>)
+
+### Create a relationship with drag-and-drop
+
+> [!NOTE]
+> By default in Hackolade Studio, a relationship created with a drag-and-drop mouse action is from an attribute in the child entity towards a primary key in the parent entity.  A parameter described below allows to change this behavior.
+
+Click an attribute in an entity box, hold the mouse button, and drop it on an attribute of another entity, or of the same entity for a recursive relationship. While you drag, Hackolade Studio highlights the attributes with a compatible data type.
+
+Two options in **Tools > Options > General** set the direction of the drag, as described in [Options dialog](Optionsdialog.md):
+
+- **FK relationships drag&drop behavior**: by default **From child to parent**, so you drag the attribute of the child entity onto the parent attribute.
+- **FK relationships ctrl+drag&drop behavior**: by default **From parent to child**, so you press Ctrl (Cmd on macOS) while you drag the primary key of the parent entity towards the child entity.
+
+You can use both directions without changing the parameters: a plain drag goes one way, and a drag with Ctrl or Cmd goes the other way. Press and hold Ctrl or Cmd before you click the attribute, and keep it pressed until you release the mouse button. When you change one of the two parameters, Hackolade Studio automatically sets the other one to the opposite direction.
+
+#### From child to parent
+
+Drop the child attribute exactly on the parent attribute. The child attribute must exist before you drag it.
+
+#### From parent to child
+
+You choose the child attribute by where you release the mouse button:
+
+- on an existing attribute of the child entity: that attribute becomes the child attribute of the relationship.
+- anywhere else in the child entity box, for example between two attributes, where a line shows the position: if the child entity has an attribute with the same name as the parent attribute and a compatible data type, Hackolade Studio uses it; otherwise, it inserts in the mouse cursor position a copy of the parent attribute, with the same data type. You can rename the new attribute afterwards.
+
+This direction is useful in dimensional modeling: in one action, you add the primary key of a dimension table to a fact table and create the foreign key relationship.
+
+#### Key of the parent attribute
+
+In relational targets, and other targets where a foreign key must point to a primary key or a unique key, the parent attribute of the relationship is a primary key or, when the target allows it, a unique key. When the parent attribute is neither a primary nor a unique key:
+
+- if the parent entity has no primary key, Hackolade Studio makes the parent attribute the primary key of the parent entity.
+- if the parent entity already has a primary key, Hackolade Studio does not create the relationship. When you drop on the parent attribute, a warning tells you so. Make the parent attribute a key first, or create the relationship from the Properties Pane.
+
+#### Composite keys
+
+With drag-and-drop, you create a relationship between one parent attribute and one child attribute. For a composite primary key, create the relationship on one attribute, then add the other pairs of attributes in the Properties Pane of the relationship, as described in [Define composite key constraints](<https://hackolade.com/help/Definecompositekeyconstraints.html#Foreign%20key%20relationships>).
 
 ### Relationship name
 

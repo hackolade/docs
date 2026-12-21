@@ -10,6 +10,8 @@ image: lib/File Share Data Model Link.png
 
 Data models are, among other things, a communication tool. Collaboration, consensus, completeness, and much more is better accomplished when a data models is shared among all the stakeholders, and across organizations. As the [Agile Manifesto history](<https://agilemanifesto.org/history.html> "target=\"_blank\"") eloquently states: "We embrace modeling, but not in order to file some diagram in a dusty corporate repository."
 
+[Share and socialize data models](<https://youtu.be/aGyugS2hJkw> "video")
+
 In order to socialize and democratize data models, Hackolade Studio now allows for authors of models to share a model hyperlink that can be communicated via email, Jira / Confluence, a portal, EA tools, data dictionaries, Excel, documents, etc.
 
 > [!IMPORTANT]
@@ -19,7 +21,7 @@ In order to socialize and democratize data models, Hackolade Studio now allows f
 > The feature is only available for a model that is available in a Git repo. Simply creating a model on your local machine does not make it shareable. Until you commit and push it to a remote repo, then share the link to that model.
 
 > [!NOTE]
-> As a prerequisite, link users must have granted access to the location where the model is stored (the Git provider repository), and must have a validated license seat for at least the Read-Only Viewer Edition of Hackolade Studio.
+> As a prerequisite, link users must have a validated license seat for at least the Read-Only Viewer Edition of Hackolade Studio, and access to the location where the model is stored (the Git provider repository). Without that access, they can open a read-only copy from the Model Hub, as described in [Open a shared data model from the Model Hub](OpendatamodelfromModelHub.md).
 
 ## Create a shareable link
 
@@ -49,7 +51,9 @@ The user is presented with a confirmation dialog to validate the legitimacy of t
 
 ![File Share Data Model Link Open](<lib/File Share Data Model Link Open.png>)
 
-The model must be accessible by the user. It maybe required to [authenticate](Connecttoarepositoryhub.md), according to the repo provider's methods.
+The model must be accessible by the user. It maybe required to [authenticate](ConnecttoaGitprovider.md), according to the repo provider's methods.
+
+If you have no access to the Git repository and your license includes the Model Hub option, you can open a read-only copy of the data model from the Model Hub instead, as described in [Open a shared data model from the Model Hub](OpendatamodelfromModelHub.md).
 
 If the model exceeds the limit of the Community Edition, then the license status is checked. Only Viewer and Workgroup editions can open model files with more than 50 objects.
 

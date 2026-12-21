@@ -87,7 +87,9 @@ All data models are persisted in JSON format for all targets supported by Hackol
 
 ### Is it possible to view the ERD for a model or part of it?
 
-This is a function where Hackolade Studio excels. On each screen of the Hub, a button (blue, up top) allows to open the model in Studio (browser or desktop, according to the user preference.) Whether the model opens up in Studio in read-only or editable mode depends on the type of license (viewer or workgroup.) Saving changes depends also on the user's rights on the repo. For changes to be committed and pushed to the repo (then be visible in the Hub), it may be required to create a branch and submit a change request.
+This is a function where Hackolade Studio excels. On each screen of the Hub, a button (blue, up top) allows to open the data model in Studio (browser or desktop, according to the user preference). Whether the data model opens in Studio in read-only or editable mode depends on the type of license (Viewer, Workgroup, or Ultimate). Saving changes depends also on the user's rights on the repo. For changes to be committed and pushed to the repo (then be visible in the Hub), it may be required to create a branch and submit a change request.
+
+If you have no access to the Git repository of the data model, Hackolade Studio can open a read-only copy from the Hub instead, as described in [Open a shared data model from the Model Hub](OpendatamodelfromModelHub.md).
 
 ### Can users make changes to models in the Hub database?
 
@@ -97,7 +99,7 @@ If the user wants to change information in the Hub, the change must be executed 
 
 ### What if a model changes in the Git repository?
 
-When setting the Hub, the administrator points it to one ore more Git repositories and a single branch, typically main/master but it can also be develop or another one. Any time a model is merged into the main branch, a webhook alerts the Hub to replicate the model in its database. In seconds, the Hub database is updated with the latest version of the data model in that branch. The information is immediately accessible in the Hub.
+When setting the Hub, the administrator points it to one ore more Git repositories and replicates the default branch of each repository. Any time a model is merged into the default branch, a webhook alerts the Hub to replicate the model in its database. In seconds, the Hub database is updated with the latest version of the data model in that branch. The information is immediately accessible in the Hub.
 
 ### The Hub does not seem to be up-to-date with the latest changes to the repository?
 
@@ -149,15 +151,15 @@ This is not currently foreseen.
 
 ### Why is it required to have a license key to access the Hub?
 
-Hackolade Studio and the Data Model Hub are well integrated, each adding much value to users. They are complementary, and there is no functionality overlap. While you can use Studio without the Hub, the reverse is not possible. We made it easy to add a Hub option to the Viewer and Workgroup editions of Studio. For authors, only the Workgroup edition can be supplemented with the Hub option. The option is NOT available for the Community, Trial, Personal, or Professional editions.
+Hackolade Studio and the Data Model Hub are well integrated, each adding much value to users. They are complementary, and there is no functionality overlap. While you can use Studio without the Hub, the reverse is not possible. We made it easy to add a Hub option to the Viewer, Workgroup, or Ultimate editions of Studio. For authors, only the Workgroup or Ultimate editions can be supplemented with the Hub option. The option is NOT available for the Community, Trial, Personal, or Professional editions.
 
-In addition to IP address restrictions (cfr below) and the Identity Provider integrations, the license key ensures that only authorized users are allowed to access the Hub.
+In addition to IP address restrictions (cfr below) and the Identity Provider integrations, the license key ensures that only authorized users are allowed to access the Hub. [Who can open your Model Hub](<https://hackolade.com/help/Authentication1.html#Who%20can%20open%20your%20Model%20Hub>) describes what a user needs to open your Model Hub.
 
 ### Can I share my license key across the Studio and Hub applications?
 
-Provided that you have the appropriate license - Viewer+Hub or Workgroup+Hub - the same license key is automatically used across both products. If you have validated the license key in either Studio Browser or Hub, you are automatically validated for the other.
+Provided that you have the appropriate license - Viewer+Hub or Workgroup+Hub or Ultimate+Hub - the same license key is automatically used across both products. If you have validated the license key in either Studio Browser or Hub, you are automatically validated for the other. [Open the Model Hub for the first time](<https://hackolade.com/help/ModelHublicensevalidation.html#Open%20Model%20Hub%20as%20a%20user%20for%20the%20first%20time>) gives the steps in the Model Hub.
 
-If you have originally validated your license key in the Desktop, a small manipulation is required, due to web browser security. The process is described in detail in [this page](<https://hackolade.com/help/Softwareregistration.html#Reuse%20in%20the%20Browser%20your%20license%20key%20already%20validated%20in%20the%20Desktop>).
+If you have originally validated your license key in the Desktop, a small manipulation is required, due to web browser security. The process is described in detail in [Reuse in the browser your license key already validated in the desktop](<https://hackolade.com/help/Softwareregistration.html#Reuse%20in%20the%20Browser%20your%20license%20key%20already%20validated%20in%20the%20Desktop>).
 
 ### Our license key is floating. Will it also work with the Hub?
 
@@ -169,7 +171,7 @@ Yes, floating (a.k.a. concurrent) license keys also function with the Hub. Just 
 
 The Hub is read-only for all users, as per the architecture detailed above. To start, it is necessary to distinguish 2 main roles: an administrator role to perform technical instance actions, and a general access role.
 
-The administrator role allows one or more designated users to be able to carry technical tasks, as described in this page (link TBA). Other users, whether with a Viewer or Workgroup edition license, have general access to the Hub, provided that they have the proper license key and have been given access by an administrator.
+The administrator role allows one or more designated users to be able to carry technical tasks, as described in this page (link TBA). Other users, whether with a Viewer, Workgroup, or Ultimate edition license, have general access to the Hub, provided that they have the proper license key and have been given access by an administrator. [Who can open your Model Hub](<https://hackolade.com/help/Authentication1.html#Who%20can%20open%20your%20Model%20Hub>) describes how that access is given in your identity provider.
 
 ### Can the Hub integrate with LDAP, Microsoft Entra ID, Okta, or an other Identity Provider?
 

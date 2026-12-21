@@ -5,22 +5,26 @@ image: lib/License Status - request license key.png
 ---
 # Software registration
 
-***If you're using a an older version of Hackolade Studio (v7.0.0 up to v8.13.8), consult*** [this page](OldSoftwareValidationdialog.md) ***for the previous screenshots and process.***
+***If you're using an older version of Hackolade Studio (v7.0.0 up to v8.13.8), consult*** [Previous Software Validation dialog](PreviousSoftwareValidationdialog.md) ***for the previous screenshots and process.***
 
 After downloading Hackolade Studio Desktop, you need to obtain and validate an activation key before you can use the application, except for the Community Edition.
 
 You can initiate the process of getting an activation key either from the website, or from inside the application. Once you have an activation key, it needs to be validated from the application.
 
 > [!IMPORTANT]
-> Your license key is a valuable asset and should be treated with care. Just like you would reclaim a laptop when someone leaves, you should do the same for our license keys. If you change computers or a user leaves the organization, take a moment to release the license key on the old PC before retiring it, so your license key can be validated again on a new machine. Many customers add to the exit checklist of team members the action of releasing the license key. All details can be found [here](Transferalicensetoanewcomputer.md).
+> Your license key is a valuable asset and should be treated with care. Just like you would reclaim a laptop when someone leaves, you should do the same for our license keys. If you change computers or a user leaves the organization, take a moment to release the license key on the old PC before retiring it, so your license key can be validated again on a new machine. Many customers add to the exit checklist of team members the action of releasing the license key. All details are in [Transfer a license to a new computer](Transferalicensetoanewcomputer.md).
 
 > [!IMPORTANT]
-> The following domains must be whitelisted: [https://hackolade.com](<https://hackolade.com> "target=\"_blank\""), [https://quicklicensemanager.com](<https://quicklicensemanager.com/> "target=\"_blank\""), [https://qlmdr.com](<https://qlmdr.com> "target=\"_blank\""), and [https://github.com/hackolade](<https://github.com/hackolade> "target=\"_blank\""). Plus [https://hub.docker.com/u/hackolade](<https://hub.docker.com/u/hackolade> "target=\"_blank\"") for Docker CLI and Model Hub.
+> The following domains must be whitelisted: [https://hackolade.com](<https://hackolade.com> "target=\"_blank\"") for version information, such as the check for application and plugin updates, and [https://quicklicensemanager.com](<https://quicklicensemanager.com/> "target=\"_blank\"") and its backup server [https://qlmdr.com](<https://qlmdr.com> "target=\"_blank\"") for license activation and validation.
+>
+> To install and update plugins from the Plugin Manager, also whitelist the GitHub domains where the plugins are hosted: `github.com`, `api.github.com`, `codeload.github.com` and `*.githubusercontent.com`. GitHub is not used for licensing. When plugins are preinstalled, and a [deployment policy](Deploymentpolicy.md) turns off plugin installation, Hackolade Studio does not need GitHub: if a request to GitHub is blocked, Studio continues with the installed plugins, and no message is shown. Access to GitHub remains needed if your data models are stored in Git repositories on GitHub.
+>
+> Also whitelist [https://hub.docker.com/u/hackolade](<https://hub.docker.com/u/hackolade> "target=\"_blank\"") for Docker CLI and Model Hub.
 
 > [!WARNING]
 > If you have an HTTP proxy server on your network, you may have to manually set in the application the proxy parameters. You will find more information on the [Network Proxy page](Networkproxy.md). In particular, in environments with proxies using SSL inspection (Zscaler, BlueCoat, etc.) it is critical that Hackolade Studio be whitelisted to connect properly with SSL/TLS protocols.
 
-**Useful info when managing licenses for multiple users:** read [this article](<https://hackolade.zendesk.com/hc/en-us/articles/360002719839-Managing-multiple-license-keys-and-seats> "target=\"_blank\"") if you're a license administrator and want to track who's using Hackolade licenses.
+**Useful info when managing licenses for multiple users:** read [Managing multiple license keys and seats](Managingmultiplelicensekeysandse.md) if you're a license administrator and want to track who's using Hackolade licenses.
 
 ## Get a software license key
 
@@ -28,11 +32,11 @@ Starting with v7.0.0, the Community Edition no longer requires a license key. Fo
 
 ![License validation - multiple trial license keys not accepted](<lib/License validation - multiple trial license keys not accepted.png>)
 
-For obvious reasons, it is not possible to accumulate multiple 14-day free trial keys. Once your key has expired, you may take a subscription for the Edition of your choice, or choose to use the Community Edition for free. If you need more time, you may send an email to [support@hackolade.com](mailto:support@hackolade.com?subject=Request%20to%20extend%20validity%20of%20trial%20key), explaining the evaluation plans and timeline for your organization.
+For obvious reasons, it is not possible to accumulate multiple 14-day free trial keys. Once your key has expired, you may take a subscription for the Edition of your choice, or choose to use the Community Edition for free. If you need more time, you may send an email to [helpdesk@hackolade.com](mailto:helpdesk@hackolade.com?subject=Request%20to%20extend%20validity%20of%20trial%20key), explaining the evaluation plans and timeline for your organization.
 
 ### from the website
 
-Go to the [pricing page](<http://hackolade.com/pricing.html> "target=\"_blank\"") and choose the version you prefer (see [here](Editions.md) for more info). You will be directed to the Hackolade Store where you'll be guided through the checkout process. A license key will be generated and provided on screen and via email. You will need this key to access the application. Go to the validation step below for instructions.
+Go to the [pricing page](<http://hackolade.com/pricing.html> "target=\"_blank\"") and choose the version you prefer (see [Editions](Editions.md) for more info). You will be directed to the Hackolade Store where you'll be guided through the checkout process. A license key will be generated and provided on screen and via email. You will need this key to access the application. Go to the validation step below for instructions.
 
 ### from the application
 
@@ -77,8 +81,8 @@ Go to the other computer where you want to use Hackolade Studio and validate you
 
 We strongly advise against the offline activation of license seats for individual users. This feature is there in case of bastion instances of the CLI running in Docker. When used by individuals, it makes license management nearly impossible because it is nearly impossible to identify which machine uses which seats. Meaning that it is impossible to leverage 2 very real use cases:
 
-1. Moving a seat from one machine to another, as illustrated in [this article](Transferalicensetoanewcomputer.md)
-2. And simply for an administrator to know which machine is using the application, as illustrated in [this article](Managingmultiplelicensekeysandse.md).
+1. Moving a seat from one machine to another, as illustrated in [Transfer a license to a new computer](Transferalicensetoanewcomputer.md)
+2. And simply for an administrator to know which machine is using the application, as illustrated in [Managing multiple license keys and seats](Managingmultiplelicensekeysandse.md).
 
 > [!IMPORTANT]
 > Offline validation will NOT work for subscriptions or for floating (concurrent) licenses. This section is only for 14-day trial, and individual workstation licenses.
@@ -87,14 +91,14 @@ If the application cannot reach the Internet, the following dialog is displayed:
 
 ![Offline license activation - connection failu](<lib/Offline license activation - connection failu.png>)
 
-If the machine does have access to the Internet, it is possible that a proxy setting is preventing the application from properly connecting, and you should follow the steps described [here](Networkproxy.md).
+If the machine does have access to the Internet, it is possible that a proxy setting is preventing the application from properly connecting, and you should follow the steps described in [Network proxy](Networkproxy.md).
 
 There are legitimate reasons for the machine to be disconnected from the Internet, in which case you should follow the steps below.
 
 By clicking on the link or the Send button, you will be directed in your browser to this page (or you should copy the URL so it could be used on a different computer with Internet access), with the fields pre-filled:\
 ![Offline license activation - web screen](<lib/Offline license activation - web screen.png>)
 
-To manually access the above, you may also use [this link](<https://quicklicensemanager.com/hackolade/QlmCustomerSite/qlmwebactivation.aspx> "target=\"_blank\"").
+To manually access the above, you may also use the [offline activation web page](<https://quicklicensemanager.com/hackolade/QlmCustomerSite/qlmwebactivation.aspx> "target=\"_blank\"").
 
 When you click the activate button, an XML file will be downloaded to your PC. With the application, choose the path and filename of the downloaded file:
 
@@ -115,7 +119,7 @@ For **floating** licenses, the licensing server is contacted multiple times: eac
 Offline use of the application is possible but requires to start the application so a seat can be granted **before** going offline, provided that a seat is indeed available. The seat will remain assigned until the application is exited while online.
 
 > [!NOTE]
-> In particular with floating licenses, it is strongly suggested to read and apply [this article](Managingmultiplelicensekeysandse.md) so a license administrator can track who's using Hackolade licenses and seats.
+> In particular with floating licenses, it is strongly suggested to read and apply [Managing multiple license keys and seats](Managingmultiplelicensekeysandse.md) so a license administrator can track who's using Hackolade licenses and seats.
 
 ## Licenses on Virtual Machines (or physical computer accessed via RDP or equivalent)
 
@@ -134,7 +138,7 @@ Example: having 4 Hackolade users on a single VM is the equivalent of having 4 i
 ### VM configuration
 
 > [!NOTE]
-> It is critical that the VM setup is such that you access a **persistent** VM instance of the application. Non-persistent instances will cause license issues. See [this article](<https://www.parallels.com/blogs/ras/persistent-vdi-vs-non-persistent/> "target=\"_blank\"") for a good discussion of persistent vs non-persistent (or stateless) VDI.
+> It is critical that the VM setup is such that you access a **persistent** VM instance of the application. Non-persistent instances will cause license issues. See [Persistent VDI vs non-persistent VDI](<https://www.parallels.com/blogs/ras/persistent-vdi-vs-non-persistent/> "target=\"_blank\"") for a good discussion of persistent vs non-persistent (or stateless) VDI.
 
 ![Persistent vs non-persistent VDI](<lib/Persistent vs non-persistent VDI.png>)
 
@@ -142,7 +146,7 @@ Hackolade licensing is enforced through registration on our license server of a 
 
 While typically Windows installation does not require admin rights, if the directory where the software is to be installed requires admin rights, you may need the intervention of an administrator with elevated rights to execute the installation. The Hackolade installation should be made for "all users" of the central computer, if given the choice. Please refer to the section above for instructions on the installation process.
 
-Once the software is installed centrally, each user login should be able to access its own instance of the application. Each user login on the central computer will be required to go through software key validation, following the steps outlined [here](Softwareregistration.md).
+Once the software is installed centrally, each user login should be able to access its own instance of the application. Each user login on the central computer will be required to go through software key validation, following the steps outlined in [Validate your license key](<https://hackolade.com/help/Softwareregistration.html#Validate%20your%20license%20key>).
 
 Given the way license seats are counted, it is important that identifiers remain stable. If your IT department configured VM infrastructure differently, it may be required for your IT department to adjust parameters in order to achieve stability.
 
@@ -161,11 +165,11 @@ Additional resources:\
 
 As per this VMWare [article, setup should generally be OK](<https://web.archive.org/web/20190819180754/https://pubs.vmware.com/workstation-9/index.jsp?topic=%2Fcom.vmware.ws.using.doc%2FGUID-533B2C4F-7BD5-41EB-8392-2B9FE687AE50.html> "target=\"_blank\""): "Each virtual machine has a universal unique identifier (UUID). The UUID is generated when you initially power on the virtual machine... Suspending and resuming a virtual machine does not trigger the process that generates a UUID... If you do not move or copy the virtual machine to another location, the UUID remains constant."
 
-If it is not the case, maybe instructions in [this article](<https://docs.vmware.com/en/VMware-Horizon/2012/virtual-desktops/GUID-E12713D5-3530-422F-B265-B0F3FDD2041E.html> "target=\"_blank\"") will help your IT department configure appropriately
+If it is not the case, maybe instructions in the [VMware Horizon documentation on virtual desktops](<https://docs.vmware.com/en/VMware-Horizon/2012/virtual-desktops/GUID-E12713D5-3530-422F-B265-B0F3FDD2041E.html> "target=\"_blank\"") will help your IT department configure appropriately.
 
 ## Reuse in the Browser your license key already validated in the Desktop
 
-Remember that the Desktop deployment of Hackolade Studio remains the flagship product that includes all the features, depending on the license key. The Browser deployment is provided for convenience, particularly useful for read-only viewers, but, as explained [here](Security-firstbrowserdeployment.md) and [here](Editions.md), not all the features are possible from the browser.
+Remember that the Desktop deployment of Hackolade Studio remains the flagship product that includes all the features, depending on the license key. The Browser deployment is provided for convenience, particularly useful for read-only viewers, but, as explained in [Security-first browser deployment](Security-firstbrowserdeployment.md) and [Editions](Editions.md), not all the features are possible from the browser.
 
 If you use both the browser and desktop deployments of Hackolade Studio on the same machine, it would be annoying if 2 license seats were necessary... Same user on the same machine, it seems logical that only a single license seat would be required. We recognize that, but finding a solution was technically quite challenging. This mutualization of the license key validation is possible starting with v8.3.2 and allows to reuse in the Browser the license key already validated in the Desktop for the same machine plus user combination (don't try it on virtual machines across different users ;-)...). This synchronization is NOT possible if your Desktop version is lower than v8.3.2.
 

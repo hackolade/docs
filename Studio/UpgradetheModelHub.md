@@ -4,13 +4,13 @@ seoTitle: Upgrade Hackolade Model Hub
 ---
 # Upgrade the Model Hub
 
-Each new version of the Model Hub is published as a tag of the [hackolade/model-hub](<https://hub.docker.com/r/hackolade/model-hub/tags> "target=\"_blank\"") image. The Model Hub updates its database structure itself when the new version starts.
+Each new version of the Model Hub is published as two tags, standard and hardened, of the [hackolade/model-hub](<https://hub.docker.com/r/hackolade/model-hub/tags> "target=\"_blank\"") image. The Model Hub updates its database structure itself when the new version starts.
 
 Before you upgrade a production Model Hub, take a full backup or snapshot of its database, as described in [Data backup](Databackup.md), and keep the encryption key with it. The new version may change the database structure when it starts.
 
 Then, on the server, in the folder of your `docker-compose.yml`:
 
-1. Pick the new version among the tags of the [hackolade/model-hub](<https://hub.docker.com/r/hackolade/model-hub/tags> "target=\"_blank\"") image.
+1. Pick the new version among the tags of the [hackolade/model-hub](<https://hub.docker.com/r/hackolade/model-hub/tags> "target=\"_blank\"") image. If you run the hardened image, pick the tag of the new version that ends in `-hardened`, as described in [Standard or hardened image](<https://hackolade.com/help/Installandstarttheserver.html#Standard%20or%20hardened%20image>).
 
 2. Set `MODEL_HUB_VERSION` to that version in your `.env` file.
 

@@ -1,5 +1,5 @@
 ---
-description: A knowledge graph connects actual business entities and facts. Hackolade Studio models property graphs, and support for RDF triple stores is in progress.
+description: A knowledge graph connects actual business entities and facts. Hackolade Studio models property graphs and generates ontologies for RDF triple stores.
 seoTitle: Knowledge graph modeling for property graphs and RDF
 image: lib/Architectural vision including semantic web capabilities.png
 ---
@@ -25,7 +25,7 @@ Hackolade distinguishes between two major graph paradigms:
 | Technologies | Neo4j, JanusGraph, Neptune, Cosmos DB Gremlin | GraphDB, Stardog, AllegroGraph, Neptune RDF |
 | Primary focus | Connected data and graph traversal | Knowledge representation, interoperability, and reasoning |
 
-Hackolade already supports physical modeling for labeled property graph technologies and is extending its capabilities to the RDF triple-store ecosystem.
+Hackolade already supports physical modeling for labeled property graph technologies. For RDF triple stores, it [generates the ontology and shapes](Turtle.md) of a Polyglot data model, and is extending its capabilities to the rest of the RDF triple-store ecosystem.
 
 References:
 

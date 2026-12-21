@@ -70,7 +70,7 @@ The `$ES_HOST` part belongs to your script, so the pipeline sets it for each env
 
 Because you write the whole text, a custom script format can produce a bash or PowerShell script for your pipeline, a request in the syntax your team prefers, or even a Markdown page that documents the index for a review. You do not need to be a developer to create a custom script format. You can give an AI assistant a script your team already runs, and let it write the custom script format for you.
 
-Custom script formats are currently available for the Elasticsearch v7 and above target, where you find them in the **Custom script formats** section of Tools > Options > Forward-Engineering. The [Elasticsearch custom script formats](Elasticsearchcustomscriptformats.md) page shows how to create one, the data you can use, two complete examples, and a prompt for your AI assistant.
+Custom script formats are currently available for the Elasticsearch v7 and above target, where you find them in the **Custom script formats** section of Tools > Options > Forward-Engineering. The [Elasticsearch custom script formats](Elasticsearchcustomscriptformats.md) page shows how to create one, the data you can use, two complete examples, a prompt for your AI assistant, and how to use a custom script format with the `forwEng` command of the [Command-Line Interface](<https://hackolade.com/help/CommandLineInterface.html#forwEng>) in your pipeline.
 
 > [!NOTE]
 > Custom script formats are set per target, i.e. they apply to all data models of that target, according to the settings on the Hackolade Studio instance running the forward-engineering operation. They are **not** stored in the data model file.

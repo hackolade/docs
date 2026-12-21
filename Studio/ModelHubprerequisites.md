@@ -6,15 +6,15 @@ seoTitle: Hackolade Model Hub prerequisites
 
 Check each item below before the installation starts. Steps 1 to 5 are for you, the person who leads the Model Hub project in your organization. Step 6 is for your infrastructure team.
 
-## 1. Register your hostname with the Hackolade Helpdesk
+## 1. Register your hostname with our helpdesk
 
 Start with this step: the installation cannot be finished without it.
 
-Your **hostname** is the full address that your users will type in their browser to open the Model Hub, for example `hck.example.com`. It is usually a subdomain of your organization's domain. Your users open the Model Hub, and Hackolade Studio in the browser, at that exact hostname, over HTTPS. For security, the Hackolade Helpdesk locks the license to that hostname.
+Your **hostname** is the full address that your users will type in their browser to open the Model Hub, for example `hck.example.com`. It is usually a subdomain of your organization's domain. Your users open the Model Hub, and Hackolade Studio in the browser, at that exact hostname, over HTTPS. For security, our helpdesk locks the license to that hostname.
 
-Send an email to [support@hackolade.com](mailto:support@hackolade.com?subject=Model%20Hub%20hostname) with your company name and the exact hostname. Send it early: the Helpdesk needs time to configure the hostname before your go-live date. The Helpdesk confirms when your hostname is configured, and sends you the **Model Hub license key** for it.
+Send an email to [helpdesk@hackolade.com](mailto:helpdesk@hackolade.com?subject=Model%20Hub%20hostname) with your company name and the exact hostname. Send it early: our helpdesk needs time to configure the hostname before your go-live date. Our helpdesk confirms when your hostname is configured.
 
-Keep the license key yourself. You enter it in the Model Hub in your browser once it is installed, as described in [Model Hub configuration](ModelHubconfiguration.md). Your infrastructure team does not need it. If you change the hostname later, send a new request to the Helpdesk.
+You also need the **Model Hub license key**. Hackolade provides it when it processes your purchase order, so ask your procurement department or the person who manages Hackolade licenses in your organization. Keep it yourself. You enter it in the Model Hub in your browser once it is installed, as described in [Model Hub license validation](<https://hackolade.com/help/ModelHublicensevalidation.html#Activate%20your%20Model%20Hub%20instance%20after%20installation>). Your infrastructure team does not need it. If you change the hostname later, send a new request to our helpdesk.
 
 Your infrastructure team will then need:
 
@@ -27,7 +27,7 @@ The Model Hub is a model-driven metadata management collaboration platform. Whil
 
 ## 3. Hackolade Model Hub license add-on
 
-You must have purchased a subscription for the Model Hub for your users so they can access the portal.
+You must have purchased a subscription for the Model Hub for your users so they can access the portal. Each user validates their license key the first time they open the Model Hub, as described in [Open the Model Hub for the first time](<https://hackolade.com/help/ModelHublicensevalidation.html#Open%20Model%20Hub%20as%20a%20user%20for%20the%20first%20time>).
 
 ## 4. Git repository provider
 
@@ -55,6 +55,8 @@ This section is for your infrastructure team.
 The Hackolade Model Hub can run on any system that supports Docker. Ideally, it should run on a Linux platform where Docker can run natively. You must be able to run [Docker Engine](<https://docs.docker.com/engine/> "target=\"_blank\"") and [Docker Compose](<https://docs.docker.com/compose/> "target=\"_blank\"") (or an equivalent container runtime.)
 
 ### Hardware requirements
+
+The server's processor can be `amd64` (x86-64) or `arm64` from version 1.0.3 of the Model Hub, as described in [Standard or hardened image](<https://hackolade.com/help/Installandstarttheserver.html#Standard%20or%20hardened%20image>).
 
 Start with at least 4 CPUs. More CPUs help the Model Hub serve more users at the same time and synchronize large repositories faster.
 

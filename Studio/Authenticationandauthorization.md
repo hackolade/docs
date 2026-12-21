@@ -1,5 +1,5 @@
 ---
-description: "Hackolade Studio is client-only: no Hackolade server or user directory. Your Git hub and identity provider control access to models."
+description: "Hackolade Studio is client-only: no Hackolade server or user directory. Your Git provider and identity provider control access to models."
 seoTitle: Hackolade Studio authentication and authorization
 image: lib/Git auth sequence diagram - step 1 launch Stu.png
 ---
@@ -25,13 +25,13 @@ The first time the user opens a data model from a repository (File > Open From),
 
 With OAuth, the Git repo provider hands the sign-in to Entra ID or Okta. The identity provider authenticates the user under the organization's MFA and conditional access policies and returns a signed SAML or OIDC assertion. The provider maps that identity to an account, records the user's scope consent, and issues Studio's token.
 
-On GitHub cloud, Studio in the browser signs in through a GitHub App named Authorization for Hackolade Studio. An organization administrator installs the app and limits it to selected repositories, so users only reach repositories that are both within the app's scope and within their own permissions. Connections to self-hosted GitHub Enterprise Server use personal access tokens, as OAuth is not provided.
+On GitHub cloud, Studio in the browser signs in through a GitHub App named Authorization for Hackolade Studio. An organization administrator installs the app and limits it to selected repositories, so users only reach repositories that are both within the app's scope and within their own permissions. On self-hosted GitHub Enterprise Server and self-managed GitLab, an administrator registers an OAuth application on the instance and shares its ID with users, who enter it in the connection. Studio desktop then signs in through OAuth on GitHub Enterprise Server, and Studio desktop or Studio in the browser on self-managed GitLab. See [GitHub](<https://hackolade.com/help/GitHub.html#OAuth%20with%20GitHub%20Server>) and [GitLab](<https://hackolade.com/help/GitLab.html#OAuth%20with%20GitLab%20Server>) for the setup.
 
 With a personal access token, the identity provider takes part only while the user signs in to the provider's web UI to create the token. The user generates the token in the provider's web interface, limited to the scopes Studio requires, and with an expiration date, then pastes it into the Studio connection dialog. An administrator or the user can revoke the token from the provider at any time.
 
 In both cases, Studio calls the provider's API with the token, and the provider returns the user's identity and the repositories available to that user. Users who work in a locally cloned repository with the desktop application authenticate through their Git client instead, typically the Git Credential Manager with browser sign-in, or SSH keys. Studio does not store those Git credentials. They are stored in the Git client's credential store.
 
-The process is documented, for each provider, in [these pages](Connecttoarepositoryhub.md).
+The process is documented, for each provider, in [these pages](ConnecttoaGitprovider.md).
 
 ![Git auth sequence diagram - step 2 first access](<lib/Git auth sequence diagram - step 2 first acce.png>)
 

@@ -12,7 +12,7 @@ But some large customers don't want users to be able to upgrade, and prefer to d
 
 A deployment policy file allows configuration by the customer.
 
-The policy allows to selectively turn off the checks for application and plugin updates. As a result, users would not get prompted to update the application and/or the plugins at startup. It also allows to turn off the installation of plugins, and the saving of AI conversations.
+The policy allows you to selectively turn off the checks for application and plugin updates. As a result, users would not get prompted to update the application and/or the plugins at startup. It also allows you to turn off the installation of plugins and the saving of AI conversations, and to limit the AI providers and models that users can use.
 
 The deployment policy file name is
 
@@ -31,7 +31,7 @@ We have chosen [TOML](<https://en.wikipedia.org/wiki/TOML> "target=\"_blank\"") 
 - it supports data types;
 - it can be parsed using [smol-toml](<https://github.com/squirrelchat/smol-toml#readme> "target=\"_blank\""), a small dependency-free library that is fully compliant with the latest version of the TOML specification.
 
-### Check whether application updates are disallowed
+### Disallow application updates
 
 By default, the check for application updates on startup is enabled.
 
@@ -49,7 +49,7 @@ The default application behavior is altered so that:
 
 ​
 
-### Check whether plugin updates are disallowed
+### Disallow plugin updates
 
 By default, the check for plugin updates on startup is enabled.
 
@@ -66,9 +66,9 @@ The default application behavior is altered so that:
 - the related entry becomes hidden in the Help menu
 - users don't get prompted to install plugins (e.g. when opening a model for a target for which the plugin is not installed).
 
-### Check whether plugin installation is disallowed
+### Disallow plugin installation
 
-By default, users are allowed to install plugins, provided that they have access to [https://hackolade.com](<https://hackolade.com> "target=\"_blank\"") and [https://github.com/hackolade](<https://github.com/hackolade> "target=\"_blank\"").
+By default, users are allowed to install plugins, provided that they have access to [https://hackolade.com](<https://hackolade.com> "target=\"_blank\"") and to the GitHub domains listed on the [Network proxy](Networkproxy.md) page.
 
 Plugin installation is disabled if the deployment policy file contains the line:
 
@@ -81,9 +81,9 @@ The default application behavior is altered so that:
 - the plugin manager is hidden
 - users don't get prompted to install plugins (e.g. when opening a model for a target for which the plugin is not installed).
 
-### Check whether AI conversations are disallowed
+### Disallow AI conversations
 
-By default, Hackolade Studio saves the conversations of the [AI chat panel](AIchatpanel.md) on the user's computer, encrypted, so that users can find them in the [AI chat history](AIchathistory.md).
+By default, Hackolade Studio Ultimate Edition saves the conversations of the [AI chat panel](AIchatpanel.md) on the user's computer, encrypted, so that users can find them in the [AI chat history](AIchathistory.md).
 
 Saving conversations is disabled if the deployment policy file contains the line:
 
@@ -99,6 +99,34 @@ The default application behavior is altered so that:
 
 Conversations saved before the line was added stay on the user's computer: they are hidden, not deleted.
 
+### Restrict AI providers and model catalog updates
+
+These lines limit what users can do with the AI features of Hackolade Studio:
+
+```text
+allowedAiProviders = ["openAi", "anthropic"]
+canUseCustomAiEndpoints = false
+canCheckForAiModelUpdates = false
+```
+
+- `allowedAiProviders` lists the AI providers users can connect to. Without it, every provider is offered.
+- `canUseCustomAiEndpoints = false` prevents users from entering a custom base URL, which is the address of a server other than the provider's. AI requests then go to the providers' own services only.
+- `canCheckForAiModelUpdates = false` keeps the AI models of the installed version, instead of reading Hackolade's updated list at hackolade.com.
+
+Make sure to read [Restrict AI in the deployment policy](RestrictAIinthedeploymentpolicy.md) for an example and its effect on users, and [Control AI use in your organization](ControlAIuseinyourorganization.md) for an overview of the restrictions and of the people who set them.
+
+### Disallow Custom Properties Editor
+
+By default, users can open the [Custom Properties Editor](CustomPropertiesEditor.md) with **Help > Custom Properties Editor**, to create and edit custom properties without editing the JSON configuration files.
+
+The Custom Properties Editor is disabled if the deployment policy file contains the line:
+
+```text
+canUseCustomPropertiesEditor = false
+```
+
+The default application behavior is altered so that the **Custom Properties Editor** entry is hidden in the **Help** menu. Custom properties that are already configured stay in the Properties Pane, and users can still edit the JSON configuration files as described in [User-defined custom properties](Userdefinedcustomproperties.md).
+
 ### Policy file location
 
 The file location is different depending on the Operating System:
@@ -107,7 +135,7 @@ The file location is different depending on the Operating System:
 
 The deployment policy file is located in the application folder, next to the executable file.
 
-By default the installer places places the application in:
+By default the installer places the application in:
 
 ```text
 C:\Program Files\Hackolade
@@ -148,16 +176,13 @@ Policy: {
 }
 ```
 
+Addresses are written without their user name, password and query values, which may hold a key, for example `https://ai.acme.com/hackolade/ai-models.json?sig=***`.
+
 If there is an error (e.g. a parsing error), the entry may contain:
 
 ```text
 Policy: failed (see below)
-Error while parsing the deployment policy: /Users/%username%/.hackolade/hackolade-deployment-policy.toml
-[cause]: Invalid TOML document: invalid value
-
-11: # Whether or not the installation of plugins is allowed
-12: canInstallPlugin = false;
-                 ^
+Error while parsing the deployment policy: /Users/%username%/.hackolade/hackolade-deployment-policy.toml: Invalid TOML document: each key-value declaration must be followed by an end-of-line, line 12, column 25
 ```
 
 If the policy file could not be found, the entry may contain:

@@ -9,9 +9,12 @@ Amazon DocumentDB (with MongoDB compatibility) is a fully managed document datab
 
 Its architecture separates storage and compute so that each layer can scale independently, though the system is limited to a single writable master. Amazon DocumentDB uses the Aurora Storage Engine, originally built for the MySQL relational database. The storage engine is distributed, fault-tolerant, self-healing, and durable, which it maintains by replicating data six ways across three AWS Availability Zones (AZs).
 
-“MongoDB compatible” means that DocumentDB interacts with the open source MongoDB 3.6 and 4.0 APIs. users can use the same MongoDB drivers, applications, and tools like Hackolade with DocumentDB with little or no changes. While DocumentDB supports a vast majority of the MongoDB APIs that customers actually use, it does not support every MongoDB API. The supported APIs, operations and data types are documented [here](<https://docs.aws.amazon.com/documentdb/latest/developerguide/mongo-apis.html> "target=\"_blank\""). This other page documents the [functional differences ](<https://docs.aws.amazon.com/documentdb/latest/developerguide/mongo-apis.html> "target=\"_blank\"")between DocumentDb and MongoDB.
+“MongoDB compatible” means that DocumentDB implements the MongoDB APIs, so users can use the same MongoDB drivers, applications, and tools like Hackolade with DocumentDB with little or no changes. While DocumentDB supports a vast majority of the MongoDB APIs that customers actually use, it does not support every MongoDB API. The supported APIs, operations and data types are documented in the [DocumentDB supported MongoDB APIs](<https://docs.aws.amazon.com/documentdb/latest/developerguide/mongo-apis.html> "target=\"_blank\"") page. This other page documents the [functional differences ](<https://docs.aws.amazon.com/documentdb/latest/developerguide/mongo-apis.html> "target=\"_blank\"")between DocumentDb and MongoDB.
 
 To perform data modeling for DocumentDB with Hackolade, you must first download the DocumentDB [plugin](DownloadadditionalDBtargetplugin.md).
+
+> [!IMPORTANT]
+> To connect to a cluster, for reverse-engineering or to apply a script, Hackolade Studio requires DocumentDB 5.0 or later. The **DB Version** property of the data model still lists 3.6 and 4.0, so you can keep modeling for them and generate their scripts.
 
 Hackolade was specially adapted to support the data modeling of DocumentDB, including databases, collections and indexes.The application closely follows the terminology of the database.
 
@@ -30,11 +33,11 @@ Each document stored in a collection requires a unique \_id field that acts as a
 
 ## Data types
 
-MongoDB represents JSON documents in binary-encoded format called BSON behind the scenes. BSON extends the JSON model to provide [additional data types](<https://docs.mongodb.com/manual/reference/bson-types/> "target=\"_blank\""), ordered fields, and to be efficient for encoding and decoding within different languages. The MongoDB BSON implementation is lightweight, fast and highly traversable. Like JSON, MongoDB's BSON implementation supports embedding objects and arrays within other objects and arrays. DocumentDB does not support all of the BSON data types. See details [here](<https://docs.aws.amazon.com/documentdb/latest/developerguide/mongo-apis.html#mongo-apis-data-types> "target=\"_blank\"").
+MongoDB represents JSON documents in binary-encoded format called BSON behind the scenes. BSON extends the JSON model to provide [additional data types](<https://docs.mongodb.com/manual/reference/bson-types/> "target=\"_blank\""), ordered fields, and to be efficient for encoding and decoding within different languages. The MongoDB BSON implementation is lightweight, fast and highly traversable. Like JSON, MongoDB's BSON implementation supports embedding objects and arrays within other objects and arrays. DocumentDB does not support all of the BSON data types. See the [DocumentDB supported data types](<https://docs.aws.amazon.com/documentdb/latest/developerguide/mongo-apis.html#mongo-apis-data-types> "target=\"_blank\"").
 
 ## Indexes
 
-MongoDB provides a number of different index types to support specific types of data and queries. DcoumentDB does not support all the indexes and index properties of MongoDB. More details [here](https://docs.aws.amazon.com/documentdb/latest/developerguide/mongo-apis.html#mongo-apis-index).
+MongoDB provides a number of different index types to support specific types of data and queries. DcoumentDB does not support all the indexes and index properties of MongoDB. See the [DocumentDB supported indexes and index properties](<https://docs.aws.amazon.com/documentdb/latest/developerguide/mongo-apis.html#mongo-apis-index> "target=\"_blank\"").
 
 - [default \_id index](<https://docs.mongodb.com/manual/core/document/#document-id-field> "target=\"_blank\""): creates a unique index on the \_id field during the creation of a collection. The \_id index prevents clients from inserting two documents with the same value for the \_id field. You cannot drop this index on the \_id field.
 - [single field](<https://docs.mongodb.com/manual/core/index-single/> "target=\"_blank\""): supports the creation of user-defined ascending/descending indexes on a single field of a document.
@@ -68,9 +71,7 @@ A button lets the user apply to a selected instance the script to create databas
 
 ## Reverse-Engineering
 
-The connection to the DocumentDB cluster instance is established using connection parameters further described in [this page](ConnecttoaDocumentDBinstance.md).
-
-is established using a connection string including (IP) address and port (typically 27017), and authentication using username/password if applicable. X.409 SSL encryption can be specified, and SSH tunneling to a Cloud instance is supported as well. Hackolade also supports MongoDB Enterprise security features, with LDAP and Kerberos authentication.
+The connection to the DocumentDB cluster instance is established using connection parameters further described in [Connect to a DocumentDB instance](ConnecttoaDocumentDBinstance.md).
 
 The Hackolade process for reverse-engineering uses [$sample](<https://docs.mongodb.com/manual/reference/operator/aggregation/sample/> "target=\"_blank\"") syntax to perform the statistical sampling followed by a schema inference step. You may define a custom sampling with a specific aggregation pipeline query and sort. You may also enable inference of implicit relationship in the data. You may also enable inference of implicit relationship in the data.
 

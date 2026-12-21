@@ -8,7 +8,7 @@ This guide walks you from an empty Linux server to a working Model Hub environme
 
 For this guide, you need the following:
 
-- The hostname registered with the Hackolade Helpdesk, as described in [Model Hub prerequisites](ModelHubprerequisites.md), in a domain that you control
+- The hostname registered with our helpdesk, as described in [Model Hub prerequisites](ModelHubprerequisites.md), in a domain that you control
 - A Linux server with a public IPv4 address, and Docker Engine with Docker Compose 2.23.1 or later, installed as described in [Install Docker Engine](<https://docs.docker.com/engine/install/> "target=\"_blank\"")
 - Inbound access to TCP 80 and 443 from the internet
 - Outbound access to Let's Encrypt servers
@@ -33,7 +33,7 @@ Let's Encrypt will only issue a certificate if your hostname resolves to this se
 
 ### Use your registered hostname
 
-Use the hostname that you registered with the Hackolade Helpdesk, for example:
+Use the hostname that you registered with our helpdesk, for example:
 
 ```text
 * hck.yourcompany.com
@@ -234,7 +234,7 @@ HCK_HOSTNAME=REPLACE_WITH_YOUR_HOSTNAME
 ```
 
 where:\
-1\. change the value of *MODEL_HUB_VERSION* with the version you want to deploy from [DockerHub](<https://hub.docker.com/r/hackolade/model-hub> "target=\"_blank\"")\
+1\. change the value of *MODEL_HUB_VERSION* with the version you want to deploy from [Docker Hub](<https://hub.docker.com/r/hackolade/model-hub> "target=\"_blank\""), or, for the [hardened image](<https://hackolade.com/help/Installandstarttheserver.html#Standard%20or%20hardened%20image>), the version followed by `-hardened`\
 2\. change the value of *REPLACE_WITH_YOUR_EMAIL* with a real email address. This email address will be used to link it to the generated certificate.\
 3\. change the value of *REPLACE_WITH_YOUR_HOSTNAME* with your registered hostname, as used in the DNS record above.
 

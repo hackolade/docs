@@ -305,7 +305,7 @@ Go to **Tools > Reverse-Engineer > Diagram > xDBML...**, and select a file with 
 
 ### From a remote repository
 
-If you have a [repository connection](Connecttoarepositoryhub.md) to a repo provider, you can select a file with xDBML in the **Open xDBML from...** dialog.
+If you have a [repository connection](ConnecttoaGitprovider.md) to a repo provider, you can select a file with xDBML in the **Open xDBML from...** dialog.
 
 ## What Hackolade Studio imports
 

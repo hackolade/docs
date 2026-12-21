@@ -1,6 +1,7 @@
 ---
 description: Derive a one-to-many conceptual relationship from Polyglot to a relational target, with a generated foreign key attribute, in Hackolade Studio.
 seoTitle: Derive a one-to-many conceptual relationship
+image: lib/Conceptual FK PostgreSQL Customer places Order.png
 ---
 # Derive a one-to-many conceptual relationship
 
@@ -21,6 +22,8 @@ When you derive this Polyglot model into a PostgreSQL data model with the option
 ![Derived PostgreSQL model with the Customer and Order tables, the generated customer_id foreign key column in order, and the relationship places between them](<lib/Conceptual FK PostgreSQL Customer places Order.png>)
 
 With the naming conventions of the PostgreSQL model, `Customer_id` becomes `customer_id`.
+
+The `Customer_id` column is added at the end of the Order table, and the other columns keep their order from Polyglot. [Position of the generated columns in the table](<https://hackolade.com/help/Deriveidentifyingconceptualrelat.html#Position%20of%20the%20generated%20columns%20in%20the%20table>) gives the complete rule, including the columns added to a primary key.
 
 The generated foreign key column takes over the characteristics of the destination key column in the parent entity:
 

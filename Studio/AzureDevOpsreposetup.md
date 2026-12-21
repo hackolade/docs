@@ -173,7 +173,7 @@ Then click Next to get to the Action screen, then click the Test button:
 
 ![Azure DevOps service webhook test](<lib/Azure DevOps service webhook test.png>)
 
-If you do not get a successful 200 response, please provide the full response to the Hackolade helpdesk at [support@hackolade.com](mailto:support@hackolade.com?subject=Azure%20DevOps%20webhook%20to%20Model%20Hub%20issue)
+If you do not get a successful 200 response, please provide the full response to our helpdesk at [helpdesk@hackolade.com](mailto:helpdesk@hackolade.com?subject=Azure%20DevOps%20webhook%20to%20Model%20Hub%20issue)
 
 ![Azure DevOps service webhook response](<lib/Azure DevOps service webhook response.png>)
 

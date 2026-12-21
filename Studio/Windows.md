@@ -5,7 +5,7 @@ image: lib/Installation error - application running.png
 ---
 # Windows
 
-If you encounter any difficulty downloading or installing, please contact [support@hackolade.com](mailto:support@hackolade.com) and we will assist you through it
+If you encounter any difficulty downloading or installing, please contact [helpdesk@hackolade.com](mailto:helpdesk@hackolade.com) and we will assist you through it
 
 ## Verifying the download
 
@@ -25,7 +25,7 @@ or at a Windows command prompt by
 certutil -hashfile Hackolade-win64-setup-signed.exe SHA256
 ```
 
-- Digital signature: right-click the installer, select Properties, then the Digital Signatures tab. The signature must include IntegrIT NV as signer, with a valid certificate chain and a timestamp.
+- Digital signature: right-click the installer, select Properties, then the Digital Signatures tab. The signature must include IntegrIT NV as signer, with a valid certificate chain and a timestamp. Azure Artifact Signing issues a new signing certificate every day, valid for three days only. Windows still accepts the signature after the certificate expires, because the timestamp shows that the file was signed while the certificate was valid.
 
 In PowerShell, you can verify the checksum against the SHA-256 value in the file Hackolade-win64-setup-signed.SHASUM256.txt.asc :
 
@@ -50,15 +50,13 @@ The application is shipped as a signed .exe file with an installation wizard aut
 ![Installation error - AppData folder](<lib/Installation error - AppData folder.png>)
 
 > [!IMPORTANT]
-> Do NOT install a new version of Hackolade while the application is running. All instances of the application must be closed for the upgrade to proceed properly. Please refer to [this page](Windowsaccessdeniederrorduringup.md) if you get an error such as this one:
+> Do NOT install a new version of Hackolade while the application is running. All instances of the application must be closed for the upgrade to proceed properly. Please refer to [Windows access denied error during upgrade](Windowsaccessdeniederrorduringup.md) if you get an error such as this one:
 
 ![Installation error - application running](<lib/Installation error - application running.png>)
 
-Windows Extended Validation (EV) Code Signing certificates enhance trust in security dialogs by prominently displaying the verified publisher's name. These certificates undergo rigorous publisher validation, ensuring the organization's identity is clear to users. Unlike standard certificates, EV Code Signing Certificates make the publisher information more visible during software execution or installation.
+The installer and `Hackolade.exe` are signed by IntegrIT NV with Azure Artifact Signing, the code signing service of Microsoft. Microsoft verified the identity of IntegrIT NV before it issued certificates to the company. The User Account Control (UAC) prompt displayed below shows IntegrIT NV as the verified publisher.
 
-EV-signed executables trigger the standard User Account Control (UAC) prompt displayed below, showing Hackolade Studio's producer NV IntegrIT, as the verified publisher name, with enhanced indicators like the blue title bar. This distinguishes from unsigned or standard-signed apps, reducing perceived risk.
-
-After downloading the application from our [download page](https://hackolade.com/download.html), double-click on the downloaded .exe file and the wizard will start. You will first see the publisher verification dialog letting you check the authenticity of the download signed with Hackolade's parent company NV IntegrIT's extended validation certificate.
+After downloading the application from our [download page](https://hackolade.com/download.html), double-click on the downloaded .exe file and the wizard will start. You will first see the publisher verification dialog letting you check the authenticity of the download signed by Hackolade's parent company IntegrIT NV.
 
 ![Windows install - publisher verification](<lib/Windows install - publisher verification.png>)
 
@@ -144,6 +142,34 @@ If you get the message that you don't have the permission to create this exclusi
 This exclusion tells Windows Defender not to scan or interfere with files and processes within the specified folder. Hackolade Studio should now have the necessary WRITE or EXECUTE permissions in the specified directory.\
 Remember to replace **%username%** in the folder path with the actual username. After making these changes, the application should be able to operate in the specified directory without being blocked by Windows Defender.
 
+## Windows App Control
+
+If your organization uses App Control for Business, formerly Windows Defender Application Control (WDAC), in enforced mode, Windows checks each program file loaded by Hackolade Studio. These files are: the executable, the DLL files, and the native modules (the `.node` files.)
+
+Windows blocks a file if not specifically allowed by the Windows App Control policy. When one of the native modules is blocked, Hackolade Studio cannot properly run some operations, like the license key validation for example. Windows keeps a log of blocked files with event ID 3077 in the Event Viewer, under **Applications and Services Logs** > **Microsoft** > **Windows** > **CodeIntegrity** > **Operational**.
+
+Your IT department needs to implement one rule for the proper operation of Hackolade Studio.
+
+### Allow IntegrIT NV as publisher
+
+`Hackolade.exe` and the installer are signed by IntegrIT NV with Azure Artifact Signing. Create a rule **at the Publisher level** with these values:
+
+| Field | Value |
+| --- | --- |
+| Issuing certificate | Microsoft ID Verified Code Signing PCA 2021 |
+| Publisher | IntegrIT NV |
+
+You may restrict to trust only the certificates that Microsoft issues to IntegrIT NV, by adding the EKU `1.3.6.1.4.1.311.97.486946512.494158411.441116830.860476801` to the rule. Every certificate used to sign Hackolade Studio references this value.
+
+> [!WARNING]
+> Do not create the rule at the *Leaf Certificate level*. Azure Artifact Signing issues a new signing certificate every day, so a rule on a single certificate would not allow other versions of Hackolade Studio.
+
+### Versions before v9.1.0
+
+From v9.1.0, the DLL files and the native modules installed with Hackolade Studio are also signed by IntegrIT NV, so the publisher rule will apply, no matter the installation folder. The file `d3dcompiler_47.dll` already contains a Microsoft signature. In earlier versions, only the Hackoalde.exe executable was signed, which made it possible for Windows App Control to block some DLL files and native modules. Upgrade to v9.1.0 or later to avoid having to create other rules for these files.
+
+Your antivirus may also need exclusions for the folders of Hackolade Studio, as described in [Ensure that Hackolade Studio has the proper rights on your local drive](<https://hackolade.com/help/Windows.html#Ensure%20that%20Hackolade%20Studio%20has%20the%20proper%20rights%20on%20your%20local%20drive>).
+
 ## Silent installation
 
 **Important license note:** by installing, you accept the [license agreement](Licenseagreement.md) for the application, even if the silent installation does not prompt you.
@@ -185,7 +211,7 @@ Hackolade-win64-setup-signed.exe /VERYSILENT /SUPPRESSMSGBOXES /DIR="C:/Users/%u
 
 ## Corporate deployments - how to prevent checks for application updates?
 
-See more details in [this page](Deploymentpolicy.md).
+See more details in [Deployment policy](Deploymentpolicy.md).
 
 ## Chocolatey
 
@@ -241,7 +267,7 @@ Hackolade licensing is enforced through registration on our license server of a 
 
 While typically Windows installation does not require admin rights, if the directory where the software is to be installed requires admin rights, you may need the intervention of an administrator with elevated rights to execute the installation. The Hackolade installation should be made for "all users" of the central computer, if given the choice. Please refer to the section above for instructions on the installation process.
 
-Once the software is installed centrally, each user login should be able to access its own instance of the application. Each user login on the central computer will be required to go through software key validation, following the steps outlined [here](Softwareregistration.md).
+Once the software is installed centrally, each user login should be able to access its own instance of the application. Each user login on the central computer will be required to go through software key validation, following the steps outlined in [Software registration](Softwareregistration.md).
 
 Given the way license seats are counted, it is important that identifiers remain stable. If your IT department configured VM infrastructure differently, it may be required for your IT department to adjust parameters in order to achieve stability.
 

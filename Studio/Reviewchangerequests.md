@@ -5,13 +5,13 @@ image: lib/Workgroup change request list.png
 ---
 # Review change requests
 
-The peer review feature is a very popular extension to Git, supported by most of the repository hubs. It allows collaboration on changes made by a user so they can be reviewed and approved by another user before being merged into a target branch.
+The peer review feature is a very popular extension to Git, supported by most Git providers. It allows collaboration on changes made by a user so they can be reviewed and approved by another user before being merged into a target branch.
 
 > [!IMPORTANT]
-> To be able to list and review change requests, you first need to [connect to your repository hub](Connecttoarepositoryhub.md).
+> To be able to list and review change requests, you first need to [connect to your Git provider](ConnecttoaGitprovider.md).
 
 > [!NOTE]
-> The naming conventions differ slightly between repository hub providers. GitHub, for example, uses the terminology *pull requests*, whereas GitLab uses *merge requests*. Both refer to the same concept. Hackolade Studio takes into account the specific terminology of the hub provider. However, in this documentation, we abstract them and refer to the more generic "change requests".
+> The naming conventions differ slightly between Git providers. GitHub, for example, uses the terminology *pull requests*, whereas GitLab uses *merge requests*. Both refer to the same concept. Hackolade Studio takes into account the specific terminology of the Git provider. However, in this documentation, we abstract them and refer to the more generic "change requests".
 
 In the repository context, click on the left menu item "All pull requests" to see the list of change requests currently open for the active repository. The buttons at the top of the table allow to display only the open change requests (by default), only the closed ones, or all of them.
 
@@ -22,7 +22,7 @@ Click on the title of a change request to get the detail screen:\
 
 - the **title** of the change request is typically a short description of the changes;
 - a **pen icon** next to the title allows editing the details of the change request, aka its title and description;
-- a **refresh icon** next to the title allows to fetch the latest updates from the repository hub, if newt commits and comments have been made since displaying the page;
+- a **refresh icon** next to the title allows to fetch the latest updates from the Git provider, if newt commits and comments have been made since displaying the page;
 - the **status** of the change request is rendered below the title.
   - "Open":
     - when a change request is created;

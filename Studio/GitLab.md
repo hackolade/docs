@@ -5,7 +5,7 @@ image: lib/Workgroup GitLab - manager repo connections.png
 ---
 # GitLab
 
-The information below applies to repositories hosted on GitLab (cloud on gitlab.com and self-hosted instances.) It explains how to grant Hackolade Studio access to your GitLab account, which is a pre-requisite for using the workflow features [submit for review](Submitforreview.md) and [review change requests](Reviewchangerequests.md).
+The information below applies to repositories hosted on GitLab (cloud on gitlab.com and self-hosted instances). It explains how to grant Hackolade Studio access to your GitLab account. You need this access to [submit for review](Submitforreview.md) and [review change requests](Reviewchangerequests.md), to [work directly with a remote repository](Workingdirectlywitharemoterepo.md) without a local clone, and to [clone a repository from the list of your GitLab projects](<https://hackolade.com/help/Clonearemoterepository.html#Clone%20from%20your%20Git%20provider>).
 
 ## Personal Access Tokens
 
@@ -19,14 +19,11 @@ Click on the "generate" link located to the right of the input field to navigate
 
 ![Workgroup GitLab - Personal Access Tokens](<lib/Workgroup GitLab - Personal Access Tokens.png>)
 
-Then paste the access token in Hackolade Studio and click the "Connect" button. Take a look at the [GitLab documentation](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html) for more information.
+Then paste the access token in Studio and click the "Connect" button. Take a look at the [GitLab documentation](https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html) for more information.
 
-## OAuth
+## OAuth with gitlab.com
 
-> [!NOTE]
-> *Connecting with OAuth is only possible if you use GitLab cloud and is not supported for self-hosted instances.*
-
-As an alternative to generating a personal access token, GitLab can also let you grant Hackolade Studio access to your account through [OAuth](https://oauth.net/).
+As an alternative to generating a personal access token, GitLab can also let you grant Studio access to your account through [OAuth](https://oauth.net/). This section applies to the **GitLab** provider, for repositories on gitlab.com. For a self-managed GitLab instance, see [OAuth with GitLab Server](<https://hackolade.com/help/GitLab.html#OAuth%20with%20GitLab%20Server>).
 
 ![Workgroup GitLab - OAuth](<lib/Workgroup GitLab - OAuth.png>)
 
@@ -34,7 +31,81 @@ You just need to click on the "Connect" button to get the instructions below in 
 
 ![Workgroup GitLab - OAuth Authorization](<lib/Workgroup GitLab - OAuth Authorization.png>)
 
-Click on "Authorize", close the browser window/tab and go back to Hackolade Studio: it should now be connected to GitLab.
+Click on "Authorize", close the browser window/tab and go back to Studio: it should now be connected to GitLab.
+
+## OAuth with GitLab Server
+
+On a self-managed GitLab instance, users can sign in with OAuth instead of each creating a personal access token. Hackolade cannot register an application on your instance, so your GitLab administrator must register an OAuth application for your organization, then share its Application ID with users. Each user enters this Application ID once in the repository connection.
+
+OAuth with GitLab Server works in Studio desktop and in Studio in the browser.
+
+### Register the application on the instance (administrators)
+
+On the GitLab instance, create an OAuth application. An instance-wide application, from **Admin > Applications**, is the usual choice; a group application, from the group's **Settings > Applications**, works too. The [GitLab documentation on OAuth applications](<https://docs.gitlab.com/integration/oauth_provider/> "target=\"_blank\"") describes these screens.
+
+Fill in the form as follows:
+
+- **Name**: a name users will recognize on the GitLab authorization page, for example Hackolade Studio.
+- **Redirect URI**: one line for each way your organization runs Studio:
+  - Studio desktop: `http://localhost:30424/oauth`
+  - Studio in the browser: `https://studio.hackolade.com/oauth`
+- **Trusted**, for an instance-wide application: optional. When it is checked, GitLab does not ask users to authorize the application.
+- **Confidential**: unchecked. Studio runs on each user's computer or in their browser, where it cannot keep a secret, so it signs in without one.
+- **Scopes**: `api` only, the same scope as for a personal access token.
+
+In GitLab, the completed form looks like this:
+
+![GitLab form to add an OAuth application for Hackolade Studio](<lib/Workgroup GitLab Server - register application.png>)
+
+Save the application, then copy its **Application ID** and share it with users. Studio does not need the secret.
+
+> [!TIP]
+> Under the **Application ID** field of the connection, Studio shows the redirect URI and the scope it expects. If your organization runs Studio in the browser from another address, copy the redirect URI from there.
+
+### Connect with OAuth (users)
+
+To connect to your GitLab instance with OAuth:
+
+1. Open `Repository > Repository Connections`.
+2. Create a connection, or select your existing GitLab Server connection and edit it.
+3. Set **Provider** to **GitLab Server**.
+4. In **Host domain name**, enter the host name or URL of your GitLab instance.
+5. Leave **Connect with** on **OAuth**.
+6. In **Application ID**, paste the Application ID your GitLab administrator gave you. The hint under the field shows the redirect URI and the scope the application needs
+7. Click **Connect**. Studio opens the sign-in page of your GitLab instance in your browser.
+8. Sign in to GitLab if asked, then click **Authorize**.
+9. Go back to Studio: the connection is ready.
+
+You can then open and save data models, submit for review and review change requests with this connection, in the projects your GitLab account can access.
+
+If you later change the **Host domain name** or the **Application ID** of the connection, click **Connect** to sign in again.
+
+### When your sign-in expires
+
+Studio renews your sign-in on its own, so you normally stay connected. GitLab can still refuse it, for example after you or an administrator revoked the authorization on the instance.
+
+When you open or save a data model, or start another action yourself, Studio opens the sign-in page of your GitLab instance in your browser. Sign in and click **Authorize** to continue. If you close that page instead, Studio shows the message "Your sign-in has expired. Reconnect to continue." with a **Manage repository connections** button.
+
+When the Git screens load on their own, Studio does not open the browser. Instead:
+
+- The provider button at the top of the Git screens turns red.
+- In the Repository Connections dialog, the connection shows "Your sign-in has expired. Reconnect to continue."
+- The **Check pull requests** and **Submit for review** screens show "Your sign-in to GitLab Server has expired. Reconnect to continue." with a **Reconnect** button.
+
+Click **Reconnect** to open the connection, then click **Connect** to sign in again.
+
+### If the connection fails
+
+With a wrong Application ID or redirect URI, GitLab shows its own error page in the browser instead of the authorization page, and Studio shows no error: the Repository Connections dialog keeps saying that it is testing the connection to GitLab Server, until you close the dialog or for up to five minutes. Close the GitLab page and the dialog, then check the following with your GitLab administrator:
+
+- The **Host domain name** is the instance where the application is registered.
+- The **Application ID** is the one of that application, copied in full.
+- The application has the redirect URI shown under the **Application ID** field, written exactly the same way.
+- **Confidential** is unchecked and the `api` scope is selected.
+
+With Studio desktop, the sign-in needs the local port 30424, which is part of the redirect URI. If another program on your computer uses that port, Studio shows an error that says port 30424 is already in use. Close that program and click **Connect** again.
+
+With Studio in the browser, the GitLab sign-in page opens in a new tab. If your browser blocks it, Studio shows "The browser blocked the sign-in window. Allow pop-ups for this site and try again." Allow pop-ups for the Studio site and click **Connect** again.
 
 ## Troubleshooting
 

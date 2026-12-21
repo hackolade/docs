@@ -97,6 +97,26 @@ For an index, the script covers the index and all its entities. For an entity, i
 > [!NOTE]
 > In the script of an entity, the fields are one level deeper: in `body.mappings.<entity name>.properties`, with the entity name in lowercase, instead of `body.mappings.properties`. The examples below use the script of an index.
 
+## Generate a mappings script from the command line
+
+A deployment pipeline usually generates the mappings scripts with the `forwEng` command of the [Command-Line Interface](<https://hackolade.com/help/CommandLineInterface.html#forwEng>), not in the application. The `--format` argument selects the script format in one of three ways:
+
+- **A standard format**, with its keyword: `--format=kibanaScript` or `--format=curlScript`.
+- **One of your custom script formats**, with its name: `--format="Bash deploy script"`. Hackolade Studio looks for it among the custom script formats of the instance that runs the command, in the folder described in [Store and share custom script formats](<https://hackolade.com/help/Elasticsearchcustomscriptformats.html#Store%20and%20share%20custom%20script%20formats>).
+- **A custom script format file**, with its path: `--format="/home/ci/formats/Bash deploy script.liquid"`. The file can be anywhere, for example in the Git repository of your pipeline, so that the pipeline does not depend on the options of the machine that runs it.
+
+Keywords and names are not case-sensitive. If one of your custom script formats has the same name as the keyword of a standard format, such as `curlScript`, Hackolade Studio uses the standard format. When the value contains spaces, surround it with double quotes, as described in [Paths with spaces](<https://hackolade.com/help/CommandLineInterface.html#Paths%20with%20spaces>).
+
+For example, this command generates the mappings scripts of the Orders data model, saved in the `orders.json` file, with a custom script format file of the pipeline repository:
+
+```bash
+hackolade forwEng --model=orders.json --outputType=script --path=/home/ci/scripts --format="/home/ci/formats/Bash deploy script.liquid"
+```
+
+Hackolade Studio writes one file per index, with the `.txt` extension whatever the script contains, in a folder of the `--path` location. The name of the folder starts with the name of the data model and ends with the target and the script format, such as `Orders - Elasticsearch Mapping - Bash deploy script`. With a file path, the folder name ends with the file name, without its extension.
+
+Before it uses a custom script format file given by its path, Hackolade Studio checks its Liquid syntax, as the editor does when you click **Save**. If the syntax is invalid, the command shows the error and generates no script. If the value of `--format` is neither a format of the target nor an existing file, the command stops and lists the formats you can use: the standard formats and your custom script formats.
+
 ## Example: a bash script with parameters and a conditional alias
 
 Let's take an `orders` index with 3 shards and 1 replica, and three fields: `order_id`, `order_date` and `customer_name`, and generate its script from the **Elasticsearch Mapping** tab of the index. The operations team wants a bash script that:
@@ -323,5 +343,4 @@ The custom script formats are in the same folder as your custom properties. To s
 
 ## What custom script formats do not cover
 
-- The [Command-Line Interface](CommandLineInterface.md) does not support custom script formats yet.
-- Custom script formats apply to scripts that create indices. When you compare two data models with the [Delta model](DeltamodelandALTERscript.md), the dropdown does not list your custom script formats, and the alter script uses the standard formats.
+Custom script formats apply to scripts that create indices. When you compare two data models with the [Delta model](DeltamodelandALTERscript.md), the dropdown does not list your custom script formats, and the alter script uses the standard formats.

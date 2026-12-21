@@ -31,7 +31,11 @@ Finally, it is possible to enter the hostname or IP address of the proxy server,
 ## Zscaler proxy troubleshooting
 
 > [!IMPORTANT]
-> The following domains must be whitelisted: [https://hackolade.com](<https://hackolade.com> "target=\"_blank\""), [https://quicklicensemanager.com](<https://quicklicensemanager.com/> "target=\"_blank\""), [https://qlmdr.com](<https://qlmdr.com> "target=\"_blank\""), and [https://github.com/hackolade](<https://github.com/hackolade> "target=\"_blank\""). Plus [https://hub.docker.com/u/hackolade](https://hub.docker.com/u/hackolade) for Docker CLI and Model Hub.
+> The following domains must be whitelisted: [https://hackolade.com](<https://hackolade.com> "target=\"_blank\"") for version information, such as the check for application and plugin updates, and [https://quicklicensemanager.com](<https://quicklicensemanager.com/> "target=\"_blank\"") and its backup server [https://qlmdr.com](<https://qlmdr.com> "target=\"_blank\"") for license activation and validation.
+>
+> To install and update plugins from the Plugin Manager, also whitelist the GitHub domains where the plugins are hosted: `github.com`, `api.github.com`, `codeload.github.com` and `*.githubusercontent.com`. GitHub is not used for licensing. When plugins are preinstalled, and a [deployment policy](Deploymentpolicy.md) turns off plugin installation, Hackolade Studio does not need GitHub: if a request to GitHub is blocked, Studio continues with the installed plugins, and no message is shown. Access to GitHub remains needed if your data models are stored in Git repositories on GitHub.
+>
+> Also whitelist [https://hub.docker.com/u/hackolade](https://hub.docker.com/u/hackolade) for Docker CLI and Model Hub.
 
 > [!WARNING]
 > If you have an HTTP proxy server on your network, you may have to manually set in the application the proxy parameters. You will find more information on the [Network Proxy page](Networkproxy.md). In particular, in environments with proxies using SSL inspection (Zscaler, BlueCoat, etc.) it is critical that Hackolade Studio be whitelisted to connect properly with SSL/TLS protocols.
@@ -53,7 +57,7 @@ If your organization uses a ZScaler proxy which prevents license key validation,
 | **Action** | **Skip Decryption** (or **Bypass SSL Inspection**) |
 | **Users/Groups** | Select applicable users (or **All Users**) |
 | **Locations** | Select applicable locations (or **All Locations**) |
-| **URLs** | Add domains: [https://hackolade.com](<https://hackolade.com> "target=\"_blank\""), [https://quicklicensemanager.com](<https://quicklicensemanager.com/> "target=\"_blank\""), [https://qlmdr.com](<https://qlmdr.com> "target=\"_blank\""), and [https://github.com/hackolade](<https://github.com/hackolade> "target=\"_blank\"") |
+| **URLs** | Add domains: [https://hackolade.com](<https://hackolade.com> "target=\"_blank\""), [https://quicklicensemanager.com](<https://quicklicensemanager.com/> "target=\"_blank\"") and [https://qlmdr.com](<https://qlmdr.com> "target=\"_blank\""). To install plugins, also add the GitHub domains listed above |
 | **URL Categories** | (Optional) Select **Business and Industry** |
 | **Priority** | Set to **High** (above general decryption rules) |
 

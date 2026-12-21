@@ -302,6 +302,6 @@ When entities and attributes already exist, you can create a relationship by dra
 
 This approach is particularly useful when working in a more logical or schema-driven workflow, where identifiers and attributes are defined first and the goal is to quickly express referential constraints.
 
-When creating a relationship using drag-and-drop between attributes, the default direction (from parent to child or from child to parent) is determined by your configuration. This behavior can be adjusted in Tools > Options, where you can define how relationship direction is inferred during attribute-level creation.
+When creating a relationship using drag-and-drop between attributes, the default direction (from parent to child or from child to parent) is determined by your configuration. You can change it in **Tools > Options > General**, or reverse it for one drag by pressing Ctrl (Cmd on macOS), as described in [Create a relationship with drag-and-drop](<https://hackolade.com/help/RelationshiplinesinERdiagram.html#Create%20a%20relationship%20with%20drag-and-drop>).
 
 In addition to the creation direction, you can also configure the default relationship name. This setting allows you to control how relationship names are automatically generated, based on the linked entities and/or the attributes involved.

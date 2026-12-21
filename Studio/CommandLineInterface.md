@@ -25,18 +25,10 @@ This slide shows an example use case whereby changes to a model merged into the 
 
 To understand how to set the different CLI arguments, it is often helpful to first run the equivalent function in the GUI application, then to assemble the CLI command piece by piece.
 
-It is easier to run the CLI from the directory where the Hackolade executable is installed, from a terminal program:
-
-- Windows:
-  - cmd command line: all commands below should be preceded by `start /wait hackolade`
-  - PowerShell: all commands below should be preceded by `Start-Process -wait hackolade` and the commands and arguments should be wrapped in quotes such as `Start-Process -wait hackolade "forwEng --help"` for more details, see [Start-Process example 7: specifying arguments to the process](<https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/start-process?view=powershell-7.2#example-7--specifying-arguments-to-the-process> "target=\"_blank\"").
-- Mac: start Terminal and execute: all commands below should be preceded by `/Applications/Hackolade.app/Contents/MacOS/Hackolade`
-- Linux: terminal emulator or common shell programs: all commands below should be preceded by `./Hackolade`  or `path-to-where-hackolade-was-unzipped/Hackolade`
-
-To take full advantage of the capability, you may run the CLI from scheduled batch files.
-
 > [!NOTE]
-> A properly licensed copy of Hackolade is required to run the CLI. The CLI functionality is only available in the following editions of Hackolade Studio: Professional, Workgroup, and 14-Day Free Trial.
+> A properly licensed copy of Hackolade is required to run the CLI. The CLI functionality is only available in the following editions of Hackolade Studio: Professional, Workgroup, Ultimate, and 14-Day Free Trial.
+
+## List of commands
 
 Below is the current list of Hackolade CLI commands. Additional commands may be added at a later date.
 
@@ -130,6 +122,10 @@ Below is the current list of Hackolade CLI commands. Additional commands may be 
 <td>Reverse-engineer XSD files with .xsd extensions</td>
 </tr>
 <tr>
+<td><code>verifyModel</code></td>
+<td>Verify a data model against the rules configured in Verify Data Model, and return an exit code for CI/CD pipelines</td>
+</tr>
+<tr>
 <td><code>help</code></td>
 <td>Display commands and their arguments</td>
 </tr>
@@ -145,6 +141,25 @@ Below is the current list of Hackolade CLI commands. Additional commands may be 
 </table>
 
 Usage: *hackolade command \[--arguments\]*
+
+## OS-dependent command
+
+It is easier to run the CLI from the directory where the Hackolade executable is installed, from a terminal program:
+
+- Windows:
+  - cmd command line: all commands below should be preceded by `start /wait hackolade`
+  - PowerShell: all commands below should be preceded by `Start-Process -wait hackolade` and the commands and arguments should be wrapped in quotes such as `Start-Process -wait hackolade "forwEng --help"` for more details, see [Start-Process example 7: specifying arguments to the process](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/start-process?view=powershell-7.2#example-7--specifying-arguments-to-the-process).
+- Mac: start Terminal and execute: all commands below should be preceded by `/Applications/Hackolade.app/Contents/MacOS/Hackolade`
+- Linux: terminal emulator or common shell programs: all commands below should be preceded by `./Hackolade`  or `path-to-where-hackolade-was-unzipped/Hackolade`
+
+To take full advantage of the capability, you may run the CLI from scheduled batch files.
+
+## Paths with spaces
+
+If a path or a file name in an argument value contains spaces, surround the value with double quotes ("). You can leave out the path when the file is in the current directory.
+
+On Windows, if the installation path contains spaces, as in `C:\Program Files\Hackolade`, Windows shows an error when you run the CLI from another directory, even with quotes. Use the 8.3 short name of the path instead, `C:\PROGRA~1\Hackolade\hackolade`, as most examples on this page do. The `dir /x` command shows the short names:\
+![Windows Program Files](<lib/Windows Program Files.png>)
 
 ## compMod
 
@@ -168,17 +183,17 @@ Usage: `hackolade compMod [--arguments]`
 </thead>
 <tbody>
 <tr>
-<td>--model1=[commit:][path]&lt;<em>file</em>&gt;*</td>
+<td>--model1=[commit:][path]&lt;<em>file</em>&gt;</td>
 <td>Y</td>
 <td><p>Full path and file name for baseline Hackolade model with which comparison will be performed. With the Workgroup Edition, you may precede the full path and file name with a reference to the commit of the model file.</p><p>The commit can be any valid Git reference and must be followed by a colon:</p><ul><li>a short hash, e.g. <em>97dd2ae</em></li><li>a long hash, e.g. <em>97dd2ae065771908ee9ae0fa08ccdb58b5a6b18f</em></li><li>a branch, e.g. <em>develop</em></li><li>a tag, e.g. <em>v1.0.0</em></li><li>a pre-defined reference such as <em>HEAD</em>, <em>HEAD^1</em>, <em>HEAD~1</em>, etc.</li></ul><p>Extension .json is optional</p></td>
 </tr>
 <tr>
-<td>--model2=[commit:][path]&lt;file&gt;*</td>
+<td>--model2=[commit:][path]&lt;file&gt;</td>
 <td>Y</td>
 <td>Full path and file name for comparison Hackolade model. Extension .json is optional. With the Workgroup Edition, you may precede the full path and file name with a reference to the commit of the model file. <br>Both models need to be of the same DB target. Extension .json is optional</td>
 </tr>
 <tr>
-<td>--deltaModel=&lt;file&gt;*</td>
+<td>--deltaModel=&lt;file&gt;</td>
 <td>Y</td>
 <td>Full path and file name for differences in model comparisons. The resulting file is a Hackolade model. Extension .json is optional</td>
 </tr>
@@ -198,7 +213,7 @@ Usage: `hackolade compMod [--arguments]`
 <td>Specify whether to detect changes in order of fields [default: true]</td>
 </tr>
 <tr>
-<td>--targetModel=&lt;file&gt;*</td>
+<td>--targetModel=&lt;file&gt;</td>
 <td>N</td>
 <td><p>Full path and file name for the Hackolade model resulting from the merge of model1 and model2. If specified, a new Hackolade model is created with a merge of the 2 original models.</p><p>Extension .json is optional</p></td>
 </tr>
@@ -220,7 +235,7 @@ Usage: `hackolade compMod [--arguments]`
 </tbody>
 </table>
 
-\*: If path and/or file name contains blanks, the value must be surrounded by double quotes (“) Path can be ignored if file is in local directory.
+If a path or a file name contains spaces, read [Paths with spaces](<https://hackolade.com/help/CommandLineInterface.html#Paths%20with%20spaces>).
 
 Note: unless GUID’s are used for the comparison, a change in a field name will result in an addition plus a deletion. Same for a change in an entity name.
 
@@ -229,12 +244,6 @@ Example:
 ```bat
 C:\PROGRA~1\Hackolade\hackolade compMod --model1=yesterdaysModel --model2=todaysModel --deltaModel=todaysDeltaModel --ignoreGUIDs=true --ignoreExtraProperties=true --ignoreOrder=true
 ```
-
-> [!NOTE]
-> If the path contains spaces, Windows generates an error message when running the CLI from another directory than the one where the Hackolade executable was installed, even if using quotes, e.g.: *"C:\\Program Files\\Hackolade\\hackolade"* . The workaround, assuming:
-
-![Windows Program Files](<lib/Windows Program Files.png>)\
-is to to use the 8.3 command *C:\\PROGRA~1\\Hackolade\\hackolade*, as displayed above.
 
 Structure of resulting delta model file:\
 ![CLI compMod delta model structure](<lib/CLI compMod delta model structure.png>)\
@@ -257,7 +266,7 @@ Usage: `hackolade extRefUpdate [--arguments]`
 </thead>
 <tbody>
 <tr>
-<td>--model=&lt;<em>file</em>&gt;*</td>
+<td>--model=&lt;<em>file</em>&gt;</td>
 <td>Y</td>
 <td>Full path and file name for referrer model. Extension .json is optional</td>
 </tr>
@@ -269,7 +278,7 @@ Usage: `hackolade extRefUpdate [--arguments]`
 </tbody>
 </table>
 
-\*: If path and/or file name contains blanks, the value must be surrounded by double quotes (“) Path can be ignored if file is in local directory.
+If a path or a file name contains spaces, read [Paths with spaces](<https://hackolade.com/help/CommandLineInterface.html#Paths%20with%20spaces>).
 
 Example:
 
@@ -294,12 +303,12 @@ Usage: `hackolade forwEng [--arguments]`
 </thead>
 <tbody>
 <tr>
-<td>--model=&lt;<em>file</em>&gt;*</td>
+<td>--model=&lt;<em>file</em>&gt;</td>
 <td>Y</td>
 <td>Full path and file name for target Hackolade model. Extension .json is optional</td>
 </tr>
 <tr>
-<td>--path=&lt;<em>file</em>&gt;*</td>
+<td>--path=&lt;<em>file</em>&gt;</td>
 <td>Y</td>
 <td>Specify the directory path and file name where the forward-engineered files will be created.</td>
 </tr>
@@ -321,7 +330,7 @@ Usage: `hackolade forwEng [--arguments]`
 <tr>
 <td>--format=&lt; <em>format</em> &gt;</td>
 <td>N</td>
-<td><p>Output target-specific schema format:</p><p>MongoDB: ["shell", "mongoose","js", "$jsonschema"]</p><p>Couchbase: ["ottoman", "n1ql"]</p><p>DynamoDB: ["tableScript", "putItemScript"]</p><p>Avro: ["avroSchema","schemaRegistry", "azureSchemaRegistry","confluentSchemaRegistry","pulsarSchemaRegistry"]</p><p>BigQuery: ["sql", "json"]</p><p>CosmosDB-with-Gremlin-API: ["gremlin", "cosmosdb"]</p><p>CosmosDB-with-SQL-API: ["containerSettingsJson", "azureCliPowerShell","azureCliZsh","azureCliBash"]</p><p>JSON Schema: ["azureSchemaRegistry","confluentSchemaRegistry","pulsarSchemaRegistry"]</p><p>Glue: ["awsCLI", "HiveQL"]</p><p>OpenAPI: ["json", "yaml"]</p><p>Oracle: ["quotedIdentifier", "nonquotedIdentifier"]</p><p>Protobuf: ["azureSchemaRegistry","confluentSchemaRegistry","pulsarSchemaRegistry"]</p><p>Snowflake: ["snowSight", "classicUI"]</p><p>Swagger: ["json", "yaml"]</p></td>
+<td><p>Output target-specific schema format:</p><p>MongoDB: ["shell", "mongoose","js", "$jsonschema"]</p><p>Couchbase: ["ottoman", "n1ql"]</p><p>DynamoDB: ["tableScript", "putItemScript"]</p><p>Avro: ["avroSchema","schemaRegistry", "azureSchemaRegistry","confluentSchemaRegistry","pulsarSchemaRegistry"]</p><p>BigQuery: ["sql", "json"]</p><p>CosmosDB-with-Gremlin-API: ["gremlin", "cosmosdb"]</p><p>CosmosDB-with-SQL-API: ["containerSettingsJson", "azureCliPowerShell","azureCliZsh","azureCliBash"]</p><p>Elasticsearch v7 and above: ["kibanaScript", "curlScript"], the name of one of your custom script formats, or the path to a custom script format file. See <a href="https://hackolade.com/help/Elasticsearchcustomscriptformats.html#Generate%20a%20mappings%20script%20from%20the%20command%20line">Elasticsearch custom script formats</a>.</p><p>JSON Schema: ["azureSchemaRegistry","confluentSchemaRegistry","pulsarSchemaRegistry"]</p><p>Glue: ["awsCLI", "HiveQL"]</p><p>OpenAPI: ["json", "yaml"]</p><p>Oracle: ["quotedIdentifier", "nonquotedIdentifier"]</p><p>Protobuf: ["azureSchemaRegistry","confluentSchemaRegistry","pulsarSchemaRegistry"]</p><p>Snowflake: ["snowSight", "classicUI"]</p><p>Swagger: ["json", "yaml"]</p></td>
 </tr>
 <tr>
 <td>--connectName=&lt;connection&gt;</td>
@@ -329,7 +338,7 @@ Usage: `hackolade forwEng [--arguments]`
 <td><p>Currently only available for schema registries. Name of connection settings saved in the Hackolade instance where CLI is invoked.</p><p>Or use --connectFile instead.</p></td>
 </tr>
 <tr>
-<td>--connectFile=&lt;<em>file</em>&gt;*</td>
+<td>--connectFile=&lt;<em>file</em>&gt;</td>
 <td>N</td>
 <td>Currently only available for schema registries. Full file path of connection config file (you don't need to use it when connect name is specified). The simplest way to create a connection file is to create a connection in the GUI application, then export the connection settings to file, encrypted or not.</td>
 </tr>
@@ -456,7 +465,7 @@ Usage: `hackolade forwEng [--arguments]`
 </tbody>
 </table>
 
-\*: If path and/or file name contains blanks, the value must be surrounded by double quotes (“) Path can be ignored if file is in local directory.
+If a path or a file name contains spaces, read [Paths with spaces](<https://hackolade.com/help/CommandLineInterface.html#Paths%20with%20spaces>).
 
 Example:
 
@@ -465,12 +474,6 @@ C:\PROGRA~1\Hackolade\hackolade forwEng --model=masterdata.json --path=masterdat
 
 C:\PROGRA~1\Hackolade\hackolade forwEng --model=sales-polyglot.hck.json --outputType=xdbml --path=sales.xdbml
 ```
-
-> [!NOTE]
-> If the path contains spaces, Windows generates an error message when running the CLI from another directory than the one where the Hackolade executable was installed, even if using quotes, e.g.: `"C:\Program Files\Hackolade\hackolade"` . The workaround, assuming:
-
-![Windows Program Files](<lib/Windows Program Files.png>)\
-is to to use the 8.3 command `C:\PROGRA~1\Hackolade\hackolade`, as displayed above.
 
 ## forwEngAPI
 
@@ -489,7 +492,7 @@ Usage: `hackolade forwEngAPI [--arguments]`
 </thead>
 <tbody>
 <tr>
-<td>--sourcemodel=&lt;file&gt;*</td>
+<td>--sourcemodel=&lt;file&gt;</td>
 <td>Y</td>
 <td>Full path and file name for the Hackolade model to to serve as a basis for the API generation. Extension .json is optional</td>
 </tr>
@@ -499,7 +502,7 @@ Usage: `hackolade forwEngAPI [--arguments]`
 <td><p>Specify array of entities to include to result from model [default: all]</p><p>For multiple containers, separate them with semi-colon (;)</p></td>
 </tr>
 <tr>
-<td>--APItemplate=&lt;file&gt;*</td>
+<td>--APItemplate=&lt;file&gt;</td>
 <td>N</td>
 <td>Full path and file name for the template to be used during API generation to create the specified resources for each selected entity of the source model. The template can be a Hackolade model, or a Swagger or OpenAPI documentation file in either JSON or YAML. When no template is provided, the <br>--apiTargetVersion argument must be specified instead.</td>
 </tr>
@@ -514,12 +517,12 @@ Usage: `hackolade forwEngAPI [--arguments]`
 <td>Specify the API schema version to be used during API generation when no API template is provided. This argument cannot be used together with the --APItemplate argument. ["3.0.3" or "3.1.0"][default= "3.0.3"]</td>
 </tr>
 <tr>
-<td>--targetmodel=&lt;file&gt;*</td>
+<td>--targetmodel=&lt;file&gt;</td>
 <td>Y</td>
 <td>Full path and file name for the obfuscated Hackolade model. Extension .json is optional.</td>
 </tr>
 <tr>
-<td>--APIdocFile=&lt;file&gt;*</td>
+<td>--APIdocFile=&lt;file&gt;</td>
 <td>N</td>
 <td>If specified, the corresponding documentation file will be generated in the chose model format. Specify the full path and file name for the generated documentation file.</td>
 </tr>
@@ -546,19 +549,13 @@ Usage: `hackolade forwEngAPI [--arguments]`
 </tbody>
 </table>
 
-\*: If path and/or file name contains blanks, the value must be surrounded by double quotes (“) Path can be ignored if file is in local directory.
+If a path or a file name contains spaces, read [Paths with spaces](<https://hackolade.com/help/CommandLineInterface.html#Paths%20with%20spaces>).
 
 Example:
 
 ```bat
 C:\PROGRA~1\Hackolade\hackolade forwEngAPI --sourcemodel=masterdata --APItemplate=OAS_generation --targetmodel=masterdataAPI  --APIdocFile=masterdata_OpenAPI
 ```
-
-> [!NOTE]
-> If the path contains spaces, Windows generates an error message when running the CLI from another directory than the one where the Hackolade executable was installed, even if using quotes, e.g.: `"C:\Program Files\Hackolade\hackolade"` . The workaround, assuming:
-
-![Windows Program Files](<lib/Windows Program Files.png>)\
-is to to use the 8.3 command `C:\PROGRA~1\Hackolade\hackolade`, as displayed above.
 
 ## forwEngDataDictionary
 
@@ -577,7 +574,7 @@ Usage: `hackolade forwEngDataDictionary [--arguments]`
 </thead>
 <tbody>
 <tr>
-<td>--model=&lt;file&gt;*</td>
+<td>--model=&lt;file&gt;</td>
 <td>Y</td>
 <td>Full path and file name for the Hackolade model to be published to the Data Dictionary instance. Extension .json is optional.</td>
 </tr>
@@ -587,7 +584,7 @@ Usage: `hackolade forwEngDataDictionary [--arguments]`
 <td><p>Name of connection settings saved in the Hackolade instance where CLI is invoked.</p><p>Or use --connectFile instead.</p></td>
 </tr>
 <tr>
-<td>--connectFile=&lt;<em>file</em>&gt;*</td>
+<td>--connectFile=&lt;<em>file</em>&gt;</td>
 <td>N</td>
 <td>Full file path of connection config file (you don't need to use it when connect name is specified). The simplest way to create a connection file is to create a connection in the GUI application, then export the connection settings to file, encrypted or not.</td>
 </tr>
@@ -614,19 +611,13 @@ Usage: `hackolade forwEngDataDictionary [--arguments]`
 </tbody>
 </table>
 
-\*: If path and/or file name contains blanks, the value must be surrounded by double quotes (“) Path can be ignored if file is in local directory.
+If a path or a file name contains spaces, read [Paths with spaces](<https://hackolade.com/help/CommandLineInterface.html#Paths%20with%20spaces>).
 
 Example:
 
 ```bat
 C:\PROGRA~1\Hackolade\hackolade forwEngDataDictionary --model=yelp --connectName=Collibra_instance --targetResource=Yelp
 ```
-
-> [!NOTE]
-> If the path contains spaces, Windows generates an error message when running the CLI from another directory than the one where the Hackolade executable was installed, even if using quotes, e.g.: `"C:\Program Files\Hackolade\hackolade"` . The workaround, assuming:
-
-![Windows Program Files](<lib/Windows Program Files.png>)\
-is to to use the 8.3 command `C:\PROGRA~1\Hackolade\hackolade`, as displayed above.
 
 ## forwEngXLSX
 
@@ -648,12 +639,12 @@ Usage: `hackolade forwEngXLSX [--arguments]`
 </thead>
 <tbody>
 <tr>
-<td>--model=&lt;<em>file</em>&gt;*</td>
+<td>--model=&lt;<em>file</em>&gt;</td>
 <td>Y</td>
 <td>Full path and file name for target Hackolade model. Extension .json is optional</td>
 </tr>
 <tr>
-<td>--path=&lt;<em>file</em>&gt;*</td>
+<td>--path=&lt;<em>file</em>&gt;</td>
 <td>Y</td>
 <td>Specify the directory path and file name where the forward-engineered files will be created</td>
 </tr>
@@ -695,7 +686,7 @@ Usage: `hackolade forwEngXLSX [--arguments]`
 </tbody>
 </table>
 
-\*: If path and/or file name contains blanks, the value must be surrounded by double quotes (“) Path can be ignored if file is in local directory.
+If a path or a file name contains spaces, read [Paths with spaces](<https://hackolade.com/help/CommandLineInterface.html#Paths%20with%20spaces>).
 
 ## genDoc
 
@@ -719,17 +710,17 @@ Usage: `hackolade genDoc [--arguments]`
 <td>Specify format, currently either HTML, MARKDOWN, or PDF</td>
 </tr>
 <tr>
-<td>--model=&lt;<em>file</em>&gt;*</td>
+<td>--model=&lt;<em>file</em>&gt;</td>
 <td>Y</td>
 <td>Full path and file name for source Hackolade model for which documentation is being generated. Extension .json is optional</td>
 </tr>
 <tr>
-<td>--doc=&lt;<em>file</em>&gt;*</td>
+<td>--doc=&lt;<em>file</em>&gt;</td>
 <td>Y</td>
 <td>Full path and file name for documentation. Extension .html , .md, or .pdf is optional</td>
 </tr>
 <tr>
-<td>--logo=&lt;<em>file</em>&gt;*</td>
+<td>--logo=&lt;<em>file</em>&gt;</td>
 <td>N</td>
 <td>Full path and file name for custom logo file. If omitted, Hackolade logo is used</td>
 </tr>
@@ -806,7 +797,7 @@ Usage: `hackolade genDoc [--arguments]`
 </tbody>
 </table>
 
-\*: If path and/or file name contains blanks, the value must be surrounded by double quotes (“) Path can be ignored if file is in local directory.
+If a path or a file name contains spaces, read [Paths with spaces](<https://hackolade.com/help/CommandLineInterface.html#Paths%20with%20spaces>).
 
 Simple example: using all default options:
 
@@ -822,12 +813,6 @@ start /wait C:\PROGRA~1\Hackolade\hackolade genDoc --format=HTML --model=C:\User
 --doc=C\Users\Public\Documents\Hackolade\Documentation\travel-sample.html --logo="C\Users\Public\Documents\Hackolade\Documentation\couchbase logo.png"
 --attribTree=complex --JSONSchema=false --JSONData=false --properties=notNull --entities="travel-sample: airport, airline, route"
 ```
-
-> [!NOTE]
-> If the path contains spaces, Windows generates an error message when running the CLI from another directory than the one where the Hackolade executable was installed, even if using quotes, e.g.: `"C:\Program Files\Hackolade\hackolade"` . The workaround, assuming:
-
-![Windows Program Files](<lib/Windows Program Files.png>)\
-is to to use the 8.3 command `C:\PROGRA~1\Hackolade\hackolade`, as displayed above.
 
 ## open
 
@@ -863,7 +848,7 @@ Usage: `hackolade open [--arguments]`
 </tbody>
 </table>
 
-\*: If path and/or file name contains blanks, the value must be surrounded by double quotes (“) Path can be ignored if file is in local directory.
+If a path or a file name contains spaces, read [Paths with spaces](<https://hackolade.com/help/CommandLineInterface.html#Paths%20with%20spaces>).
 
 Example:
 
@@ -871,15 +856,9 @@ Example:
 C:\PROGRA~1\Hackolade\hackolade open --model="/data models/yelp-mongodb.hck.json"
 ```
 
-> [!NOTE]
-> If the path contains spaces, Windows generates an error message when running the CLI from another directory than the one where the Hackolade executable was installed, even if using quotes, e.g.: `"C:\Program Files\Hackolade\hackolade"` . The workaround, assuming:
-
-![Windows Program Files](<lib/Windows Program Files.png>)\
-is to to use the 8.3 command `C:\PROGRA~1\Hackolade\hackolade`, as displayed above.
-
 ## obfusc
 
-The <u>obfusc</u> command lets you garble sensitive properties: business name, technical name, description, comments, enumeration. Use if you need to send a model for troubleshooting but don't want to disclose sensitive aspects of the model.
+The `obfusc` command lets you mask sensitive properties: business name, technical name, description, comments, enumeration. Use if you need to send a model for troubleshooting but don't want to disclose sensitive aspects of the model.
 
 Usage: `hackolade obfusc [--arguments]`
 
@@ -894,12 +873,12 @@ Usage: `hackolade obfusc [--arguments]`
 </thead>
 <tbody>
 <tr>
-<td>--sourcemodel=&lt;file&gt;*</td>
+<td>--sourcemodel=&lt;file&gt;</td>
 <td>Y</td>
 <td>Full path and file name for the Hackolade model to be obfuscated. Extension .json is optional</td>
 </tr>
 <tr>
-<td>--targetmodel=&lt;file&gt;*</td>
+<td>--targetmodel=&lt;file&gt;</td>
 <td>Y</td>
 <td>Full path and file name for the obfuscated Hackolade model. Extension .json is optional.</td>
 </tr>
@@ -911,19 +890,13 @@ Usage: `hackolade obfusc [--arguments]`
 </tbody>
 </table>
 
-\*: If path and/or file name contains blanks, the value must be surrounded by double quotes (“) Path can be ignored if file is in local directory.
+If a path or a file name contains spaces, read [Paths with spaces](<https://hackolade.com/help/CommandLineInterface.html#Paths%20with%20spaces>).
 
 Example:
 
 ```bat
 C:\PROGRA~1\Hackolade\hackolade obfusc --sourcemodel=masterdata --targetmodel=garbeledmasterdata
 ```
-
-> [!NOTE]
-> If the path contains spaces, Windows generates an error message when running the CLI from another directory than the one where the Hackolade executable was installed, even if using quotes, e.g.: `"C:\Program Files\Hackolade\hackolade"` . The workaround, assuming:
-
-![Windows Program Files](<lib/Windows Program Files.png>)\
-is to to use the 8.3 command `C:\PROGRA~1\Hackolade\hackolade`, as displayed above.
 
 ## polyglotConvert
 
@@ -979,19 +952,13 @@ Usage: `hackolade polyglotConvert [--arguments]`
 </tbody>
 </table>
 
-\*: If path and/or file name contains blanks, the value must be surrounded by double quotes (“) Path can be ignored if file is in local directory.
+If a path or a file name contains spaces, read [Paths with spaces](<https://hackolade.com/help/CommandLineInterface.html#Paths%20with%20spaces>).
 
 Example:
 
 ```bat
 C:\PROGRA~1\Hackolade\hackolade polyglotConvert --model=yelp-mongodb.hck.json --polyglotmodel=yelp-polyglot.hck.json --polyglotDependence=dependentRelative --mergeWithExistingPolyglot=true --convertViews=true
 ```
-
-> [!NOTE]
-> If the path contains spaces, Windows generates an error message when running the CLI from another directory than the one where the Hackolade executable was installed, even if using quotes, e.g.: `"C:\Program Files\Hackolade\hackolade"` . The workaround, assuming:
-
-![Windows Program Files](<lib/Windows Program Files.png>)\
-is to to use the 8.3 command `C:\PROGRA~1\Hackolade\hackolade`, as displayed above.
 
 ## polyglotDerive
 
@@ -1025,7 +992,7 @@ Usage: `hackolade polyglotDerive [--arguments]`
 <td><p>Full path and file name for polyglot model. Extension .json is optional.</p><p>Accepts paths divided by semicolon when deriving from multiple Polyglot models..</p></td>
 </tr>
 <tr>
-<td>--targetmodel=&lt;file&gt;*</td>
+<td>--targetmodel=&lt;file&gt;</td>
 <td>Y</td>
 <td>Specify the directory path and file name where the derived target model will be created</td>
 </tr>
@@ -1050,7 +1017,7 @@ Usage: `hackolade polyglotDerive [--arguments]`
 <td>Generate foreign keys for conceptual relationships, i.e. relationships with cardinalities but no foreign key attributes. See <a href="Generateforeignkeysforconceptual.md">Generate foreign keys for conceptual relationships when deriving from Polyglot</a>. [default: false]</td>
 </tr>
 <tr>
-<td>--APItemplate=&lt;file&gt;*</td>
+<td>--APItemplate=&lt;file&gt;</td>
 <td>N</td>
 <td>When deriving to Swagger/OpenAPI target to generate model-driven API, specify full path and file name for the template to be used during deriving from Polyglot. The template can be a Hackolade model, or a Swagger or OpenAPI documentation file in either JSON or YAML.</td>
 </tr>
@@ -1077,19 +1044,13 @@ Usage: `hackolade polyglotDerive [--arguments]`
 </tbody>
 </table>
 
-\*: If path and/or file name contains blanks, the value must be surrounded by double quotes (“) Path can be ignored if file is in local directory.
+If a path or a file name contains spaces, read [Paths with spaces](<https://hackolade.com/help/CommandLineInterface.html#Paths%20with%20spaces>).
 
 Example:
 
 ```bat
 C:\PROGRA~1\Hackolade\hackolade polyglotDerive --target=mongodb --polyglotmodels=yelp-polyglot.hck.json --targetmodel=yelp-mongodb.hck.json
 ```
-
-> [!NOTE]
-> If the path contains spaces, Windows generates an error message when running the CLI from another directory than the one where the Hackolade executable was installed, even if using quotes, e.g.: `"C:\Program Files\Hackolade\hackolade"` . The workaround, assuming:
-
-![Windows Program Files](<lib/Windows Program Files.png>)\
-is to to use the 8.3 command `C:\PROGRA~1\Hackolade\hackolade`, as displayed above.
 
 ## polyglotUpdate
 
@@ -1108,7 +1069,7 @@ Usage: `hackolade polyglotUpdate [--arguments]`
 </thead>
 <tbody>
 <tr>
-<td>--model=&lt;file&gt;*</td>
+<td>--model=&lt;file&gt;</td>
 <td>Y</td>
 <td>Full path and file name for target model. Extension .json is optional</td>
 </tr>
@@ -1125,19 +1086,13 @@ Usage: `hackolade polyglotUpdate [--arguments]`
 </tbody>
 </table>
 
-\*: If path and/or file name contains blanks, the value must be surrounded by double quotes (“) Path can be ignored if file is in local directory.
+If a path or a file name contains spaces, read [Paths with spaces](<https://hackolade.com/help/CommandLineInterface.html#Paths%20with%20spaces>).
 
 Example:
 
 ```bat
 C:\PROGRA~1\Hackolade\hackolade polyglotUpdate --model=yelp-mongodb.hck.json
 ```
-
-> [!NOTE]
-> If the path contains spaces, Windows generates an error message when running the CLI from another directory than the one where the Hackolade executable was installed, even if using quotes, e.g.: `"C:\Program Files\Hackolade\hackolade"` . The workaround, assuming:
-
-![Windows Program Files](<lib/Windows Program Files.png>)\
-is to to use the 8.3 command `C:\PROGRA~1\Hackolade\hackolade`, as displayed above.
 
 ## revEng
 
@@ -1166,7 +1121,7 @@ Usage: `hackolade revEng [--arguments]`
 <td><p>Name of connection settings saved in the Hackolade instance where CLI is invoked.</p><p>Or use --connectFile instead.</p></td>
 </tr>
 <tr>
-<td>--connectFile=&lt;<em>file</em>&gt;*</td>
+<td>--connectFile=&lt;<em>file</em>&gt;</td>
 <td>N</td>
 <td>Full file path of connection config file (you don't need to use it when connect name is specified). The simplest way to create a connection file is to create a connection in the GUI application, then export the connection settings to file, encrypted or not.</td>
 </tr>
@@ -1176,7 +1131,7 @@ Usage: `hackolade revEng [--arguments]`
 <td>List of full file path of target scripts (MongoDB validator, Cassandra CQL, Hive HQL, Avro schema, Neo4j Cypher, Swagger documentation, etc...) from which reverse-engineering process has to be performed. Accepts paths divided by semicolon (schema1.avcs;schema2.avcs) when reverse-engineering from Avro/Parquet with combining schemas into one.</td>
 </tr>
 <tr>
-<td>--model=&lt;<em>file</em>&gt;*</td>
+<td>--model=&lt;<em>file</em>&gt;</td>
 <td>Y</td>
 <td>Full path and file name for target Hackolade model into which reverse-engineering process has to be converted. Extension .json is optional</td>
 </tr>
@@ -1298,7 +1253,7 @@ Usage: `hackolade revEng [--arguments]`
 </tbody>
 </table>
 
-\*: If path and/or file name contains blanks, the value must be surrounded by double quotes (“) Path can be ignored if file is in local directory.
+If a path or a file name contains spaces, read [Paths with spaces](<https://hackolade.com/help/CommandLineInterface.html#Paths%20with%20spaces>).
 
 MongoDB example:
 
@@ -1328,12 +1283,6 @@ Cosmos DB example:
 start /wait hackolade reveng --target=COSMOSDB-DOC --connectName=azure --model=travel.json --selectedObjects="travel" --documentKinds="travel:type"
 ```
 
-> [!NOTE]
-> If the path contains spaces, Windows generates an error message when running the CLI from another directory than the one where the Hackolade executable was installed, even if using quotes, e.g.: `"C:\Program Files\Hackolade\hackolade"` . The workaround, assuming:
-
-![Windows Program Files](<lib/Windows Program Files.png>)\
-is to to use the 8.3 command `C:\PROGRA~1\Hackolade\hackolade`, as displayed above.
-
 ## revEngDataDictionary
 
 The `revEngDataDictionary` command lets you synchronize a previously published Hackolade data models from a Data Dictionary instance (currently Collibra only.)
@@ -1361,12 +1310,12 @@ Usage: `hackolade revEngDataDictionary [--arguments]`
 <td><p>Name of connection settings saved in the Hackolade instance where CLI is invoked.</p><p>Or use --connectFile instead.</p></td>
 </tr>
 <tr>
-<td>--connectFile=&lt;<em>file</em>&gt;*</td>
+<td>--connectFile=&lt;<em>file</em>&gt;</td>
 <td>N</td>
 <td>Full file path of connection config file (you don't need to use it when connect name is specified). The simplest way to create a connection file is to create a connection in the GUI application, then export the connection settings to file, encrypted or not.</td>
 </tr>
 <tr>
-<td>--model=&lt;<em>file</em>&gt;*</td>
+<td>--model=&lt;<em>file</em>&gt;</td>
 <td>Y</td>
 <td>Full path and file name for target Hackolade model into which reverse-engineering process has to be converted. Extension .json is optional</td>
 </tr>
@@ -1413,19 +1362,13 @@ Usage: `hackolade revEngDataDictionary [--arguments]`
 </tbody>
 </table>
 
-\*: If path and/or file name contains blanks, the value must be surrounded by double quotes (“) Path can be ignored if file is in local directory.
+If a path or a file name contains spaces, read [Paths with spaces](<https://hackolade.com/help/CommandLineInterface.html#Paths%20with%20spaces>).
 
 Example:
 
 ```bat
 C:\PROGRA~1\Hackolade\hackolade revEngDataDictionary --target=MONGODB --connectName=Collibra_instance --dataDictionaryResource=Yelp --model=yelp
 ```
-
-> [!NOTE]
-> If the path contains spaces, Windows generates an error message when running the CLI from another directory than the one where the Hackolade executable was installed, even if using quotes, e.g.: `"C:\Program Files\Hackolade\hackolade"` . The workaround, assuming:
-
-![Windows Program Files](<lib/Windows Program Files.png>)\
-is to to use the 8.3 command `C:\PROGRA~1\Hackolade\hackolade`, as displayed above.
 
 ## revEngDDL
 
@@ -1449,12 +1392,12 @@ Usage: `hackolade revEngDDL [--arguments]`
 <td>Native target for model: MONGODB, DYNAMODB, COUCHBASE, or plugin target: ArangoDB, Avro, CASSANDRA, COSMOSDB-SQL, COSMOSDB-MONGO, ELASTICSEARCH, EventBridge, Glue, HBase, HIVE, JOI, MSSQLServer; NEO4J, OPENAPI, PARQUET, ScyllaDB, Snowflake, SWAGGER, Synapse, TinkerPop</td>
 </tr>
 <tr>
-<td>--file=&lt;<em>file</em>&gt;*</td>
+<td>--file=&lt;<em>file</em>&gt;</td>
 <td>Y</td>
 <td>Specify the directory path and file name where the schema file to be reverse-engineered is located (file type must be compatible with selected target.)</td>
 </tr>
 <tr>
-<td>--model=&lt;<em>file</em>&gt;*</td>
+<td>--model=&lt;<em>file</em>&gt;</td>
 <td>Y</td>
 <td>Full path and file name for target Hackolade model into which reverse-engineering process has to be converted. Extension .json is optional</td>
 </tr>
@@ -1501,7 +1444,7 @@ Usage: `hackolade revEngDDL [--arguments]`
 </tbody>
 </table>
 
-\*: If path and/or file name contains blanks, the value must be surrounded by double quotes (“) Path can be ignored if file is in local directory.
+If a path or a file name contains spaces, read [Paths with spaces](<https://hackolade.com/help/CommandLineInterface.html#Paths%20with%20spaces>).
 
 ## revEngDiagram
 
@@ -1525,12 +1468,12 @@ Usage: `hackolade revEngDiagram [--arguments]`
 <td>Specify the modeling tool providing the source file. Currently only powerdesigner, mermaid, dbml, xdbml, or mega are a possible value</td>
 </tr>
 <tr>
-<td>--file=&lt;<em>file</em>&gt;*</td>
+<td>--file=&lt;<em>file</em>&gt;</td>
 <td>Y</td>
 <td>Specify the directory path and file name where the file to be reverse-engineered is located (file must be a valid file for the source.) Absolute and relative paths are allowed. Supported extensions: .cdm, .ldm, .pdm (conceptual, logical, and physical models from PowerDesigner), .mmd (Mermaid ER diagrams), .dbml (DBML syntax files), .xdbml (xDBML files), .xmg (MEGA exchange files). For MEGA files, separate several paths with a semicolon, or use the * wildcard to select the matching files of a folder.</td>
 </tr>
 <tr>
-<td>--model=&lt;<em>file</em>&gt;*</td>
+<td>--model=&lt;<em>file</em>&gt;</td>
 <td>Y</td>
 <td>Full path and file name for target Hackolade model into which reverse-engineering process has to be converted. Extension .json is optional. If not specified, the target Hackolade model is located in the same directory than the data model file to be reverse-engineered and receives the same name, with the Hackolade extension .hck.json. With several MEGA files, the model gets the name of the first file.</td>
 </tr>
@@ -1557,7 +1500,7 @@ Usage: `hackolade revEngDiagram [--arguments]`
 </tbody>
 </table>
 
-\*: If path and/or file name contains blanks, the value must be surrounded by double quotes (“) Path can be ignored if file is in local directory.
+If a path or a file name contains spaces, read [Paths with spaces](<https://hackolade.com/help/CommandLineInterface.html#Paths%20with%20spaces>).
 
 When the DBMS of a PowerDesigner physical model matches several targets, the command asks you in the terminal which target to use for the data type mapping, as described in [Choose the target for data type mapping](<https://hackolade.com/help/PowerDesigner.html#Choose%20the%20target%20for%20data%20type%20mapping>). It lists the detected targets and the target set with `--target`, each with a number: type the number of a target, or press Enter to cancel the reverse-engineering. No argument answers this question in advance, so the command waits for your answer before it goes on.
 
@@ -1602,7 +1545,7 @@ Usage: `hackolade revEngJSON [--arguments]`
 <td>Specify the directory path and file names to be reverse-engineered</td>
 </tr>
 <tr>
-<td>--model=&lt;<em>file</em>&gt;*</td>
+<td>--model=&lt;<em>file</em>&gt;</td>
 <td>Y</td>
 <td>Full path and file name for target Hackolade model into which reverse-engineering process has to be converted. Extension .json is optional</td>
 </tr>
@@ -1649,7 +1592,7 @@ Usage: `hackolade revEngJSON [--arguments]`
 </tbody>
 </table>
 
-\*: If path and/or file name contains blanks, the value must be surrounded by double quotes (“) Path can be ignored if file is in local directory.
+If a path or a file name contains spaces, read [Paths with spaces](<https://hackolade.com/help/CommandLineInterface.html#Paths%20with%20spaces>).
 
 ## revEngYAML
 
@@ -1678,7 +1621,7 @@ Usage: `hackolade revEngJSON [--arguments]`
 <td>Specify the directory path and file names to be reverse-engineered</td>
 </tr>
 <tr>
-<td>--model=&lt;<em>file</em>&gt;*</td>
+<td>--model=&lt;<em>file</em>&gt;</td>
 <td>Y</td>
 <td>Full path and file name for target Hackolade model into which reverse-engineering process has to be converted. Extension .json is optional</td>
 </tr>
@@ -1725,7 +1668,7 @@ Usage: `hackolade revEngJSON [--arguments]`
 </tbody>
 </table>
 
-\*: If path and/or file name contains blanks, the value must be surrounded by double quotes (“) Path can be ignored if file is in local directory.
+If a path or a file name contains spaces, read [Paths with spaces](<https://hackolade.com/help/CommandLineInterface.html#Paths%20with%20spaces>).
 
 ## revEngXLSX
 
@@ -1747,12 +1690,12 @@ Usage: `hackolade revEngXLSX [--arguments]`
 </thead>
 <tbody>
 <tr>
-<td>--file=&lt;<em>file</em>&gt;*</td>
+<td>--file=&lt;<em>file</em>&gt;</td>
 <td>Y</td>
 <td>Specify the directory path and file name where the Excel template file to be reverse-engineered is located</td>
 </tr>
 <tr>
-<td>--model=&lt;<em>file</em>&gt;*</td>
+<td>--model=&lt;<em>file</em>&gt;</td>
 <td>Y</td>
 <td><p>Full path and file name for target Hackolade model into which reverse-engineering process has to be converted. Extension .json is optional</p><p>If data model is an existing one, target must be compatible with the target of Excel file</p></td>
 </tr>
@@ -1764,7 +1707,7 @@ Usage: `hackolade revEngXLSX [--arguments]`
 </tbody>
 </table>
 
-\*: If path and/or file name contains blanks, the value must be surrounded by double quotes (“) Path can be ignored if file is in local directory.
+If a path or a file name contains spaces, read [Paths with spaces](<https://hackolade.com/help/CommandLineInterface.html#Paths%20with%20spaces>).
 
 ## revEngXSD
 
@@ -1788,12 +1731,12 @@ Usage: `hackolade revEngXSD [--arguments]`
 <td>Native target for model: MONGODB, DYNAMODB, COUCHBASE, or plugin target: ArangoDB, Avro, CASSANDRA, COSMOSDB-SQL, COSMOSDB-MONGO, ELASTICSEARCH, EventBridge, Glue, HBase, HIVE, JOI, MSSQLServer; NEO4J, OPENAPI, PARQUET, ScyllaDB, Snowflake, SWAGGER, Synapse, TinkerPop</td>
 </tr>
 <tr>
-<td>--file=&lt;<em>file</em>&gt;*</td>
+<td>--file=&lt;<em>file</em>&gt;</td>
 <td>Y</td>
 <td>Specify the directory path and file name where the schema file to be reverse-engineered is located (file type must be compatible with selected target.)</td>
 </tr>
 <tr>
-<td>--model=&lt;<em>file</em>&gt;*</td>
+<td>--model=&lt;<em>file</em>&gt;</td>
 <td>Y</td>
 <td>Full path and file name for target Hackolade model into which reverse-engineering process has to be converted. Extension .json is optional</td>
 </tr>
@@ -1830,16 +1773,26 @@ Usage: `hackolade revEngXSD [--arguments]`
 </tbody>
 </table>
 
-\*: If path and/or file name contains blanks, the value must be surrounded by double quotes (“) Path can be ignored if file is in local directory.
+If a path or a file name contains spaces, read [Paths with spaces](<https://hackolade.com/help/CommandLineInterface.html#Paths%20with%20spaces>).
 
-## obfusc
+## verifyModel
 
-The `obfusc` command lets you garble sensitive properties: business name, technical name, description, comments, enumeration. Use if you need to send a model for troubleshooting but don't want to disclose sensitive aspects of the model.
+The `verifyModel` command runs [Verify Data Model](VerifyDataModel.md) on a data model, with the same rules and the same results as Tools > Verify Data Model. Use it in a CI/CD pipeline, for example as a [required check on pull requests](<https://hackolade.com/help/IntegratetheCLIwithDevOpsCICDpip.html#Verify%20the%20data%20model%20on%20pull%20requests>): its [exit code](<https://hackolade.com/help/CommandLineInterface.html#Exit%20codes>) tells the pipeline whether the data model complies with your rules.
 
-Usage: `hackolade obfusc [--arguments]`
+The command has no argument to select rules. It applies the Verify Data Model configuration that Hackolade Studio saved the last time you ran Tools > Verify Data Model for the target of the data model: the selected rules, the severity of each rule, and the paths of the glossary, propRules and regExpRules files. Hackolade Studio stores this configuration per user, in the folder `.hackolade/OPTIONS/<target>` of the user's home directory.
+
+> [!WARNING]
+> Check the configuration when you install the CLI in a pipeline. A missing configuration or a missing file does not make the command fail:
+>
+> - When the account or Docker container that runs the CLI has no `.hackolade/OPTIONS/<target>` folder, the command applies the default rules with their default severity. Copy or mount the folder of the user who set up the rules if you want the same rules.
+> - When a glossary, propRules or regExpRules file is missing or empty at its configured path, the command runs without it.
+>
+> In both cases, the information lines of the console tell you what the command used: see [Command-Line output](<https://hackolade.com/help/CommandLineInterface.html#Command-Line%20output>).
+
+Usage: `hackolade verifyModel [--arguments]`
 
 <table style="width:100%">
-<colgroup><col style="width:23%"><col style="width:10%"><col style="width:67%"></colgroup>
+<colgroup><col style="width:24%"><col style="width:7%"><col style="width:69%"></colgroup>
 <thead>
 <tr>
 <th>Argument</th>
@@ -1849,14 +1802,19 @@ Usage: `hackolade obfusc [--arguments]`
 </thead>
 <tbody>
 <tr>
-<td>--sourcemodel=&lt;file&gt;*</td>
+<td>--model=&lt;file&gt;</td>
 <td>Y</td>
-<td>Full path and file name for the Hackolade model to be obfuscated. Extension .json is optional</td>
+<td>Full path and file name of the Hackolade Studio data model to verify. Extension .json is optional</td>
 </tr>
 <tr>
-<td>--targetmodel=&lt;file&gt;*</td>
-<td>Y</td>
-<td>Full path and file name for the obfuscated Hackolade model. Extension .json is optional.</td>
+<td>--report=&lt;file&gt;</td>
+<td>N</td>
+<td>Full path and file name of the CSV report, in the same format as the report of Tools &gt; Verify Data Model. The report is written only when at least one rule fails. When no rule fails, an existing file at that path stays as it is: check its date, or remove it before the run. Without this argument, no report is written</td>
+</tr>
+<tr>
+<td>--failOn=&lt; <strong>error</strong> | warning | none &gt;</td>
+<td>N</td>
+<td><p>Lowest severity of a failed rule that makes the command fail with exit code 1 (see <a href="https://hackolade.com/help/CommandLineInterface.html#Choose%20the%20severity%20that%20fails%20the%20command">Choose the severity that fails the command</a>):</p><p>error = at least one rule fails with severity error</p><p>warning = at least one rule fails, whatever its severity</p><p>none = failed rules never change the exit code</p><p>[default: error]</p></td>
 </tr>
 <tr>
 <td>--logLevel=&lt; 1 | 2 | 3 | <strong>4</strong> &gt;</td>
@@ -1866,23 +1824,62 @@ Usage: `hackolade obfusc [--arguments]`
 </tbody>
 </table>
 
-\*: If path and/or file name contains blanks, the value must be surrounded by double quotes (“) Path can be ignored if file is in local directory.
+If a path or a file name contains spaces, read [Paths with spaces](<https://hackolade.com/help/CommandLineInterface.html#Paths%20with%20spaces>).
+
+### Command-Line output
+
+At the end of the verification, the command lists the configuration and files used in the process, then the number of failures per severity. For example, for an Orders data model of the Polyglot target:
+
+```text
+[info] Configuration: saved configuration for target Polyglot
+[info] Glossary: not configured
+[info] Prop rules: C:\rules\propRules.csv
+[info] Regex rules: C:\rules\regExpRules.csv not found or empty, skipped
+[error] Verification found 2 error(s) and 5 warning(s)
+```
+
+Read these lines in the log of your pipeline to check that the run applied the rules that you you set up:
+
+- **Configuration**: `saved configuration for target <target>` when the account that runs the CLI has a saved Verify Data Model configuration for the target of the data model, or `no saved configuration for target <target>, default rules applied` when it has none.
+- **Glossary**, **Prop rules** and **Regex rules**: the path of the glossary, propRules or regExpRules file that the command used; `not configured` when the configuration has no path for that file; `<path> not found or empty, skipped` when the file is missing or empty at its configured path.
+
+These lines don't change the exit code. Like the other information messages, they do not appear with `--logLevel` 1 or 2. The summary line starts with `[error]` when the command returns exit code 1, and with `[info]` otherwise.
+
+Hackolade Studio counts one failure per line of the CSV report, so two rules broken by the same attribute count as two failures. The console does not list the failures; use `--report` to get them in a file.
+
+### Exit codes
+
+When a command ends, it returns a number to the program that started it: a CI/CD platform such as GitHub Actions, a script, or a scheduled job. This number is the exit code. The messages in the console are for the people who read the logs, whereas the exit code is for the program that started the command.  It uses that code to decide what happens next, for example to mark the check of a pull request as passed or failed. By convention, 0 means success and any other value means failure.
+
+The `verifyModel` command returns:
+
+- **0**: the verification ran, and no failed rule reaches the severity set with the value of `--failOn`.
+- **1**: the verification ran, and at least one failed rule reaches the severity set with the value of `--failOn`.
+- **2**: the verification could not run, whatever the value of `--failOn`. For example, the model file is not found, the target of the data model is not installed, `--model` is missing, `--failOn` has another value, a glossary or rules file cannot be read, the report path is a folder, or your license does not include Verify Data Model.
+
+### Choose the severity that fails the command
+
+Each rule has a severity, error or warning, that you set in Tools > Verify Data Model. The argument `--failOn` is a threshold: it sets from which severity the command returns exit code 1, the signal that tells the pipeline or the script that the data model does not comply.
+
+`The argument --failOn` has no other effect. Whatever its value, the command verifies the rules, the CSV report lists all the failures, and the summary line in the console counts all the errors and all the warnings. Only the exit code differs. For example, for two versions of an Orders data model:
+
+| `--failOn` value | 2 errors and 5 warnings | No error, 5 warnings |
+| --- | --- | --- |
+| `error` (default) | 1: fails | 0: passes |
+| `warning` | 1: fails | 1: fails |
+| `none` | 0: passes | 0: passes |
+
+We suggest you start with the `--failOn` value `error`, so that only serious failures block a pull request. Use the `--failOn` value `warning` when your team wants data models without any failure. Use `none` to collect the report without blocking anyone, for example while your team gets used to the rules.
 
 Example:
 
 ```bat
-C:\PROGRA~1\Hackolade\hackolade obfusc --sourcemodel=masterdata --targetmodel=garbeledmasterdata
+C:\PROGRA~1\Hackolade\hackolade verifyModel --model="C:\data models\orders.json" --report="C:\reports\orders verification.csv" --failOn=warning
 ```
-
-> [!NOTE]
-> If the path contains spaces, Windows generates an error message when running the CLI from another directory than the one where the Hackolade executable was installed, even if using quotes, e.g.: `"C:\Program Files\Hackolade\hackolade"` . The workaround, assuming:
-
-![Windows Program Files](<lib/Windows Program Files.png>)\
-is to to use the 8.3 command `C:\PROGRA~1\Hackolade\hackolade`, as displayed above.
 
 ## help
 
-The `--`*`help`* argument displays the version number of Hackolade being invoked.
+The `--`*`help`* argument displays the list of commands available in the CLI.
 
 Usage: `start /wait hackolade --help`
 

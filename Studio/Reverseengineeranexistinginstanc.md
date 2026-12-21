@@ -61,12 +61,12 @@ For more information on the various authentication and encryption protocols, ple
 
 Sampling is currently limited for performance reasons to at most 10.000 documents, adjustable via a user parameter in Tools > Options > Reverse-Engineering, or up to 100k documents with the [Command-Line Interface](CommandLineInterface.md).
 
-Since MongoDB 3.2, collections are sampled with the [$sample](<https://docs.mongodb.com/manual/reference/operator/aggregation/sample/#pipe._S_sample> "target=\"_blank\"") operator via the [/core/aggregation-pipeline](<http://docs.mongodb.org/manual/core/aggregation-pipeline?_ga=1.108259590.544578421.1459505203> "target=\"_blank\""). This provides efficient random sampling without replacement over the entire collection, or over the subset of documents specified by a query.
+Collections are sampled with the [$sample](<https://docs.mongodb.com/manual/reference/operator/aggregation/sample/#pipe._S_sample> "target=\"_blank\"") operator via the [/core/aggregation-pipeline](<http://docs.mongodb.org/manual/core/aggregation-pipeline?_ga=1.108259590.544578421.1459505203> "target=\"_blank\""). This provides efficient random sampling without replacement over the entire collection, or over the subset of documents specified by a query.
 
-In MongoDB 3.0 and 2.6, collections are sampled via a backwards-compatible algorithm. It takes place in three stages:
+Collections are sampled via a backwards-compatible algorithm. It takes place in three stages:
 
 - Hackolade opens a cursor on the desired collection, sorted in descending order of the \_id field.
-- sampleSize documents are randomly selected from the stream, using [reservoir sampling](<http://en.wikipedia.org/wiki/Reservoir_sampling> "target=\"_blank\"").
+- sampleSize documents are randomly selected from the stream, using [reservoir sampling](http://en.wikipedia.org/wiki/Reservoir_sampling).
 - Hackolade performs a query to select the chosen documents directly via \_id.
 
 Note that this sampling mechanism is originally provided in Open Source by [MongoDB](<https://github.com/mongodb-js/collection-sample> "target=\"_blank\""), and adapted to the specific needs of Hackolade.
@@ -93,7 +93,7 @@ b) in a list of successive complex attributes in a branch of the schema hierarch
 c) the names of these successive complex attributes with identical structure must be similar as per either:
 
 - an ID-like structure of the same length of at least 12 characters that can only include hexadecimal numbers and dashes;
-- or by by using [Levenshtein distance](<https://en.wikipedia.org/wiki/Levenshtein_distance> "target=\"_blank\""). The distance parameter may be modified in Tools > Options > Reverse-Engineering (default = 1) An online Levenshtein distance calculator can be found [here](<https://planetcalc.com/1721/> "target=\"_blank\"").
+- or by by using [Levenshtein distance](<https://en.wikipedia.org/wiki/Levenshtein_distance> "target=\"_blank\""). The distance parameter may be modified in Tools > Options > Reverse-Engineering (default = 1) You can try values with an [online Levenshtein distance calculator](<https://planetcalc.com/1721/> "target=\"_blank\"").
 
 ### Inference of Foreign Key relationships
 

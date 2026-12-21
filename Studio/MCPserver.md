@@ -5,14 +5,34 @@ image: lib/Hub standalone connect to Claude dialog.png
 ---
 # MCP server
 
-For most AI assistant applications, Instructions for configuring the MCP server are documented in the Hackolade Model Hub application. Users can access these instructions by opening the hamburger menu ☰ , then clicking on *Connect AI assistants with MCP*
+For most AI assistant applications, instructions for configuring the MCP server are documented in the Hackolade Model Hub application. Users can access these instructions by opening the hamburger menu ☰, then clicking on *Connect AI assistants with MCP*.
 
 Administrators are still required to perform some configuration when authentication is enabled. There is one exception: Microsoft 365 Copilot's configuration requires a deeper configuration, described below.
+
+## What the MCP server provides
+
+Model Hub gives people central access to the data models stored in your Git repositories: they search, browse and understand them, while the data models themselves are edited in Hackolade Studio. The MCP server allows for AI assistants and agents to search and read the data models synchronized in Model Hub, so their answers are based on your actual data models.
+
+> [!TIP]
+> Ask your questions in plain language: the AI assistant calls the right tools for you. For example:
+>
+> - Which data models in Model Hub have an email attribute?
+> - Explain the main entities of the Sales data model and how they relate to each other.
+> - Using the Sales data model, write a SQL query that lists each customer with their orders of the last 30 days.
+
+Behind the scenes, the AI assistant uses two tools. Some assistants show their names, or ask your permission, when they call them:
+
+| Tool | What it does |
+| --- | --- |
+| `hub_search` | Finds data models, containers, entities, attributes, glossaries and glossary terms whose name or technical name, or the name of a linked glossary term, contains one of the keywords, as the [Model Hub search bar](<https://hackolade.com/help/ModelHubuserinterface.html#Search%20bar>) does. Words between double quotes are searched as an exact phrase. Use precise keywords for the best results. |
+| `hub_query_assistant_context` | Returns the structure of one data model: its target and version, its entities with their technical name, container and description, their top-level attributes (name, technical name, data type, primary key, required, description) without nested attributes, and the relationships between the entities. The AI assistant relies on it to write queries in the dialect of the target. |
+
+When you describe a data model by name, the AI assistant first calls `hub_search` to find it and get its identifier, then `hub_query_assistant_context` to get its structure.
 
 ## Authentication configuration
 
 > [!NOTE]
-> For the Standalone version, please ignore this section and go directly to the the AI Assistant integration section below.
+> For the Standalone version, please ignore this section and go directly to the AI Assistant integration section below.
 
 The same authentication configured to access the Model Hub application can be used to log users in to the MCP server.
 
@@ -58,10 +78,10 @@ The following is a list of applications with their redirect URL:
 
 ## AI Assistant integration
 
-Besides the Model Hub functionality described in [this page](ModelHubuserinterface.md),Model Hub provides the ability to connect an AI assistant to your library of data model files via an embedded MCP (Model Context Protocol) server.
+Besides the functionality described in [Model Hub user interface](ModelHubuserinterface.md), Model Hub provides the ability to connect an AI assistant to your library of data model files via an embedded MCP (Model Context Protocol) server.
 
 > [!NOTE]
-> Each AI assistant chat client uses a different architecture. With the production version of Model Hub, we can easily integrate through APIs. But with the Standalone personal client which runs locally in Electron the integration does not work with all the clients. In particular the test will not work with OpenAI ChatGPT or with Copilot (except is you use Copilot for VS Code, cfr below.)
+> Each AI assistant chat client uses a different architecture. With the production version of Model Hub, we can easily integrate through APIs. With the Standalone personal client, which runs locally in Electron, OpenAI ChatGPT and Copilot are not supported yet, except Copilot for VS Code (see below).
 
 To get the instructions tailored to the GenAI chat client of your choice, click on the option *Connect AI assistants with MCP* from the hamburger menu.
 

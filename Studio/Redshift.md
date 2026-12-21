@@ -34,7 +34,7 @@ As mentioned, Redshift doesn't support indexes. Redshift also doesn't enforce pr
 
 ## Distribution style and keys
 
-The goal in selecting a table distribution style is to minimize the impact of the redistribution step by locating the data where it needs to be before the query is run. Some suggestions are made [here](<https://docs.aws.amazon.com/redshift/latest/dg/c_best-practices-best-dist-key.html> "target=\"_blank\""):
+The goal in selecting a table distribution style is to minimize the impact of the redistribution step by locating the data where it needs to be before the query is run. Some suggestions are made in the [Amazon Redshift best practices for distribution keys](<https://docs.aws.amazon.com/redshift/latest/dg/c_best-practices-best-dist-key.html> "target=\"_blank\""):
 
 - distribute the fact table and one dimension table on their common columns
 - choose the largest dimension based on the size of the filtered dataset
@@ -89,5 +89,7 @@ The connection is established using a connection using AWS IAM credentials:\
 or through the [credentials file](<https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html> "target=\"_blank\"") of the AWSCLI.
 
 The Hackolade process for reverse-engineering of Amazon Redshift databases includes the execution of DDL DESCRIBE statements to discover schemas, tables, columns and their data types. If JSON is detected in SUPER columns, Hackolade performs statistical sampling of records followed by probabilistic inference of the JSON document schema.
+
+After you connect, you can selectively fetch just the tables and views of the schemas you need, so that connecting stays fast, even on a large database, as explained in [Fetch the tables of a schema](<https://hackolade.com/help/ConnecttoAmazonRedshift.html#Fetch%20the%20tables%20of%20a%20schema>).
 
 For more information on Amazon Redshift in general, please consult the [website](<https://aws.amazon.com/redshift/> "target=\"_blank\"").

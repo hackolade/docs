@@ -24,7 +24,7 @@ Lineage capture can be enabled simply by checking the lineage checkbox property 
 
 ## Sources are declared at model level
 
-Once lineage capture is enabled for a model, lineage sources are generally created automatically through operations such as reverse-engineering, denormalization, etc.. Lineage sources received a unique identifier for internal tracking and linking purposes. Lineage sources are viewed in the Lineage tab of the Properties Pane. The default source name can be edited with a more friendly and descriptive name, if desired.
+Once lineage capture is enabled for a model, lineage sources are generally created automatically through operations such as reverse-engineering, denormalization, etc.. Lineage sources received a unique identifier for internal tracking and linking purposes. Lineage sources are viewed in the **Lineage capture** tab of the Properties Pane. The default source name can be edited with a more friendly and descriptive name, if desired.
 
 ![Lineage model source](<lib/Lineage model source.png>)
 
@@ -66,3 +66,18 @@ A lineage entry is created at the attribute level when it is impacted, referenci
 Aside from the description is possible transformation entries, which can be defined, the rest of the information is just a view of attribute-level lineage entries that cannot be edit here. If editing is required, it should be done at the attribute level.
 
 ![Lineage - entity level](<lib/Lineage - entity level.png>)
+
+## Lineage in generated documentation
+
+When lineage capture is enabled for a data model, the documentation that you generate with **File > Generate Documentation** includes the lineage of the data model, of each entity, and of each attribute, as shown in their **Lineage capture** tab. The documentation options have no setting to leave it out, but you may hide lineage while you generate the documentation.
+
+To generate documentation without lineage:
+
+1. In the Properties Pane of the data model, in the **Details** tab, clear the **Lineage capture** checkbox.
+2. Generate the documentation with **File > Generate Documentation**.
+3. Select the **Lineage capture** checkbox again.
+
+Clearing the checkbox hides lineage but does not delete it. The lineage sources and the attribute-level entries stay in the data model. When you select the checkbox again, Hackolade Studio shows them again in the Properties Pane and in the documentation. Only the **Clear lineage capture** button in **Tools > Options > General** removes them.
+
+> [!WARNING]
+> While the checkbox is cleared, Hackolade Studio does not capture lineage. Select it again before you reverse-engineer, denormalize, or run any other operation whose lineage you want to keep. The checkbox is a property of the data model, saved in the data model file, so it stays cleared if you save the data model before you select it again.

@@ -6,7 +6,7 @@ seoTitle: Deploy Hackolade Model Hub on your own server
 
 This guide deploys the Model Hub with Docker Compose on a Linux server of your own, on premises or on any cloud, with a database and a reverse proxy or load balancer that your organization operates. On AWS or Azure, [Model Hub on Amazon EC2](ModelHubonAmazonEC2.md) and [Model Hub on an Azure virtual machine](ModelHubonanAzurevirtualmachine.md) cover the same steps with the services of each cloud.
 
-Before you start, complete the [Model Hub prerequisites](ModelHubprerequisites.md): the Hackolade Helpdesk must have registered your hostname. This guide is for your infrastructure team, and needs no license key: the license key is entered in the browser after the installation. The examples use `hck.example.com` as the hostname; replace it with yours.
+Before you start, complete the [Model Hub prerequisites](ModelHubprerequisites.md): our helpdesk must have registered your hostname. This guide is for your infrastructure team, and needs no license key: the license key is entered in the browser after the installation. The examples use `hck.example.com` as the hostname; replace it with yours.
 
 ## 1. Prepare the database
 
@@ -173,7 +173,7 @@ where:
 
 ## 4. Create the .env file
 
-The `.env` file gives Docker Compose the Model Hub version to deploy. Set `MODEL_HUB_VERSION` to a version from [DockerHub](<https://hub.docker.com/r/hackolade/model-hub> "target=\"_blank\"").
+The `.env` file gives Docker Compose the Model Hub version to deploy. Set `MODEL_HUB_VERSION` to a version from [Docker Hub](<https://hub.docker.com/r/hackolade/model-hub> "target=\"_blank\""). For the hardened image, add `-hardened` to the version, for example `1.0.3-hardened`, as described in [Standard or hardened image](<https://hackolade.com/help/Installandstarttheserver.html#Standard%20or%20hardened%20image>).
 
 ```text
 MODEL_HUB_VERSION=<model-hub-version>
