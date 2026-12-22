@@ -11,7 +11,7 @@ BigQuery manages the technical aspects of storing structured data, including com
 
 To perform data modeling for BigQuery with Hackolade, you must first download the BigQuery [plugin](DownloadadditionalDBtargetplugin.md).
 
-Hackolade was specially adapted to support the data modeling of BigQuery, including datasets, tables and views, plus the generation of DDL Create Table syntax, in Standard SQL or in JSON Schema. Hackolade natively supports the ability to represent nested complex data types: STRUCT (record) and ARRAY. While BigQuery does not support Primary Key and Foreign Key constraints, you may declare them in Hackolade for documentation purposes, with no effect on DDL scripts. The application closely follows the BigQuery terminology and storage structure.
+Hackolade was specially adapted to support the data modeling of BigQuery, including datasets, tables and views, plus the generation of DDL Create Table syntax, in Standard SQL or in JSON Schema. Hackolade natively supports the ability to represent nested complex data types: STRUCT (record) and ARRAY. You can also define primary keys and foreign keys, which Hackolade Studio includes in the DDL script, as explained in [Unique, Primary, and Foreign Keys, and Not Null](<https://hackolade.com/help/BigQuery.html#Unique,%20Primary,%20and%20Foreign%20Keys,%20and%20Not%20Null>). The application closely follows the BigQuery terminology and storage structure.
 
 The data model in the picture below results from the data modeling of the [CMS Synthetic Patient Data OMOP](<https://redivis.com/Demo/datasets/1709> "target=\"_blank\""):\
 ![BigQuery workspace](<lib/BigQuery workspace.png>)
@@ -32,7 +32,11 @@ A view is a virtual table defined by a SQL query. Views are read-only. Views are
 
 ## Unique, Primary, and Foreign Keys, and Not Null
 
-Starting in March 2023, BigQuery introduced support for primary key constraints. At this point Google BigQuery has no support for unique constraints. There are also no foreign keys enforced by the database, although they can be defined in Hackolade for documentation purposes.
+BigQuery supports primary key and foreign key constraints, but does not enforce them. In the DDL script, Hackolade Studio writes the primary keys and foreign keys of your data model with the `NOT ENFORCED` clause.
+
+You must make sure that your data respects these constraints. BigQuery can use them to optimize joins, and queries may return incorrect results if the data violates them, as explained in the [Google documentation on primary and foreign keys](<https://docs.cloud.google.com/bigquery/docs/primary-foreign-keys> "target=\"_blank\"").
+
+BigQuery does not support unique constraints. You can still define unique keys in Hackolade Studio for documentation purposes, but they are not included in the DDL script.
 
 For each column, BigQuery allows the following modes: nullable (default), required (NULL values are not allowed), or repeated (columns containing an array of values of the specified data type.)
 
@@ -79,6 +83,6 @@ The connection uses a Google Cloud IAM credentials key file, as explained in [Co
 
 The Hackolade process for reverse-engineering of Google BigQuery datasets includes the execution of SQL statements to discover datasets, tables and views, columns and their data types, as well as the tags of datasets, tables and views, and the data governance tags of columns. If JSON is detected in text columns, Hackolade performs statistical sampling of records followed by probabilistic inference of the JSON document schema.
 
-After you connect, you can selectively fetch the tables and views of the datasets you need, so that connecting relmains fast in a large project, as explained in [Fetch the tables of a dataset](<https://hackolade.com/help/ConnecttoaBigQueryinstance.html#Fetch%20the%20tables%20of%20a%20dataset>).
+After you connect, you can selectively fetch the tables and views of the datasets you need, so that connecting remains fast in a large project, as explained in [Fetch the tables of a dataset](<https://hackolade.com/help/ConnecttoaBigQueryinstance.html#Fetch%20the%20tables%20of%20a%20dataset>).
 
 For more information on Google BigQuery in general, please consult the [website](<https://cloud.google.com/bigquery/docs> "target=\"_blank\"").

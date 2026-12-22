@@ -9,7 +9,7 @@ In the previous tutorial, we reviewed how to create other types of JSON Schema a
 
 [Hackolade Tutorial - Part 7: Add relationships](<https://youtu.be/69zREhcCYuc> "video")
 
-Summary slides can be found [here](<https://www.slideshare.net/PascalDesmarets1/hackolade-tutorial-part-7-add-relationshipspdf> "target=\"_blank\"").
+You can also read the [summary slides of this tutorial](<https://www.slideshare.net/PascalDesmarets1/hackolade-tutorial-part-7-add-relationshipspdf> "target=\"_blank\"").
 
 > [!NOTE]
 > This tutorial does not cover edges of graph targets, a subject which is covered in a later tutorial.
@@ -24,7 +24,7 @@ You will notice a relationship type with 2 possible values "Foreign key" and "Fo
 
 ## Relational databases and associated
 
-As Hackolade Studio also supports relational databases, you can maintain foreign key relationships to generate constraints in DDLs, including compound keys. In the case of SQL-like data warehouse technology, the relationships can be declared for documentation purposes, but do not appear in DDLs as they are not enforced by the database engine.
+As Hackolade Studio also supports relational databases, you can maintain foreign key relationships to generate constraints in DDLs, including compound keys. SQL-like data warehouse technologies, such as BigQuery, Redshift, and Snowflake, generally do not enforce foreign keys, but Hackolade Studio still includes them in DDLs when the target supports their declaration. Otherwise, as with Synapse, the relationships are for documentation purposes only.
 
 ## Create a relationship
 
@@ -32,7 +32,7 @@ Relationships appear in the application at the data model level, i.e. they are n
 
 As expected, there are many different ways to create relationships in Hackolade Studio:
 
-- in the ERD by selecting a child attribute and doing a drag-and-drop on top of an attribute of a compatible data type, in the same entity (if recursive) or an another entity:
+- in the ERD by selecting a child attribute and doing a drag-and-drop on top of an attribute of a compatible data type, in the same entity (if recursive) or in another entity:
 - with the menu Actions > Add relationship, or the toolbar icon, or a right-click then Add relationship in the contextual menu of the ERD or Object Browser, or by pressing the + sign in the relationships properties pane tab at the model level. All these methods let you enter in the properties pane the name, description, parent and child entities and attributes, etc.
 
 ![Tutorial relationship properties](<lib/Tutorial relationship properties.png>)
