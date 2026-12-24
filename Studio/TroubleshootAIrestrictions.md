@@ -4,9 +4,18 @@ seoTitle: Troubleshoot AI restrictions
 ---
 # Troubleshoot AI restrictions
 
-When your organization restricts AI in the deployment policy of Hackolade Studio, a user may be unable to use [AI-assisted data modeling](AI-assisteddatamodeling.md) features because the deployment policy contains a mistake, or because a connection that the user created earlier is no longer allowed. As a member of the support team, you want to find the cause from the message that the user reports, or in the application log. [Control AI use in your organization](ControlAIuseinyourorganization.md) describes the restrictions and who sets them. Users can solve some of these problems alone, as described in [If your AI use has been restricted](<https://hackolade.com/help/ManageAIconnections.html#If%20your%20AI%20use%20has%20been%20restricted>).
+When your organization restricts AI in the deployment policy of Hackolade Studio, a user may be unable to use [AI-assisted data modeling](AI-assisteddatamodeling.md) features because the deployment policy turns off AI features or contains a mistake, or because a connection that the user created earlier is no longer allowed. As a member of the support team, you want to find the cause from the message that the user reports, or in the application log. [Control AI use in your organization](ControlAIuseinyourorganization.md) describes the restrictions and who sets them. Users can solve some of these problems alone, as described in [If your AI use has been restricted](<https://hackolade.com/help/ManageAIconnections.html#If%20your%20AI%20use%20has%20been%20restricted>).
 
-First ask the user to restart Hackolade Studio, because Hackolade Studio reads the deployment policy when only when starting. If the problem persists, find in the next sections how to handle the error messages.
+First ask the user to restart Hackolade Studio, because Hackolade Studio reads the deployment policy only when starting. If the problem persists, find in the next sections how to handle each problem.
+
+## The AI menu is not shown
+
+The user doesn't find the **AI** menu, the sparkling icon in the toolbar, or the **Assist me** entry in the context menus, and there is no message. There are two possible causes:
+
+- The version of Hackolade Studio is older than v9.0.0, which the user can check in **Help > About Hackolade Studio**. The user needs a more recent version.
+- The deployment policy turns off AI with the `canUseAi` setting.
+
+In the second case, if the user should have access to AI features, the IT administrator must remove the `canUseAi` line from the deployment policy, or changes it to `canUseAi = true`, without quotes.
 
 ## The provider or the Base URL is not allowed
 
@@ -23,7 +32,7 @@ The last two messages appear when the user clicks **Connect** in the **Manage AI
 
 ## No AI provider is offered
 
-The user sees the message "Your organization doesn't offer any of the AI providers available yet." in the **Manage AI Connections** dialog. This message appears when no name in `allowedAiProviders` matches a provider, often because a name is misspelled, for example `openai` instead of `openAi`. The application log lists such names in an entry titled `Unknown AI providers in allowedAiProviders of the deployment policy`. The IT administrator corrects the names in the deployment policy.
+The user sees the message "Your organization doesn't offer any of the AI providers available yet." in the **Manage AI Connections** dialog. This message appears when no name in `allowedAiProviders` matches a provider, often because a name is misspelled, for example `openia` instead of `openAi`. Uppercase and lowercase letters make no difference. The application log lists such names in an entry titled `Unknown AI providers in allowedAiProviders of the deployment policy`. The IT administrator corrects the names in the deployment policy.
 
 ## The AI settings can't be read
 
@@ -43,10 +52,11 @@ The user doesn't find a model in the model selector of the AI chat panel. If the
 
 In the user's [application log](<https://hackolade.com/help/TroubleshootAIrestrictions.html#Look%20in%20the%20application%20log>), check the version of Hackolade Studio and the `Policy` entry. Then ask the IT administrator to correct what is wrong:
 
-- The version of Hackolade Studio must be v9.1.0 or later. An older version ignores the restrictions.
+- The version of Hackolade Studio must be v9.1.1 or later. An older version ignores some or all of the restrictions.
 - The deployment policy must be in the folder of Hackolade Studio, by default `C:\Program Files\Hackolade` on Windows. For macOS and Linux, read [Policy file location](<https://hackolade.com/help/Deploymentpolicy.html#Policy%20file%20location>).
 - The names of the settings in the deployment policy must be correct. Hackolade Studio ignores a misspelled setting.
-- The values `true` and `false` must be written without quotes.
+- The values `true` and `false` must be written in lowercase and without quotes.
+- The `Policy` entry must not say `failed`. If it does, the file contains a mistake, for example `canUseAi = False`, and Hackolade Studio ignores all the settings of the file. The **AI** menu is then still shown, but no AI provider can be used, as described in [The AI settings can't be read](<https://hackolade.com/help/TroubleshootAIrestrictions.html#The%20AI%20settings%20can't%20be%20read>).
 - The deployment policy file must still contain the restrictions. When Hackolade Studio is updated to a new version, your customized file is replaced by our default file, which contains no settings.
 
 ## Look in the application log
@@ -54,4 +64,4 @@ In the user's [application log](<https://hackolade.com/help/TroubleshootAIrestri
 The log contains the cause of most of these problems. Hackolade Studio empties the log each time it starts, so ask the user to reproduce the problem, then to choose **Help > Access Application Logs** and send the file `Hackolade.log`. Read these parts of the log:
 
 - The `Policy` entry shows the settings that were read when Hackolade Studio started. `Policy: null` means that there is no deployment policy in the folder of Hackolade Studio. `Policy: {}` means that the file contains no settings, often because it was replaced when Hackolade Studio was updated. If the entry says `failed`, the next line gives the line and column of the mistake.
-- After the user chooses **AI > AI-Assisted Data Modeling Panel**, the log also lists the names in `allowedAiProviders` that match no provider.
+- After the user chooses **AI > Ask Your Data Modeling Assistant...**, the log also lists the names in `allowedAiProviders` that match no provider.

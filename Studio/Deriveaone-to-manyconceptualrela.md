@@ -38,7 +38,7 @@ It does not take over the following properties:
 
 ## Names of the generated attributes
 
-The name of a foreign key attribute is built as `{parent entity name}_{destination key attribute name}`, so `Customer_id` in our example. Its technical name follows the same pattern with the technical names, if naming conventions are enabled for the target.
+The name of a foreign key attribute is built as `{parent entity name}_{destination key attribute name}`, so `Customer_id` in our example. If the Polyglot model contains technical names, the technical name of the foreign key attribute is built in the same way, unless you choose to [apply the naming conventions of the target](<https://hackolade.com/help/Choosinganamingstrategy.html#Option%201:%20Apply%20the%20naming%20conventions%20of%20the%20derived%20target>) during the derivation.
 
 With this pattern, there is no conflict in the usual case where both entities have an `id` attribute: the Order table keeps its own `id` and the column `Customer_id` is added. For the cases where two generated attributes would have the same name, see [Several conceptual relationships to the same entity](Severalconceptualrelationshipsto.md).
 

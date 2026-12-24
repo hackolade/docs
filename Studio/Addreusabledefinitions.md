@@ -61,6 +61,12 @@ In the dialog, search and select the object or attribute of your choice:\
 then click the Apply button.\
 ![How-to definitions mutiple refs](<lib/How-to definitions mutiple refs.png>)
 
+## Replace an attribute by a definition
+
+You may also replace an existing attribute into a reference to a definition. Right-click on the attribute and choose **Reference > Replace by Definition**, then select the definition.
+
+The attribute keeps its name, and its description becomes the **Reference description**, as described in [Properties of a reference](<https://hackolade.com/help/Addreusabledefinitions.html#Properties%20of%20a%20reference>).
+
 ## Maintain definitions
 
 Go to the Model Definitions tab change the zip code to a string field, and add a country attribute.\

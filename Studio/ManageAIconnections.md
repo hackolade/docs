@@ -84,6 +84,7 @@ With an offline license, or when your organization turns off these updates in th
 
 Your organization may have [restricted your use of AI](ControlAIuseinyourorganization.md) in Hackolade Studio. The impact is as follows:
 
+- if your organization turned off AI, the **AI** menu and the other AI features are hidden, and you can't create or manage AI connections;
 - the **Provider** list shows only the providers your organization allows;
 - the **Use a custom base URL** link may be hidden.
 

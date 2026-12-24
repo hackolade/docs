@@ -900,7 +900,7 @@ C:\PROGRA~1\Hackolade\hackolade obfusc --sourcemodel=masterdata --targetmodel=ga
 
 ## polyglotConvert
 
-The `polyglotConcert` command lets you convert a model (polyglot or physical target) to a polyglot model.
+The `polyglotConvert` command lets you convert a physical data model to a Polyglot model.
 
 Usage: `hackolade polyglotConvert [--arguments]`
 
@@ -927,12 +927,12 @@ Usage: `hackolade polyglotConvert [--arguments]`
 <tr>
 <td>--polyglotDependence=&lt; independent | dependentRelative | dependentAbsolute &gt;</td>
 <td>Y</td>
-<td>Specify whether to keep the model to convert dependent on the Polyglot model or to keep them independent If dependent, the path can be relative (recommended) or absolute.</td>
+<td>Specify whether to keep the model to convert dependent on the Polyglot model or to keep them independent. If dependent, the path can be relative (recommended) or absolute.</td>
 </tr>
 <tr>
 <td>--mergeWithExistingPolyglot=&lt; true | <strong>false</strong> &gt;</td>
 <td>N</td>
-<td>f Polyglot model already exists, specify whether to merge the converted Polyglot into the existing one. If false, the existing Polyglot model will be replaced. [Default: false]</td>
+<td>If the Polyglot model already exists, specify whether to merge the converted Polyglot into the existing one. If false, the existing Polyglot model will be replaced. [Default: false]</td>
 </tr>
 <tr>
 <td>--APIModelDefsHandling=&lt; <strong>resolve</strong> | saveAsDefinitions &gt;</td>
@@ -943,6 +943,11 @@ Usage: `hackolade polyglotConvert [--arguments]`
 <td>--convertViews=&lt; true | <strong>false</strong> &gt;</td>
 <td>N</td>
 <td>Specify whether to convert the views to Polyglot views. [Default: false]</td>
+</tr>
+<tr>
+<td>--includeTechnicalNames=&lt; true | <strong>false</strong> &gt;</td>
+<td>N</td>
+<td>Specify whether to copy the technical names of the data model to convert into the Polyglot model, in addition to the business names. This is the same choice as the <strong>Include technical names</strong> option of the application. See <a href="HandlingwhenconvertingtoaPolyglo.md">Handling when converting to a Polyglot model</a>. [Default: false]</td>
 </tr>
 <tr>
 <td>--logLevel=&lt; 1 | 2 | 3 | <strong>4</strong> &gt;</td>

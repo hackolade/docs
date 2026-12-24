@@ -13,7 +13,7 @@ The AI Assistant is a movable and adjustable side panel in Hackolade Studio.  Yo
 > [!NOTE]
 > Our [AI integration philosophy](<https://hackolade.com/help/AI-assisteddatamodeling.html#Hackolade%20lets%20you%20use%20AI%20on%20your%20own%20terms>) is such that Hackolade does not get any of your data model, prompts and responses.
 
-Go to the menu option `AI > AI-Assisted Data Modeling Panel` or click the sparkling icon in the toolbar.
+Go to the menu option **AI > Ask Your Data Modeling Assistant...** or click the sparkling icon in the toolbar.
 
 ![AI-Assisted Data Modeling panel](<lib/AI-Assisted Data Modeling panel.png>)
 
@@ -33,7 +33,10 @@ You must also have a data model open in Hackolade Studio. You can start with an 
 
 ## Open and position the panel
 
-To open the AI-Assisted Data Modeling panel, select **AI > AI-Assisted Data Modeling Panel** from the main menu, or click the **sparkling icon** <img src="lib/AI sparkling icon.png" alt="AI sparkling icon" width="18"> towards the right side of the toolbar.
+To open the AI-Assisted Data Modeling panel, select **AI > Ask Your Data Modeling Assistant...** from the main menu, or click the **sparkling icon** <img src="lib/AI sparkling icon.png" alt="AI sparkling icon" width="18"> towards the right side of the toolbar.
+
+> [!NOTE]
+> You don't see the **AI** menu? First check in **Help > About Hackolade Studio** that you have v9.0.0 or later. If you do and you still don't see the **AI** menu, it is possible that your organization has [turned off AI](<https://hackolade.com/help/ManageAIconnections.html#If%20your%20AI%20use%20has%20been%20restricted>).  Contact your administrator.
 
 The panel opens as a side pane on the left of the window, at full height. It can be moved and resized to suit your workspace. It can be displayed alongside the ERD, or expanded to provide more space for longer conversations: use the **Expand to full screen** and **Collapse to side pane** icons in the header of the panel. This flexibility allows you to alternate between conversational instructions and visual inspection of the model.
 

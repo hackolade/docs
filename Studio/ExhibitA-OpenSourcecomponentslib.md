@@ -219,11 +219,6 @@ All Product Editions. For more info, consult this [helpful resource](<https://ch
 <td><a href="https://github.com/desktop/desktop-trampoline/blob/main/LICENSE" target="_blank">MIT</a></td>
 </tr>
 <tr>
-<td><a href="https://github.com/Joe12387/detectIncognito" target="_blank">DetectIncognito</a></td>
-<td>(c) 2021 - 2024 Joe Rutkowski</td>
-<td><a href="https://github.com/Joe12387/detectIncognito/blob/main/LICENSE" target="_blank">MIT</a></td>
-</tr>
-<tr>
 <td><a href="https://github.com/axosoft/diff3" target="_blank">Diff3</a></td>
 <td>(c) 2016, 2022 Axosoft, LLC</td>
 <td><a href="https://github.com/Axosoft/diff3/blob/master/diff3.js" target="_blank">MIT</a></td>

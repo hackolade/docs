@@ -101,7 +101,7 @@ The [backup of your options and connection settings](<https://hackolade.com/help
 
 ## When your organization turns the chat history off
 
-An administrator can prevent Hackolade Studio from saving AI conversations on the computers of your organization, with the [deployment policy](<https://hackolade.com/help/Deploymentpolicy.html#Disallow%20AI%20conversations>). The list of conversations is then hidden, and each conversation lasts until you close Hackolade Studio. You can still start a new conversation with **New chat** (**+**). The conversations saved before the chat history was turned off remain on your computer, but you can no longer open them.
+An administrator can prevent Hackolade Studio from saving AI conversations on the computers of your organization, with the [deployment policy](<https://hackolade.com/help/RestrictAIinthedeploymentpolicy.html#Disable%20storage%20of%20AI%20conversations>). The list of conversations is then hidden, and each conversation lasts until you close Hackolade Studio. You can still start a new conversation with **New chat** (**+**). The conversations saved before the chat history was turned off remain on your computer, but you can no longer open them.
 
 ## When the chat history is not available
 

@@ -123,7 +123,10 @@ WAF and DDoS protections are enabled using the respective capabilities of [Azure
 
 ## Configure your browser to enable site data
 
-It is also better to use your browser in its standard mode, i.e. NOT in a guest, private, or incognito tab. While we don't use cookies, we do leverage some features of what's called "site data" capabilities in your browser. Adjusting your browser settings to enable site data for Hackolade Studio Browser ensures that your settings are preserved, even after reloading the application or starting a new session in a new tab. This includes:
+> [!WARNING]
+> We strongly recommend that you do **not** use Hackolade Studio in a private, incognito, or guest window. When you close the window, the browser deletes most parameters that Hackolade Studio saved in it. Your settings are lost, and so is your license key information, while the license still occupies its seat. You would then need another seat to activate your license key again.
+
+While we don't use cookies, we do leverage some features of what's called "site data" capabilities in your browser. Adjusting your browser settings to enable site data for Hackolade Studio Browser ensures that your settings are preserved, even after reloading the application or starting a new session in a new tab. This includes:
 
 - Application options
 - [License key information](Softwareregistration.md), if applicable
@@ -133,13 +136,12 @@ It is also better to use your browser in its standard mode, i.e. NOT in a guest,
 
 Whether you're using Chrome, Edge, Brave, Firefox, or Safari, enabling site data is a simple yet effective step towards enhancing your user experience with Hackolade Studio Browser.
 
-In private/incognito/guest mode, the browser does not block site data but it clears them when closing the window. From a user's perspective, the result is the same: the state of the application is lost. We provide a *Health Check* screen, as shown below to evaluate the environment and its impact on our functionality:
+We provide a *Health Check* screen to evaluate the environment and its impact on our functionality.
 
-You can reach the Health Check screen either by clicking the icon in the lower left-hand corner off the screen, or by choosing the menu option Help > Health Check. When all parameters are OK, you should see a screen like this one:\
+You can reach the Health Check screen either by clicking the icon in the lower left-hand corner of the screen, or by choosing the menu option Help > Health Check. When all parameters are OK, you should see a screen like this one:\
 ![Browser health check OK](<lib/Browser health check OK.png>)
 
-Running the same in incognito mode, for example, reveals expected issues:\
-![Browser health check NOK](<lib/Browser health check NOK.png>)
+If your browser blocks site data, the screen lists the settings that are lost each time the application loads.
 
 **Note** that we do not use any cookies in general, or specifically any [cross-domain cookies](<https://syrenis.com/resources/blog/what-is-a-cross-domain-cookie/> "target=\"_blank\""). What we do use is a browser’s "siteData", which are not shared across domains. In other words, this information cannot be read when surfing on another site. No information is shared with other websites, which should address any privacy, security, consent or control concerns.
 

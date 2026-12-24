@@ -12,7 +12,7 @@ But some large customers don't want users to be able to upgrade, and prefer to d
 
 A deployment policy file allows configuration by the customer.
 
-The policy allows you to selectively turn off the checks for application and plugin updates. As a result, users would not get prompted to update the application and/or the plugins at startup. It also allows you to turn off the installation of plugins and the saving of AI conversations, and to limit the AI providers and models that users can use.
+The policy allows you to selectively turn off the checks for application and plugin updates. As a result, users would not get prompted to update the application and/or the plugins at startup. It also allows you to turn off the installation of plugins and the saving of AI conversations, to turn off AI altogether, and to limit the AI providers and models that users can use.
 
 The deployment policy file name is
 
@@ -81,39 +81,17 @@ The default application behavior is altered so that:
 - the plugin manager is hidden
 - users don't get prompted to install plugins (e.g. when opening a model for a target for which the plugin is not installed).
 
-### Disallow AI conversations
+### Restrict AI features
 
-By default, Hackolade Studio Ultimate Edition saves the conversations of the [AI chat panel](AIchatpanel.md) on the user's computer, encrypted, so that users can find them in the [AI chat history](AIchathistory.md).
+By default, the [AI-assisted data modeling](AI-assisteddatamodeling.md) features are disabled.  A user must create a connection to a provider for any AI feature to be enabled.  But also by default, once such enabling has taken place, there are no specific restriction. With the deployment policy, you may:
 
-Saving conversations is disabled if the deployment policy file contains the line:
+- [turn off AI](<https://hackolade.com/help/RestrictAIinthedeploymentpolicy.html#Turn%20off%20AI>) entirely for a selected user with `canUseAi`;
+- [allow only some AI providers](<https://hackolade.com/help/RestrictAIinthedeploymentpolicy.html#Allow%20only%20some%20AI%20providers>) with `allowedAiProviders`;
+- [forbid custom base URLs](<https://hackolade.com/help/RestrictAIinthedeploymentpolicy.html#Forbid%20custom%20Base%20URLs>) with `canUseCustomAiEndpoints`;
+- [disable the check for AI model catalog updates](<https://hackolade.com/help/RestrictAIinthedeploymentpolicy.html#Disable%20check%20for%20AI%20model%20catalog%20updates>) with `canCheckForAiModelUpdates`;
+- [disable the storage of AI conversations](<https://hackolade.com/help/RestrictAIinthedeploymentpolicy.html#Disable%20storage%20of%20AI%20conversations>) with `canSaveAiConversations`.
 
-```text
-canSaveAiConversations = false
-```
-
-The default application behavior is altered so that:
-
-- conversations are never written to disk. They stay in memory while the application runs, and are lost when the user closes it.
-- the list of conversations is hidden in the AI chat panel. The **New chat** icon (**+**) stays, so users can still start a new conversation.
-- the pencil that renames a conversation is hidden.
-
-Conversations saved before the line was added stay on the user's computer: they are hidden, not deleted.
-
-### Restrict AI providers and model catalog updates
-
-These lines limit what users can do with the AI features of Hackolade Studio:
-
-```text
-allowedAiProviders = ["openAi", "anthropic"]
-canUseCustomAiEndpoints = false
-canCheckForAiModelUpdates = false
-```
-
-- `allowedAiProviders` lists the AI providers users can connect to. Without it, every provider is offered.
-- `canUseCustomAiEndpoints = false` prevents users from entering a custom base URL, which is the address of a server other than the provider's. AI requests then go to the providers' own services only.
-- `canCheckForAiModelUpdates = false` keeps the AI models of the installed version, instead of reading Hackolade's updated list at hackolade.com.
-
-Make sure to read [Restrict AI in the deployment policy](RestrictAIinthedeploymentpolicy.md) for an example and its effect on users, and [Control AI use in your organization](ControlAIuseinyourorganization.md) for an overview of the restrictions and of the people who set them.
+[Restrict AI in the deployment policy](RestrictAIinthedeploymentpolicy.md) gives the line to write for each setting and its effect on users. [Control AI use in your organization](ControlAIuseinyourorganization.md) helps you choose the restrictions.  Your organization may configure different deployment policy files for different roles or users.
 
 ### Disallow Custom Properties Editor
 
